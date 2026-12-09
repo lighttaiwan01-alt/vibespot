@@ -257,6 +257,12 @@
                     <i id="syncSpinner" class="fa-solid fa-rotate text-[10px] text-stone-400"></i>
                 </button>
 
+                <!-- 商家合作 / 廣告洽談入口 -->
+                <button onclick="openPartnerModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs tracking-wider font-medium text-terracotta-600 border border-terracotta-400/50 hover:border-terracotta-600 hover:bg-terracotta-500/5 bg-ivory-50 transition" title="商家申請收錄與廣告曝光洽談">
+                    <i class="fa-regular fa-handshake text-[11px]"></i>
+                    <span>商家合作</span>
+                </button>
+
                 <!-- 靈感盲盒 (桌機文字 / 手機精簡圖示) -->
                 <button onclick="openRandomPicker()" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-xs tracking-wider font-medium text-forest-900 border border-ivory-400 hover:border-forest-900 bg-ivory-50 transition" title="靈感盲盒・隨機推薦">
                     <i class="fa-solid fa-compass text-terracotta-500"></i>
@@ -682,16 +688,23 @@
 
                 <!-- 商業合作與聯盟變現說明 -->
                 <div class="md:col-span-4">
-                    <h4 class="text-xs tracking-[0.2em] uppercase text-terracotta-400 font-semibold mb-4">商家收錄 & 聯盟合作</h4>
-                    <p class="text-xs text-stone-400 leading-relaxed mb-4">
-                        本站已串接雲端試算表資料庫，新增店家即可自動同步呈現。部分餐廳訂位與景點門票連結採用聯盟行銷合作機制，讀者透過專屬連結預訂可享合作優惠，本站亦會獲得微薄分潤以維持營運。
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-terracotta-400 font-semibold mb-4">商家收錄 & 廣告曝光合作</h4>
+                    <p class="text-xs text-stone-400 leading-relaxed mb-3.5">
+                        歡迎全台餐廳、咖啡廳、景點與品牌洽談免費收錄、精選置頂曝光或聯盟訂位導流合作。我們將於 1～2 個工作天內與您聯繫。
                     </p>
-                    <div class="flex flex-wrap gap-2.5">
-                        <button onclick="syncGoogleSheet(true)" class="px-4 py-2 border border-terracotta-500/70 hover:bg-terracotta-500 text-xs text-ivory-100 transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-rotate"></i> 立即同步試算表
+                    <div class="flex items-center gap-2 text-xs text-ivory-200 mb-4 bg-forest-800/70 border border-forest-700 px-3 py-2">
+                        <i class="fa-regular fa-envelope text-terracotta-400"></i>
+                        <a href="mailto:vibespot.tw@gmail.com" class="hover:text-terracotta-400 transition truncate">vibespot.tw@gmail.com</a>
+                        <button onclick="copyOfficialEmail()" class="ml-auto text-[11px] text-stone-400 hover:text-white shrink-0" title="複製官方信箱">
+                            <i class="fa-regular fa-copy"></i> 複製
                         </button>
-                        <button onclick="showToast('已開啟商家合作提案：可串接您的聯繫表單或 LINE 官方帳號！')" class="px-4 py-2 border border-stone-600 hover:border-ivory-200 text-xs text-ivory-100 transition">
-                            推薦優質店家 / 洽談合作
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="openPartnerModal()" class="px-4 py-2.5 bg-terracotta-500 hover:bg-terracotta-600 text-xs text-white font-semibold tracking-wider transition inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-paper-plane"></i> 填寫商家合作 / 廣告洽談表單
+                        </button>
+                        <button onclick="syncGoogleSheet(true)" class="px-3.5 py-2.5 border border-stone-600 hover:border-ivory-200 text-xs text-ivory-100 transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i> 同步資料
                         </button>
                     </div>
                 </div>
@@ -902,6 +915,254 @@
                     <span>複製行程清單分享給旅伴</span>
                 </button>
                 <p class="text-[11px] text-center text-stone-400">一鍵複製排版文字，可直接貼至 LINE 群組討論</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. 商家合作與廣告洽談表單彈窗 (Partner & Ad Form Modal) -->
+    <!-- ========================================== -->
+    <div id="partnerModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-forest-950/75 backdrop-blur-sm transition-opacity" onclick="closePartnerModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+            <div class="modal-panel relative w-full max-w-3xl bg-ivory-50 border border-ivory-300 shadow-2xl overflow-hidden my-4">
+                <!-- 頂部標頭 -->
+                <div class="bg-forest-900 text-ivory-100 px-5 sm:px-8 py-6 flex items-start justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-terracotta-400 font-semibold block mb-1">PARTNER & ADVERTISING INQUIRY</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">商家收錄與廣告曝光洽談表單</h3>
+                        <p class="text-xs text-stone-300 mt-1.5 font-light">
+                            填寫完整店家與合作資訊，表單將自動整理成標準格式送達官方團隊（<a href="mailto:vibespot.tw@gmail.com" class="text-terracotta-400 underline underline-offset-2 hover:text-white">vibespot.tw@gmail.com</a>）。
+                        </p>
+                    </div>
+                    <button onclick="closePartnerModal()" class="w-9 h-9 bg-forest-800 hover:bg-forest-700 text-ivory-100 border border-white/15 flex items-center justify-center shrink-0 transition" aria-label="關閉洽談表單">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- 表單主體 (串接 Netlify Forms 免費收單 + 自動產生試算表 12 欄格式) -->
+                <form id="partnerForm" name="merchant-partner" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handlePartnerSubmit(event)" class="p-5 sm:p-8 max-h-[72vh] overflow-y-auto space-y-6">
+                    <input type="hidden" name="form-name" value="merchant-partner">
+                    <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+                    <input type="hidden" name="sheetReadyRow" id="pSheetReadyRow" value="">
+                    <input type="hidden" name="menu" id="pMenuCombined" value="">
+
+                    <!-- 1. 合作方案選擇 -->
+                    <div>
+                        <label class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold mb-2.5">
+                            01 / 選擇合作方案 <span class="text-terracotta-600">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plan" value="精選置頂廣告曝光" class="peer sr-only" checked>
+                                <div class="p-3.5 bg-white border border-ivory-300 peer-checked:border-forest-900 peer-checked:bg-forest-900 peer-checked:text-ivory-100 transition h-full">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-serif text-sm font-bold">精選置頂曝光</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 bg-terracotta-500 text-white font-sans">推薦</span>
+                                    </div>
+                                    <p class="text-[11px] opacity-80 leading-relaxed">首頁優先排序、專屬標籤與導流按鈕曝光</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plan" value="專屬優惠/訂位導流合作" class="peer sr-only">
+                                <div class="p-3.5 bg-white border border-ivory-300 peer-checked:border-forest-900 peer-checked:bg-forest-900 peer-checked:text-ivory-100 transition h-full">
+                                    <div class="font-serif text-sm font-bold mb-1">優惠／訂位導流</div>
+                                    <p class="text-[11px] opacity-80 leading-relaxed">串接專屬訂位連結、餐券分潤或讀者優惠碼</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plan" value="免費申請基礎收錄" class="peer sr-only">
+                                <div class="p-3.5 bg-white border border-ivory-300 peer-checked:border-forest-900 peer-checked:bg-forest-900 peer-checked:text-ivory-100 transition h-full">
+                                    <div class="font-serif text-sm font-bold mb-1">免費申請收錄</div>
+                                    <p class="text-[11px] opacity-80 leading-relaxed">審核通過後免費納入全台灣策展推薦名錄</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. 店家 / 景點資料（對應試算表 12 欄） -->
+                    <div class="pt-4 hairline-t space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold">
+                                02 / 店家或景點收錄資訊
+                            </span>
+                            <span class="text-[11px] text-stone-400">送出後自動轉換為試算表同步格式</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                            <div class="sm:col-span-8">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">店名／景點名稱 <span class="text-terracotta-600">*</span></label>
+                                <input type="text" name="name" id="pName" required placeholder="例如：屋馬燒肉 園邸店" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">類型 <span class="text-terracotta-600">*</span></label>
+                                <select name="type" id="pType" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                                    <option value="food">餐廳／咖啡／美食 (food)</option>
+                                    <option value="spot">景點／展覽／樂園 (spot)</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">縣市 <span class="text-terracotta-600">*</span></label>
+                                <select name="city" id="pCity" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                                    <option value="台北市">台北市</option>
+                                    <option value="新北市">新北市</option>
+                                    <option value="基隆市">基隆市</option>
+                                    <option value="桃園市">桃園市</option>
+                                    <option value="新竹市">新竹市</option>
+                                    <option value="新竹縣">新竹縣</option>
+                                    <option value="苗栗縣">苗栗縣</option>
+                                    <option value="台中市">台中市</option>
+                                    <option value="彰化縣">彰化縣</option>
+                                    <option value="南投縣">南投縣</option>
+                                    <option value="雲林縣">雲林縣</option>
+                                    <option value="嘉義市">嘉義市</option>
+                                    <option value="嘉義縣">嘉義縣</option>
+                                    <option value="台南市">台南市</option>
+                                    <option value="高雄市">高雄市</option>
+                                    <option value="屏東縣">屏東縣</option>
+                                    <option value="宜蘭縣">宜蘭縣</option>
+                                    <option value="花蓮縣">花蓮縣</option>
+                                    <option value="台東縣">台東縣</option>
+                                    <option value="澎湖縣">澎湖縣</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">行政區 <span class="text-terracotta-600">*</span></label>
+                                <input type="text" name="district" id="pDistrict" required placeholder="例如：信義區" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">分類標籤 <span class="text-terracotta-600">*</span></label>
+                                <input type="text" name="category" id="pCategory" required placeholder="如：燒肉火鍋、自助百匯、精品咖啡" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">平均單人消費 / 門票 (數字) <span class="text-terracotta-600">*</span></label>
+                                <input type="number" min="0" name="priceAvg" id="pPriceAvg" required oninput="autoSelectPartnerBudget()" placeholder="例如：650（免費填 0）" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">預算等級</label>
+                                <select name="budget" id="pBudget" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                                    <option value="free">免費 (free)</option>
+                                    <option value="budget">平價 $300以下 (budget)</option>
+                                    <option value="mid" selected>小資 $300-$800 (mid)</option>
+                                    <option value="mid-high">中價位 $800-$1500 (mid-high)</option>
+                                    <option value="luxury">奢華 $1500以上 (luxury)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">Google 評分</label>
+                                <input type="number" step="0.1" min="1" max="5" name="rating" id="pRating" value="4.6" placeholder="4.6" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+
+                            <div class="sm:col-span-12">
+                                <label class="block text-xs font-medium text-forest-900 mb-1">完整地址 <span class="text-terracotta-600">*</span></label>
+                                <input type="text" name="address" id="pAddress" required placeholder="例如：台北市信義區松壽路12號6樓" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                        </div>
+
+                        <!-- 招牌菜單或票價（自動轉成 品項:價格|品項:價格） -->
+                        <div class="bg-white border border-ivory-300 p-4 space-y-2.5">
+                            <label class="block text-xs font-semibold text-forest-900">招牌菜色／門票參考（選填 1～3 項，系統將自動排版）</label>
+                            <div class="grid grid-cols-12 gap-2">
+                                <input type="text" id="pMenuName1" placeholder="品項 1（如：平日午餐）" class="col-span-8 px-3 py-2 bg-ivory-50 border border-ivory-300 text-xs focus:outline-none focus:border-forest-900">
+                                <input type="text" id="pMenuPrice1" placeholder="價格（如：898）" class="col-span-4 px-3 py-2 bg-ivory-50 border border-ivory-300 text-xs focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div class="grid grid-cols-12 gap-2">
+                                <input type="text" id="pMenuName2" placeholder="品項 2（如：招牌雙人套餐）" class="col-span-8 px-3 py-2 bg-ivory-50 border border-ivory-300 text-xs focus:outline-none focus:border-forest-900">
+                                <input type="text" id="pMenuPrice2" placeholder="價格（如：1680）" class="col-span-4 px-3 py-2 bg-ivory-50 border border-ivory-300 text-xs focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div class="grid grid-cols-12 gap-2">
+                                <input type="text" id="pMenuName3" placeholder="品項 3（選填）" class="col-span-8 px-3 py-2 bg-ivory-50 border border-ivory-300 text-xs focus:outline-none focus:border-forest-900">
+                                <input type="text" id="pMenuPrice3" placeholder="價格（選填）" class="col-span-4 px-3 py-2 bg-ivory-50 border border-ivory-300 text-xs focus:outline-none focus:border-forest-900">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-forest-900 mb-1">訂位／優惠按鈕文字（選填）</label>
+                                <input type="text" name="affiliateText" id="pAffiliateText" placeholder="例如：線上預約享迎賓飲品" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-forest-900 mb-1">訂位／官網／IG 連結（選填）</label>
+                                <input type="url" name="affiliateUrl" id="pAffiliateUrl" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 聯絡窗口 -->
+                    <div class="pt-4 hairline-t space-y-3.5">
+                        <span class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold">
+                            03 / 窗口聯絡方式
+                        </span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-forest-900 mb-1">聯絡人稱呼 <span class="text-terracotta-600">*</span></label>
+                                <input type="text" name="contactName" id="pContactName" required placeholder="例如：陳店長 / 林小姐" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-forest-900 mb-1">電話或 LINE ID <span class="text-terracotta-600">*</span></label>
+                                <input type="text" name="contactLinePhone" id="pContactLinePhone" required placeholder="09xx-xxx-xxx / LINE ID" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-forest-900 mb-1">聯絡 Email <span class="text-terracotta-600">*</span></label>
+                                <input type="email" name="contactEmail" id="pContactEmail" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-forest-900 mb-1">預計曝光檔期、預算或其他合作說明（選填）</label>
+                            <textarea name="contactNote" id="pContactNote" rows="2" placeholder="例如：希望安排週末首頁置頂曝光，或洽談餐券合作..." class="w-full px-3.5 py-2.5 bg-white border border-ivory-300 text-xs sm:text-sm focus:outline-none focus:border-forest-900"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 送出行動列 -->
+                    <div class="pt-4 hairline-t flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <button type="button" onclick="sendPartnerViaEmail()" class="w-full sm:w-auto px-4 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs font-semibold transition inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-envelope text-terracotta-500"></i> 改用 Email 直接寄信
+                        </button>
+                        <button type="submit" id="partnerSubmitBtn" class="w-full sm:w-auto px-7 py-3 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-widest uppercase font-semibold transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>送出合作與收錄提案</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 送出成功畫面（含一鍵複製試算表格式列，站長或窗口皆可留存） -->
+                <div id="partnerSuccessBox" class="hidden p-6 sm:p-10 text-center space-y-5">
+                    <div class="w-14 h-14 mx-auto bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-terracotta-600 font-semibold block mb-1">SUBMISSION RECEIVED</span>
+                        <h4 class="font-serif text-2xl font-bold text-forest-900 mb-2">已收到您的商家合作提案！</h4>
+                        <p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
+                            感謝您聯繫隨心覓境 VibeSpot，我們將於 1～2 個工作天內透過 <strong class="text-forest-900">vibespot.tw@gmail.com</strong> 與您聯繫確認細節。
+                        </p>
+                    </div>
+
+                    <!-- 自動生成的試算表標準列（方便站長審核後直接貼進 Google 試算表） -->
+                    <div class="bg-white border border-ivory-300 p-4 text-left max-w-xl mx-auto">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-semibold text-forest-900">
+                                <i class="fa-solid fa-table text-terracotta-500 mr-1"></i>已自動整理成試算表標準格式（12 欄）
+                            </span>
+                            <button type="button" onclick="copyGeneratedSheetRow()" class="px-2.5 py-1 bg-ivory-200 hover:bg-forest-900 hover:text-white text-[11px] font-medium text-forest-900 transition">
+                                <i class="fa-regular fa-copy mr-1"></i>複製貼入試算表
+                            </button>
+                        </div>
+                        <code id="generatedSheetRowPreview" class="block text-[11px] text-stone-600 bg-ivory-50 p-2.5 border border-ivory-200 break-all font-mono"></code>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button type="button" onclick="sendPartnerViaEmail()" class="px-5 py-2.5 border border-forest-900 bg-white hover:bg-ivory-100 text-forest-900 text-xs font-semibold transition">
+                            <i class="fa-regular fa-envelope mr-1.5 text-terracotta-500"></i>同時寄送附件／照片至官方信箱
+                        </button>
+                        <button type="button" onclick="resetAndClosePartnerModal()" class="px-6 py-2.5 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-wider font-semibold transition">
+                            返回瀏覽網站
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -2846,6 +3107,7 @@
                 if (e.key === 'Escape') {
                     closeDetailModal();
                     closeRandomModal();
+                    closePartnerModal();
                     document.getElementById('savedDrawer').classList.add('hidden');
                 }
             });
@@ -3538,6 +3800,165 @@
             toastTimeout = setTimeout(() => {
                 toast.classList.add('hidden');
             }, 3400);
+        }
+
+        // ==========================================
+        // 8. 商家合作與廣告洽談表單 (Netlify Forms + 自動生成試算表 12 欄格式)
+        // ==========================================
+        const OFFICIAL_PARTNER_EMAIL = "vibespot.tw@gmail.com";
+        let lastGeneratedSheetRow = "";
+
+        function copyOfficialEmail() {
+            copyTextToClipboard(OFFICIAL_PARTNER_EMAIL, `已複製官方合作信箱：${OFFICIAL_PARTNER_EMAIL}`);
+        }
+
+        function openPartnerModal() {
+            document.getElementById('partnerModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePartnerModal() {
+            const modal = document.getElementById('partnerModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function resetAndClosePartnerModal() {
+            document.getElementById('partnerForm').reset();
+            document.getElementById('partnerForm').classList.remove('hidden');
+            document.getElementById('partnerSuccessBox').classList.add('hidden');
+            closePartnerModal();
+        }
+
+        function autoSelectPartnerBudget() {
+            const val = parseInt(document.getElementById('pPriceAvg').value, 10);
+            const budgetSelect = document.getElementById('pBudget');
+            if (isNaN(val)) return;
+            if (val === 0) budgetSelect.value = 'free';
+            else if (val <= 300) budgetSelect.value = 'budget';
+            else if (val <= 800) budgetSelect.value = 'mid';
+            else if (val <= 1500) budgetSelect.value = 'mid-high';
+            else budgetSelect.value = 'luxury';
+        }
+
+        function cleanCsvCell(str) {
+            return String(str || '').replace(/[\r\n]+/g, ' ').replace(/,/g, '、').trim();
+        }
+
+        function collectPartnerPayload() {
+            const name = cleanCsvCell(document.getElementById('pName').value);
+            const type = document.getElementById('pType').value;
+            const city = cleanCsvCell(document.getElementById('pCity').value);
+            const district = cleanCsvCell(document.getElementById('pDistrict').value);
+            const category = cleanCsvCell(document.getElementById('pCategory').value);
+            const priceAvg = Math.max(0, parseInt(document.getElementById('pPriceAvg').value || '0', 10) || 0);
+            const budget = document.getElementById('pBudget').value;
+            const rating = parseFloat(document.getElementById('pRating').value || '4.6') || 4.6;
+            const address = cleanCsvCell(document.getElementById('pAddress').value);
+
+            const menuPairs = [1, 2, 3].map(i => {
+                const mName = cleanCsvCell(document.getElementById(`pMenuName${i}`).value).replace(/[|｜:：]/g, '');
+                const mPrice = cleanCsvCell(document.getElementById(`pMenuPrice${i}`).value).replace(/[|｜:：\$]/g, '');
+                if (!mName) return '';
+                return `${mName}:${mPrice || priceAvg}`;
+            }).filter(Boolean);
+            const menu = menuPairs.join('|') || (type === 'food' ? `招牌推薦:${priceAvg}` : `入場門票:${priceAvg}`);
+
+            const affiliateText = cleanCsvCell(document.getElementById('pAffiliateText').value) || (type === 'food' ? `線上預約 ${name} 與查詢優惠` : `購買 ${name} 優惠門票`);
+            const affiliateUrl = cleanCsvCell(document.getElementById('pAffiliateUrl').value) || `https://www.google.com/search?q=${encodeURIComponent(name + ' 優惠')}`;
+
+            const planEl = document.querySelector('input[name="plan"]:checked');
+            const plan = planEl ? planEl.value : '精選置頂廣告曝光';
+            const contactName = document.getElementById('pContactName').value.trim();
+            const contactLinePhone = document.getElementById('pContactLinePhone').value.trim();
+            const contactEmail = document.getElementById('pContactEmail').value.trim();
+            const contactNote = document.getElementById('pContactNote').value.trim();
+
+            // 100% 對應 Google 試算表 12 欄順序：name,type,city,district,category,budget,priceAvg,rating,address,menu,affiliateText,affiliateUrl
+            const sheetReadyRow = [
+                name, type, city, district, category, budget, priceAvg, rating, address, menu, affiliateText, affiliateUrl
+            ].join(',');
+
+            return {
+                plan, name, type, city, district, category, budget, priceAvg, rating, address, menu, affiliateText, affiliateUrl,
+                contactName, contactLinePhone, contactEmail, contactNote, sheetReadyRow
+            };
+        }
+
+        async function handlePartnerSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = document.getElementById('partnerSubmitBtn');
+            const payload = collectPartnerPayload();
+
+            document.getElementById('pMenuCombined').value = payload.menu;
+            document.getElementById('pSheetReadyRow').value = payload.sheetReadyRow;
+            lastGeneratedSheetRow = payload.sheetReadyRow;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>送出中...</span>`;
+
+            try {
+                const formData = new FormData(form);
+                const encoded = new URLSearchParams(formData).toString();
+                const res = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: encoded
+                });
+                if (!res.ok) throw new Error('Form submission error');
+                showPartnerSuccessState(payload.sheetReadyRow);
+                showToast('合作提案已成功送出！我們將盡快與您聯繫');
+            } catch (err) {
+                // 若為本機預覽非 Netlify 環境，仍顯示整理結果並引導一鍵寄信至官方信箱
+                showPartnerSuccessState(payload.sheetReadyRow);
+                showToast('已為您整理提案內容，建議點擊「寄送至官方信箱」確保送達！');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-regular fa-paper-plane"></i><span>送出合作與收錄提案</span>`;
+            }
+        }
+
+        function showPartnerSuccessState(sheetRow) {
+            document.getElementById('generatedSheetRowPreview').textContent = sheetRow;
+            document.getElementById('partnerForm').classList.add('hidden');
+            document.getElementById('partnerSuccessBox').classList.remove('hidden');
+        }
+
+        function copyGeneratedSheetRow() {
+            if (!lastGeneratedSheetRow) return;
+            copyTextToClipboard(lastGeneratedSheetRow, '已複製 12 欄試算表格式！可直接貼到 Google 試算表並點「分割文字成不同欄」');
+        }
+
+        function sendPartnerViaEmail() {
+            const p = collectPartnerPayload();
+            const subject = `【隨心覓境商家合作洽談】${p.name || '新店家申請'} - ${p.plan}`;
+            const bodyLines = [
+                `您好，隨心覓境團隊：`,
+                ``,
+                `我希望洽談【${p.plan}】，以下為店家與聯絡資訊：`,
+                `• 店家／景點名稱：${p.name || '（待填）'}`,
+                `• 類型與分類：${p.type === 'spot' ? '景點' : '餐廳'} / ${p.category || '（待填）'}`,
+                `• 所在地區：${p.city} ${p.district}`,
+                `• 完整地址：${p.address || '（待填）'}`,
+                `• 平均消費與評分：$${p.priceAvg} / ★${p.rating}`,
+                `• 招牌菜單／票價：${p.menu}`,
+                `• 訂位／官網連結：${p.affiliateUrl}`,
+                ``,
+                `【窗口聯絡方式】`,
+                `• 聯絡人：${p.contactName || '（待填）'}`,
+                `• 電話／LINE：${p.contactLinePhone || '（待填）'}`,
+                `• Email：${p.contactEmail || '（待填）'}`,
+                `• 合作說明：${p.contactNote || '無'}`,
+                ``,
+                `--- 以下為 Google 試算表可直接貼上格式 (12欄) ---`,
+                p.sheetReadyRow
+            ];
+            const mailtoUrl = `mailto:${OFFICIAL_PARTNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+            window.location.href = mailtoUrl;
+            showToast(`正在開啟郵件軟體寄送至 ${OFFICIAL_PARTNER_EMAIL}`);
         }
     </script>
 </body>
