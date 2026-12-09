@@ -1,0 +1,3443 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO 核心 Meta Tags -->
+    <title>隨心覓境 VibeSpot｜台灣質感餐廳與私房景點策展指南・客製化情境推薦</title>
+    <meta name="description" content="隨心覓境 VibeSpot 專為追求生活質感的你打造。依據約會、聚餐、一人獨處、親子出遊等情境與預算，精準推薦全台灣特色餐廳、老宅咖啡、無菜單料理、自助百匯與秘境景點，附完整菜單、票價與真實評價。">
+    <meta name="keywords" content="台灣餐廳推薦, 台北約會餐廳, 台中燒肉, 台南美食, 高雄景點, 宜蘭秘境, 客製化餐廳推薦, 隨心覓境, VibeSpot">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph 社群分享預覽標籤 (LINE / FB / IG) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="隨心覓境 VibeSpot｜今天想去哪裡？專屬於你的質感美食與景點策展">
+    <meta property="og:description" content="篩選你的出遊目的、預算與交通需求，一秒發掘全台灣精選好評餐廳與私房景點，即時同步最新菜單與票價。">
+    <meta property="og:site_name" content="隨心覓境 VibeSpot">
+
+    <!-- Google 搜尋引擎 JSON-LD 結構化資料 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "隨心覓境 VibeSpot",
+      "alternateName": "VibeSpot Taiwan Curated Guide",
+      "description": "台灣客製化質感餐廳與景點策展推薦平台，提供詳細菜單、票價、評價與情境篩選。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://vibespot.tw/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Serif TC (高級襯線標題) & Noto Sans TC (內文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#FDFCFA',
+                            100: '#FAF8F5',
+                            200: '#F2EFE9',
+                            300: '#E6E2DC',
+                            400: '#D1CBC1',
+                        },
+                        forest: {
+                            700: '#31453E',
+                            800: '#24332E',
+                            900: '#1A2421',
+                            950: '#111816',
+                        },
+                        terracotta: {
+                            400: '#D0845B',
+                            500: '#B86B43',
+                            600: '#9C5531',
+                        },
+                        ochre: {
+                            500: '#C59B27',
+                            600: '#A6801B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 雜誌編輯風細膩捲軸與微互動 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #1A2421;
+            font-feature-settings: "palt";
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1CBC1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B86B43;
+        }
+
+        /* 精緻紙張噪點背景紋理 */
+        .editorial-hero-bg {
+            background-image:
+                radial-gradient(circle at 88% 18%, rgba(184, 107, 67, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(26, 36, 33, 0.04) 0%, transparent 40%);
+        }
+
+        /* 雜誌卡片懸停微動畫 */
+        .editorial-card {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+            animation: cardFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .editorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 44px -16px rgba(26, 36, 33, 0.14);
+            border-color: #B86B43;
+        }
+        .editorial-card:hover .card-img {
+            transform: scale(1.06);
+        }
+        .card-img {
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 骨架屏微光 */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #F2EFE9 25%, #FAF8F5 50%, #F2EFE9 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        /* 精緻篩選膠囊選中狀態 */
+        .filter-pill {
+            transition: all 0.2s ease;
+        }
+        .filter-pill-active {
+            background-color: #1A2421 !important;
+            color: #FAF8F5 !important;
+            border-color: #1A2421 !important;
+        }
+        .filter-pill-active .pill-dot {
+            background-color: #D0845B !important;
+        }
+
+        /* 雲端同步呼吸燈 */
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.3); }
+        }
+        .live-dot {
+            animation: livePulse 2.2s infinite ease-in-out;
+        }
+
+        /* 細線分隔裝飾 */
+        .hairline-b {
+            border-bottom: 1px solid #E6E2DC;
+        }
+        .hairline-t {
+            border-top: 1px solid #E6E2DC;
+        }
+
+        /* 彈窗進場動效 */
+        .modal-panel {
+            animation: modalReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalReveal {
+            from { opacity: 0; transform: translateY(16px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- 頂部極簡雜誌導覽列 -->
+    <header class="sticky top-0 z-40 bg-ivory-100/95 backdrop-blur-md hairline-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-3">
+            <!-- 品牌識別 -->
+            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 border border-forest-900 flex items-center justify-center bg-forest-900 text-ivory-100 transition-colors group-hover:bg-terracotta-500 group-hover:border-terracotta-500">
+                    <span class="font-display italic text-2xl font-bold tracking-tighter">V</span>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-forest-900">隨心覓境</span>
+                        <span class="font-display italic text-sm sm:text-base text-terracotta-600 font-semibold tracking-wider">VibeSpot</span>
+                    </div>
+                    <p class="text-[10px] tracking-[0.2em] uppercase text-stone-500 hidden sm:block">Taiwan Curated Dining & Escape Guide</p>
+                </div>
+            </a>
+
+            <!-- 右側策展功能列 -->
+            <div class="flex items-center gap-2 sm:gap-3.5">
+                <!-- 雲端試算表即時同步狀態按鈕 -->
+                <button onclick="syncGoogleSheet(true)" id="syncStatusBtn" title="點擊立即從 Google 試算表重新同步最新店家資料" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-wider font-medium text-forest-900 border border-ivory-300 hover:border-forest-900 bg-white transition">
+                    <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500 live-dot"></span>
+                    <span id="syncStatusText">試算表同步中...</span>
+                    <i id="syncSpinner" class="fa-solid fa-rotate text-[10px] text-stone-400"></i>
+                </button>
+
+                <!-- 靈感盲盒 (桌機文字 / 手機精簡圖示) -->
+                <button onclick="openRandomPicker()" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-xs tracking-wider font-medium text-forest-900 border border-ivory-400 hover:border-forest-900 bg-ivory-50 transition" title="靈感盲盒・隨機推薦">
+                    <i class="fa-solid fa-compass text-terracotta-500"></i>
+                    <span class="hidden md:inline">靈感盲盒・隨機推薦</span>
+                    <span class="md:hidden">盲盒</span>
+                </button>
+
+                <!-- 私藏清單 -->
+                <button onclick="toggleSavedDrawer()" class="relative inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 bg-forest-900 hover:bg-forest-800 text-ivory-100 text-xs tracking-widest uppercase font-medium transition">
+                    <i class="fa-regular fa-bookmark text-terracotta-400"></i>
+                    <span class="hidden xs:inline sm:inline">私藏清單</span>
+                    <span id="savedCountBadge" class="px-1.5 py-0.5 text-[10px] bg-terracotta-500 text-white font-sans font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 雜誌風不對稱 Hero 橫幅 -->
+    <section class="relative bg-ivory-100 editorial-hero-bg pt-8 pb-8 sm:pt-14 sm:pb-12 hairline-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-8 sm:mb-10">
+                <div class="lg:col-span-8">
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs tracking-[0.22em] uppercase text-terracotta-600 font-semibold mb-3.5">
+                        <span class="w-8 h-[1px] bg-terracotta-500"></span>
+                        <span>ISSUE NO. 2026 — THE ART OF GOING OUT</span>
+                        <span class="hidden sm:inline text-stone-300">|</span>
+                        <span id="heroSyncBadge" class="inline-flex items-center gap-1.5 tracking-normal normal-case font-medium text-forest-800 bg-white/80 border border-ivory-300 px-2.5 py-0.5 text-[11px]">
+                            <i class="fa-solid fa-cloud-arrow-down text-terracotta-500 text-[10px]"></i>
+                            <span>即時串接雲端資料庫</span>
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-forest-900 leading-[1.22] tracking-tight">
+                        為每一次相聚與獨處，<br class="hidden sm:inline">
+                        策展最契合的<span class="italic font-normal text-terracotta-600 underline decoration-ivory-400 decoration-1 underline-offset-8">味蕾與風景</span>。
+                    </h1>
+                </div>
+                <div class="lg:col-span-4 lg:pb-1">
+                    <p class="text-sm text-stone-600 leading-relaxed font-light border-l-2 border-terracotta-500 pl-4">
+                        即時收錄全台灣 <strong id="heroTotalCount" class="font-semibold text-forest-900">42+ 處</strong> 嚴選餐廳、老宅咖啡、自助百匯與私房秘境。透過多維度情境篩選，即時查閱完整菜單、門票價位與真實評價。
+                    </p>
+                    <!-- 統計數字小卡片 -->
+                    <div class="grid grid-cols-3 gap-2 mt-4 pl-4 text-center">
+                        <div class="bg-white/80 border border-ivory-300 py-2 px-1">
+                            <span id="statTotal" class="block font-serif text-base font-bold text-forest-900">42</span>
+                            <span class="text-[10px] text-stone-500">總精選據點</span>
+                        </div>
+                        <div class="bg-white/80 border border-ivory-300 py-2 px-1">
+                            <span id="statSheet" class="block font-serif text-base font-bold text-terracotta-600">--</span>
+                            <span class="text-[10px] text-stone-500">雲端同步</span>
+                        </div>
+                        <div class="bg-white/80 border border-ivory-300 py-2 px-1">
+                            <span id="statRegions" class="block font-serif text-base font-bold text-forest-900">9</span>
+                            <span class="text-[10px] text-stone-500">涵蓋縣市</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 高級策展級多維度篩選控制台 -->
+            <!-- ========================================== -->
+            <div class="bg-ivory-50 border border-ivory-300 shadow-[0_14px_36px_-16px_rgba(26,36,33,0.1)]">
+
+                <!-- 頂部工具列：大類別切換 + 即時關鍵字搜尋 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 hairline-b">
+                    <!-- 大類別頁籤 -->
+                    <div class="lg:col-span-7 flex hairline-b lg:border-b-0 lg:border-r border-ivory-300">
+                        <button type="button" onclick="setCategory('all')" id="cat-all" class="cat-tab flex-1 py-4 px-2 sm:px-3 text-xs sm:text-sm font-serif font-bold tracking-wider transition border-b-2 border-forest-900 text-forest-900 bg-white">
+                            全部策展 (<span id="tabCountAll">42</span>)
+                        </button>
+                        <button type="button" onclick="setCategory('restaurant')" id="cat-restaurant" class="cat-tab flex-1 py-4 px-2 sm:px-3 text-xs sm:text-sm font-serif font-medium tracking-wider transition border-b-2 border-transparent text-stone-500 hover:text-forest-900">
+                            饕客美饌 (<span id="tabCountFood">0</span>)
+                        </button>
+                        <button type="button" onclick="setCategory('attraction')" id="cat-attraction" class="cat-tab flex-1 py-4 px-2 sm:px-3 text-xs sm:text-sm font-serif font-medium tracking-wider transition border-b-2 border-transparent text-stone-500 hover:text-forest-900">
+                            風土漫遊 (<span id="tabCountSpot">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- 關鍵字搜尋框 -->
+                    <div class="lg:col-span-5 relative flex items-center bg-white">
+                        <i class="fa-solid fa-magnifying-glass text-stone-400 text-xs pl-5"></i>
+                        <input type="text" id="keywordInput" oninput="applyFilters()" placeholder="搜尋店名、行政區、菜色（如：饗食天堂、和牛、信義區...）" class="w-full py-3.5 px-3.5 text-xs sm:text-sm bg-transparent text-forest-900 placeholder-stone-400 focus:outline-none">
+                        <button id="clearSearchBtn" onclick="clearKeyword()" class="hidden pr-4 text-xs text-stone-400 hover:text-forest-900" aria-label="清除搜尋">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 篩選主體區 -->
+                <div class="p-5 sm:p-8 space-y-6">
+
+                    <!-- 第一層：目的地縣市 & 交通可達性 & 單人預算 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pb-6 hairline-b">
+                        <!-- 1. 縣市選擇 (動態更新) -->
+                        <div>
+                            <label for="regionSelect" class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold mb-2">
+                                01 / 目的地縣市
+                            </label>
+                            <div class="relative">
+                                <select id="regionSelect" onchange="applyFilters()" class="w-full py-2.5 pl-3.5 pr-9 bg-white border border-ivory-300 text-xs sm:text-sm font-medium text-forest-900 focus:outline-none focus:border-forest-900 appearance-none cursor-pointer">
+                                    <option value="all">全台灣地區 (不限縣市)</option>
+                                    <option value="台北">台北市 Taipei</option>
+                                    <option value="新北">新北市 New Taipei</option>
+                                    <option value="桃園">桃園市 Taoyuan</option>
+                                    <option value="新竹">新竹縣市 Hsinchu</option>
+                                    <option value="台中">台中市 Taichung</option>
+                                    <option value="台南">台南市 Tainan</option>
+                                    <option value="高雄">高雄市 Kaohsiung</option>
+                                    <option value="宜蘭">宜蘭縣 Yilan</option>
+                                    <option value="花蓮">花蓮縣 Hualien</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- 2. 交通便利度 -->
+                        <div>
+                            <label for="transitSelect" class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold mb-2">
+                                02 / 交通與停車需求
+                            </label>
+                            <div class="relative">
+                                <select id="transitSelect" onchange="applyFilters()" class="w-full py-2.5 pl-3.5 pr-9 bg-white border border-ivory-300 text-xs sm:text-sm font-medium text-forest-900 focus:outline-none focus:border-forest-900 appearance-none cursor-pointer">
+                                    <option value="all">不限交通方式</option>
+                                    <option value="捷運站旁">捷運 / 輕軌步行可達</option>
+                                    <option value="好停車">附設停車場 / 周邊好停車</option>
+                                    <option value="自駕兜風">適合自駕山海線兜風</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- 3. 預算區間 -->
+                        <div>
+                            <label for="budgetSelect" class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold mb-2">
+                                03 / 單人預算或門票
+                            </label>
+                            <div class="relative">
+                                <select id="budgetSelect" onchange="applyFilters()" class="w-full py-2.5 pl-3.5 pr-9 bg-white border border-ivory-300 text-xs sm:text-sm font-medium text-forest-900 focus:outline-none focus:border-forest-900 appearance-none cursor-pointer">
+                                    <option value="all">不限預算區間</option>
+                                    <option value="free">免費入園 / 免門票 ($0)</option>
+                                    <option value="low">平價親民 ($300 以下)</option>
+                                    <option value="mid">小資質感 ($300 - $800)</option>
+                                    <option value="high">中價位享受 ($800 - $1,500)</option>
+                                    <option value="luxury">奢華犒賞 ($1,500 以上)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 手機版進階篩選展開切換鈕 -->
+                    <div class="md:hidden">
+                        <button type="button" onclick="toggleAdvancedFilters()" id="mobileAdvToggleBtn" class="w-full py-2.5 px-4 bg-white border border-ivory-300 text-xs font-medium text-forest-900 flex items-center justify-between">
+                            <span><i class="fa-solid fa-sliders text-terracotta-500 mr-2"></i>展開進階篩選（氛圍情境、菜系、設施）</span>
+                            <i id="mobileAdvIcon" class="fa-solid fa-chevron-down text-[10px] text-stone-400 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- 進階篩選區塊 (桌機常駐，手機可收合) -->
+                    <div id="advancedFilterBody" class="hidden md:block space-y-6">
+                        <!-- 第二層：今天的目的與氛圍（複選） -->
+                        <div class="pb-6 hairline-b">
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold">
+                                    04 / 出遊目的與氛圍情境 <span class="text-stone-400 font-normal normal-case tracking-normal ml-1">(可複選，系統將自動計算契合度)</span>
+                                </label>
+                            </div>
+                            <div class="flex flex-wrap gap-2" id="vibeChips">
+                                <button type="button" data-val="浪漫約會" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>浪漫約會・紀念日
+                                </button>
+                                <button type="button" data-val="多人聚餐" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>多人聚餐・慶生歡聚
+                                </button>
+                                <button type="button" data-val="一人獨處" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>一人獨處・閱讀放空
+                                </button>
+                                <button type="button" data-val="親子同樂" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>家庭親子・假日放電
+                                </button>
+                                <button type="button" data-val="設計美拍" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>建築美學・設計感美拍
+                                </button>
+                                <button type="button" data-val="深夜微醺" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>深夜食堂・微醺小酌
+                                </button>
+                                <button type="button" data-val="雨天備案" onclick="toggleMultiFilter(this, 'vibes')" class="filter-pill px-3.5 py-2 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs font-medium flex items-center gap-2">
+                                    <span class="pill-dot w-1.5 h-1.5 rounded-full bg-stone-300"></span>雨天室內・舒適避暑
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 第三層：料理與景點細分類 (可複選) -->
+                        <div class="pb-6 hairline-b">
+                            <label class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold mb-3">
+                                05 / 料理菜系或景點主題 <span class="text-stone-400 font-normal normal-case tracking-normal ml-1">(可複選)</span>
+                            </label>
+                            <div class="flex flex-wrap gap-2" id="subTypeChips">
+                                <button type="button" data-val="燒肉鍋物" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    燒肉 / 頂級鍋物
+                                </button>
+                                <button type="button" data-val="自助百匯" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    自助百匯 / 吃到飽
+                                </button>
+                                <button type="button" data-val="精品咖啡甜點" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    精品咖啡 / 職人甜點
+                                </button>
+                                <button type="button" data-val="餐酒館酒吧" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    餐酒館 / 特色酒吧
+                                </button>
+                                <button type="button" data-val="台菜中式" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    經典台菜 / 在地老字號
+                                </button>
+                                <button type="button" data-val="日料無菜單" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    精緻日料 / 西餐排餐
+                                </button>
+                                <button type="button" data-val="藝文展覽" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    美術館 / 文創古蹟
+                                </button>
+                                <button type="button" data-val="地標樂園" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    地標觀景 / 主題樂園
+                                </button>
+                                <button type="button" data-val="自然山海" onclick="toggleMultiFilter(this, 'subTypes')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs">
+                                    自然秘境 / 山海景觀
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 第四層：貼心設施與特別要求（嚴格篩選，可複選） -->
+                        <div>
+                            <label class="block text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold mb-3">
+                                06 / 貼心設施與特別要求 <span class="text-stone-400 font-normal normal-case tracking-normal ml-1">(勾選後僅顯示完全符合之地點)</span>
+                            </label>
+                            <div class="flex flex-wrap gap-2" id="featureChips">
+                                <button type="button" data-val="可線上訂位" onclick="toggleMultiFilter(this, 'features')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar-check text-terracotta-500"></i> 可線上訂位/購票
+                                </button>
+                                <button type="button" data-val="不限時有插座" onclick="toggleMultiFilter(this, 'features')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plug text-terracotta-500"></i> 不限時 / 附插座
+                                </button>
+                                <button type="button" data-val="寵物友善" onclick="toggleMultiFilter(this, 'features')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-paw text-terracotta-500"></i> 寵物友善
+                                </button>
+                                <button type="button" data-val="景觀夜景" onclick="toggleMultiFilter(this, 'features')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-mountain-sun text-terracotta-500"></i> 絕美景觀 / 夕陽夜景
+                                </button>
+                                <button type="button" data-val="有包廂" onclick="toggleMultiFilter(this, 'features')" class="filter-pill px-3 py-1.5 border border-ivory-300 bg-white hover:border-forest-900 text-stone-700 text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-door-closed text-terracotta-500"></i> 獨立包廂 / 隱密性高
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 篩選器底部行動列 -->
+                <div class="bg-ivory-200/70 px-5 sm:px-8 py-4 hairline-t flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                        <button type="button" onclick="resetAllFilters()" class="text-xs text-stone-500 hover:text-forest-900 underline underline-offset-4 transition">
+                            重設全部條件
+                        </button>
+                        <button type="button" id="sheetOnlyToggle" onclick="toggleSheetOnly()" class="px-3 py-1.5 border border-ivory-400 bg-white hover:border-terracotta-500 text-forest-900 text-[11px] font-medium transition flex items-center gap-1.5">
+                            <span id="sheetOnlyDot" class="w-1.5 h-1.5 rounded-full bg-stone-300"></span>
+                            <span>僅看試算表同步店家</span>
+                        </button>
+                        <span id="activeConditionCount" class="text-xs text-stone-500 hidden lg:inline">目前顯示完整精選名錄</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button type="button" onclick="openRandomPicker()" class="flex-1 sm:flex-initial justify-center px-5 py-3 border border-forest-900 bg-white hover:bg-ivory-100 text-forest-900 text-xs tracking-wider font-semibold transition flex items-center gap-2">
+                            <i class="fa-solid fa-shuffle text-terracotta-500"></i>
+                            <span>幫我決定</span>
+                        </button>
+                        <button type="button" onclick="scrollToResults()" class="flex-1 sm:flex-initial justify-center px-7 py-3 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-widest uppercase font-semibold transition flex items-center gap-2">
+                            <span>探索精選結果 (<span id="matchCountBtn">42</span>)</span>
+                            <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 策展推薦結果展示區 -->
+    <!-- ========================================== -->
+    <main id="resultsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+        <!-- 標題與排序控制列 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 hairline-b">
+            <div>
+                <div class="flex items-center gap-2.5 mb-1">
+                    <span class="text-[11px] tracking-[0.2em] uppercase text-terracotta-600 font-semibold">CURATED DIRECTORY</span>
+                    <button onclick="syncGoogleSheet(true)" class="sm:hidden text-[11px] text-forest-800 underline underline-offset-2 inline-flex items-center gap-1">
+                        <i class="fa-solid fa-rotate text-[10px]"></i> 重新同步試算表
+                    </button>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 flex flex-wrap items-center gap-3">
+                    <span>嚴選推薦名錄</span>
+                    <span id="resultCounterBadge" class="font-sans text-xs font-medium bg-ivory-200 text-forest-900 px-3 py-1 border border-ivory-300">共 42 處</span>
+                </h2>
+            </div>
+
+            <!-- 排序下拉選單 -->
+            <div class="flex items-center gap-3 self-start sm:self-end">
+                <label for="sortSelect" class="text-xs text-stone-500">排序依據：</label>
+                <select id="sortSelect" onchange="applyFilters()" class="bg-white border border-ivory-300 px-3.5 py-2 text-xs font-medium text-forest-900 focus:outline-none focus:border-forest-900 cursor-pointer">
+                    <option value="match">最新同步 & 契合度優先</option>
+                    <option value="rating">Google 評分最高</option>
+                    <option value="reviews">人氣評論數最多</option>
+                    <option value="priceAsc">平均消費：由低至高</option>
+                    <option value="priceDesc">平均消費：由高至低</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 已啟用條件快捷移除列 -->
+        <div id="activeFilterChipsBar" class="hidden flex-wrap items-center gap-2 mb-6"></div>
+
+        <!-- 卡片網格 -->
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- 首次載入顯示優雅骨架屏，資料載入後立即替換 -->
+        </div>
+
+        <!-- 查無結果空狀態 -->
+        <div id="emptyState" class="hidden text-center py-20 bg-white border border-ivory-300 my-6 px-4">
+            <p class="font-display italic text-3xl text-stone-400 mb-2">No Exact Matches Found</p>
+            <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">目前篩選條件較為嚴格，暫無完全相符的地點</h3>
+            <p class="text-stone-500 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed">
+                建議取消部分「貼心設施」勾選，或將「預算區間」調整為不限，讓編輯部為您呈現更多質感好去處。
+            </p>
+            <button onclick="resetAllFilters()" class="px-6 py-3 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-widest uppercase font-semibold transition">
+                重設篩選條件・瀏覽全部精選推薦
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 低調高級的 Footer 與雲端同步資訊 -->
+    <!-- ========================================== -->
+    <footer class="bg-forest-900 text-ivory-200 hairline-t mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-forest-800">
+                <!-- 品牌理念 -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 border border-ivory-300 flex items-center justify-center text-ivory-100 font-display italic text-lg font-bold">V</div>
+                        <span class="font-serif text-xl font-bold tracking-wide text-white">隨心覓境 VibeSpot</span>
+                    </div>
+                    <p class="text-xs text-stone-400 leading-relaxed mb-5 max-w-sm">
+                        我們相信每一次的出走與用餐，都值得被用心對待。透過細膩的情境標籤與雲端即時同步的菜單票價資料庫，縮短你做決定的時間，把美好留給體驗本身。
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-stone-400">
+                        <span>全台收錄：<strong id="footerTotalCount" class="text-ivory-100">42</strong> 處精選據點</span>
+                        <span>•</span>
+                        <span id="footerSyncTime">Google 試算表即時同步</span>
+                    </div>
+                </div>
+
+                <!-- 熱門策展分類捷徑 -->
+                <div class="md:col-span-3">
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-terracotta-400 font-semibold mb-4">熱門主題策展</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-300">
+                        <li><button onclick="quickPreset('台北', '浪漫約會')" class="hover:text-white transition">台北紀念日・浪漫約會餐廳</button></li>
+                        <li><button onclick="quickPreset('all', '自助百匯')" class="hover:text-white transition">全台人氣自助百匯・吃到飽推薦</button></li>
+                        <li><button onclick="quickPreset('台中', '多人聚餐')" class="hover:text-white transition">台中人氣燒肉與聚餐名店</button></li>
+                        <li><button onclick="quickPreset('台南', '台菜中式')" class="hover:text-white transition">台南府城老字號與文創散步</button></li>
+                        <li><button onclick="quickPreset('all', '雨天備案')" class="hover:text-white transition">週末雨天備案・室內美術館</button></li>
+                    </ul>
+                </div>
+
+                <!-- 商業合作與聯盟變現說明 -->
+                <div class="md:col-span-4">
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-terracotta-400 font-semibold mb-4">商家收錄 & 聯盟合作</h4>
+                    <p class="text-xs text-stone-400 leading-relaxed mb-4">
+                        本站已串接雲端試算表資料庫，新增店家即可自動同步呈現。部分餐廳訂位與景點門票連結採用聯盟行銷合作機制，讀者透過專屬連結預訂可享合作優惠，本站亦會獲得微薄分潤以維持營運。
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="syncGoogleSheet(true)" class="px-4 py-2 border border-terracotta-500/70 hover:bg-terracotta-500 text-xs text-ivory-100 transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i> 立即同步試算表
+                        </button>
+                        <button onclick="showToast('已開啟商家合作提案：可串接您的聯繫表單或 LINE 官方帳號！')" class="px-4 py-2 border border-stone-600 hover:border-ivory-200 text-xs text-ivory-100 transition">
+                            推薦優質店家 / 洽談合作
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
+                <p>© 2026 隨心覓境 VibeSpot Taiwan. All Rights Reserved.</p>
+                <p>菜單價格與營業時間僅供參考，實際資訊請以各店家官方公告為準。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到頂部浮動按鈕 -->
+    <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-5 z-30 hidden w-11 h-11 bg-forest-900/90 hover:bg-terracotta-500 text-ivory-100 border border-white/15 shadow-xl items-center justify-center transition" aria-label="回到頂部">
+        <i class="fa-solid fa-arrow-up text-xs"></i>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- 1. 雜誌級詳情檢視彈窗 (Detail Modal) -->
+    <!-- ========================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-forest-950/75 backdrop-blur-sm transition-opacity" onclick="closeDetailModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+            <div class="modal-panel relative w-full max-w-4xl bg-ivory-50 border border-ivory-300 shadow-2xl overflow-hidden my-4">
+
+                <!-- 頂部封面視覺區 -->
+                <div class="relative h-56 sm:h-72 bg-forest-900 overflow-hidden">
+                    <img id="modalCoverImg" src="" alt="" class="w-full h-full object-cover opacity-85">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/45 to-transparent"></div>
+
+                    <!-- 頂部關閉與標籤 -->
+                    <div class="absolute top-0 inset-x-0 p-4 sm:p-6 flex items-center justify-between">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="modalTypeBadge" class="px-3 py-1 bg-forest-900/90 text-ivory-100 text-[11px] tracking-widest uppercase font-medium border border-white/15">饕客美饌</span>
+                            <span id="modalRegionBadge" class="px-3 py-1 bg-terracotta-500 text-white text-[11px] tracking-wider font-semibold">台北市</span>
+                            <span id="modalLiveBadge" class="hidden px-2.5 py-1 bg-emerald-900/90 text-emerald-100 text-[10px] tracking-wider font-medium border border-emerald-400/30">
+                                <i class="fa-solid fa-bolt mr-1"></i>雲端最新同步
+                            </span>
+                        </div>
+                        <button onclick="closeDetailModal()" class="w-9 h-9 bg-forest-950/70 hover:bg-forest-900 text-white border border-white/20 flex items-center justify-center transition" aria-label="關閉視窗">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- 底部標題與評分 -->
+                    <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+                        <div>
+                            <p id="modalSubType" class="text-xs tracking-[0.2em] uppercase text-terracotta-400 font-semibold mb-1">精品咖啡甜點</p>
+                            <h2 id="modalTitle" class="font-serif text-2xl sm:text-4xl font-bold tracking-tight">地點名稱</h2>
+                            <p id="modalSubtitle" class="text-ivory-200 text-xs sm:text-sm mt-1.5 font-light">一句話特色亮點</p>
+                        </div>
+
+                        <div class="shrink-0 bg-ivory-50 text-forest-900 px-4 py-2.5 border border-ivory-300 self-start sm:self-end">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="text-xs text-ochre-600"><i class="fa-solid fa-star"></i></span>
+                                <span id="modalRating" class="font-serif text-xl font-bold">4.8</span>
+                                <span id="modalReviewsCount" class="text-[11px] text-stone-500">(2,150 則評價)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 內容滾動區 -->
+                <div class="p-5 sm:p-8 max-h-[62vh] overflow-y-auto space-y-8">
+
+                    <!-- 基本資訊三欄網格 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 bg-white border border-ivory-300 text-xs sm:text-sm">
+                        <div class="sm:border-r border-ivory-300 sm:pr-4">
+                            <span class="block text-[10px] tracking-[0.15em] uppercase text-stone-400 font-semibold mb-1">ADDRESS / 地址位置</span>
+                            <p id="modalAddress" class="font-medium text-forest-900 leading-snug">台北市大安區...</p>
+                            <button onclick="copyModalAddress()" class="mt-1.5 text-[11px] text-terracotta-600 hover:text-terracotta-500 font-semibold inline-flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> 複製完整地址
+                            </button>
+                        </div>
+                        <div class="sm:border-r border-ivory-300 sm:px-4">
+                            <span class="block text-[10px] tracking-[0.15em] uppercase text-stone-400 font-semibold mb-1">HOURS / 營業時間</span>
+                            <p id="modalHours" class="font-medium text-forest-900 leading-snug">11:30 - 21:30</p>
+                            <p id="modalTransit" class="mt-1.5 text-[11px] text-stone-500">捷運站旁</p>
+                        </div>
+                        <div class="sm:pl-4">
+                            <span class="block text-[10px] tracking-[0.15em] uppercase text-stone-400 font-semibold mb-1">AVERAGE / 平均消費</span>
+                            <p id="modalPriceText" class="font-serif text-base font-bold text-terracotta-600">$400 - $600 / 人</p>
+                        </div>
+                    </div>
+
+                    <!-- 編輯部策展短評 -->
+                    <div>
+                        <h4 class="text-[11px] tracking-[0.2em] uppercase text-stone-400 font-semibold mb-2">EDITOR'S NOTE / 編輯部推薦理由</h4>
+                        <p id="modalDescription" class="text-stone-700 text-sm leading-relaxed font-normal border-l-2 border-forest-900 pl-4 py-1">
+                            詳細介紹文字...
+                        </p>
+                        <!-- 情境與設施標籤 -->
+                        <div id="modalTagsContainer" class="flex flex-wrap gap-2 mt-4"></div>
+                    </div>
+
+                    <!-- 精選菜單 / 票價清單 -->
+                    <div>
+                        <div class="flex items-center justify-between pb-2 mb-4 hairline-b">
+                            <h4 id="modalMenuTitle" class="font-serif text-lg font-bold text-forest-900">
+                                招牌菜單與參考價格
+                            </h4>
+                            <span class="text-[11px] text-stone-400">價格僅供參考，依現場菜單為準</span>
+                        </div>
+                        <div id="modalMenuList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- 精選真實體驗短評 -->
+                    <div>
+                        <h4 class="font-serif text-lg font-bold text-forest-900 pb-2 mb-4 hairline-b">
+                            精選食記與旅人評價
+                        </h4>
+                        <div id="modalUserReviews" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- 底部商業變現導流 & 私藏行動列 -->
+                <div class="bg-ivory-200/80 px-5 sm:px-8 py-4 hairline-t flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                        <button id="modalSaveBtn" onclick="toggleSaveFromModal()" class="flex-1 sm:flex-initial px-4 py-3 border border-forest-900 bg-white hover:bg-ivory-100 text-forest-900 text-xs tracking-wider font-semibold transition flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-bookmark text-terracotta-500"></i>
+                            <span>收入私藏</span>
+                        </button>
+                        <button onclick="shareCurrentSpot()" class="px-4 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs font-semibold transition flex items-center justify-center gap-1.5" title="複製地點推薦文字給朋友">
+                            <i class="fa-solid fa-share-nodes text-stone-500"></i>
+                            <span>分享</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <a id="modalMapLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs font-semibold text-center transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-arrow text-stone-500"></i> Google 地圖
+                        </a>
+                        <!-- 聯盟行銷真實導流按鈕 -->
+                        <button id="modalAffiliateBtn" onclick="triggerAffiliateAction()" class="flex-1 sm:flex-initial px-6 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs tracking-wider font-semibold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span id="modalAffiliateText">立即線上訂位 / 優惠購票</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. 靈感盲盒隨機推薦彈窗 (Random Picker Modal) -->
+    <!-- ========================================== -->
+    <div id="randomModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-forest-950/75 backdrop-blur-sm" onclick="closeRandomModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="modal-panel relative w-full max-w-md bg-ivory-50 border border-ivory-300 shadow-2xl p-6 sm:p-8 text-center">
+                <button onclick="closeRandomModal()" class="absolute top-4 right-4 w-8 h-8 text-stone-400 hover:text-forest-900 flex items-center justify-center" aria-label="關閉盲盒">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <span class="text-[10px] tracking-[0.25em] uppercase text-terracotta-600 font-semibold block mb-1">SERENDIPITY ENGINE</span>
+                <h3 class="font-serif text-2xl font-bold text-forest-900 mb-2">今日靈感盲盒</h3>
+                <p class="text-xs text-stone-500 mb-6">根據你目前設定的條件，為你隨機抽選一處質感去處</p>
+
+                <!-- 抽籤結果展示框 -->
+                <div class="bg-white border border-ivory-300 p-6 mb-6">
+                    <span id="randomTag" class="inline-block px-2.5 py-0.5 bg-ivory-200 text-forest-900 text-[11px] font-medium mb-3">台北市 · 饕客美饌</span>
+                    <h4 id="randomName" class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mb-2">正在為您抽選...</h4>
+                    <p id="randomSub" class="text-xs text-stone-500 leading-relaxed mb-4">...</p>
+                    <div class="pt-3 hairline-t flex items-center justify-center gap-4 text-xs font-medium text-forest-900">
+                        <span id="randomRating" class="text-ochre-600">★ 4.8</span>
+                        <span class="text-stone-300">|</span>
+                        <span id="randomPrice">$300 / 人</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="spinRandomSpot()" class="flex-1 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs tracking-wider font-semibold transition">
+                        <i class="fa-solid fa-rotate-right mr-1.5 text-stone-400"></i>重抽一次
+                    </button>
+                    <button id="randomViewDetailBtn" class="flex-1 py-3 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-wider font-semibold transition">
+                        檢視菜單與詳情
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. 私藏清單側邊欄 (Saved Drawer) -->
+    <!-- ========================================== -->
+    <div id="savedDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-forest-950/60 backdrop-blur-sm" onclick="toggleSavedDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 w-full max-w-md bg-ivory-50 shadow-2xl flex flex-col border-l border-ivory-300">
+            <!-- Header -->
+            <div class="p-6 hairline-b flex items-center justify-between bg-white">
+                <div>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-terracotta-600 font-semibold block">PERSONAL COLLECTION</span>
+                    <h3 class="font-serif text-xl font-bold text-forest-900">我的私藏口袋清單</h3>
+                </div>
+                <button onclick="toggleSavedDrawer()" class="w-8 h-8 border border-ivory-300 text-stone-500 hover:text-forest-900 flex items-center justify-center" aria-label="關閉側邊欄">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- List -->
+            <div id="savedListContainer" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+
+            <!-- Footer 匯出分享功能 -->
+            <div class="p-6 hairline-t bg-white space-y-2.5">
+                <button onclick="exportSavedList()" class="w-full py-3.5 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-widest uppercase font-semibold transition flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>複製行程清單分享給旅伴</span>
+                </button>
+                <p class="text-[11px] text-center text-stone-400">一鍵複製排版文字，可直接貼至 LINE 群組討論</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全域提示訊息 Toast -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-forest-900 text-ivory-100 border border-forest-800 px-5 py-3 shadow-2xl text-xs tracking-wide flex items-center gap-2.5 max-w-[90vw]">
+        <span class="w-2 h-2 rounded-full bg-terracotta-400 shrink-0"></span>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JavaScript 核心資料庫、Google 試算表同步引擎 & UI 控制 -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // 0. Google 試算表雲端同步設定
+        // ==========================================
+        const GOOGLE_SHEET_PUBHTML_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQVib1wmzwJVL0iQUGkg9xBPvbPck6wZJPRz1N2jvvO29z3Ni50RoEMqM3t3tnp4vooAtw_4za_GEF/pubhtml";
+        const GOOGLE_SHEET_CSV_URL = GOOGLE_SHEET_PUBHTML_URL.replace(/\/pubhtml.*$/, "/pub?output=csv");
+
+        // 高質感無版權主題攝影圖庫 (支援多元菜系與景點類型自動配圖)
+        const themePhotos = {
+            steak: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+            yakiniku: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80",
+            hotpot: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80",
+            buffet: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80",
+            cafe: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+            dessert: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80",
+            bar: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80",
+            bistro: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
+            taiwanese: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80",
+            japanese: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80",
+            museum: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
+            nature: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+            ocean: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+            heritage: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
+            landmark: "https://images.unsplash.com/photo-1470004914212-05527e49370b?auto=format&fit=crop&w=900&q=80",
+            themepark: "https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=900&q=80"
+        };
+
+        // 42 筆內建精選餐廳與景點資料庫（可與 Google 試算表智慧合併）
+        const builtinSpotsDatabase = [
+            // --- 台北市 (1 - 10) ---
+            {
+                id: "1",
+                name: "山海樓手工台菜餐廳",
+                type: "restaurant",
+                subType: "台菜中式",
+                region: "台北",
+                district: "中正區",
+                transit: "捷運站旁",
+                address: "台北市中正區仁愛路二段94號",
+                hours: "12:00 - 14:30, 18:00 - 22:00",
+                rating: 4.7,
+                reviewsCount: 2240,
+                priceLevel: "luxury",
+                priceValue: 1850,
+                priceText: "$1,500 - $2,500 / 人",
+                vibes: ["浪漫約會", "多人聚餐", "親子同樂"],
+                features: ["可線上訂位", "有包廂"],
+                image: themePhotos.taiwanese,
+                tagline: "米其林一星老宅手工宴席台菜，復刻1930年代台灣風華",
+                description: "隱身於仁愛路綠蔭中的昭和時期洋房，主打台灣原生種有機食材與繁複手工台菜。服務細膩、獨立包廂隱密性極高，非常適合重要紀念日約會或家族長輩宴客。",
+                menuOrTickets: [
+                    { name: "掛爐燒雞 (半隻/需預訂)", price: "$1,380" },
+                    { name: "金銀燒豬 (招牌必點)", price: "$1,680" },
+                    { name: "蓬萊閣蔥燒肋排", price: "$980" },
+                    { name: "古早味炒米粉", price: "$420" }
+                ],
+                userReviews: [
+                    { user: "陳小姐 · 紀念日用餐", rating: 5, comment: "老宅氣氛無可挑剔！掛爐燒雞皮脆肉嫩，帶長輩來吃非常體面。" },
+                    { user: "Kevin Lin", rating: 5, comment: "每一道菜都能吃到食材原味與老師傅的功力，建議提前兩週訂位。" }
+                ],
+                affiliateText: "透過 EZTABLE 獨家訂位享 95 折"
+            },
+            {
+                id: "2",
+                name: "Fika Fika Cafe 陽光街創始店",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "台北",
+                district: "內湖區",
+                transit: "好停車",
+                address: "台北市內湖區陽光街321巷40號",
+                hours: "08:00 - 17:00",
+                rating: 4.5,
+                reviewsCount: 3510,
+                priceLevel: "low",
+                priceValue: 220,
+                priceText: "$160 - $280 / 人",
+                vibes: ["一人獨處", "設計美拍", "雨天備案"],
+                features: ["不限時有插座", "寵物友善"],
+                image: themePhotos.cafe,
+                tagline: "北歐杯咖啡烘焙大賽冠軍，純白極簡落地窗陽光咖啡廳",
+                description: "面對公園綠地的純白北歐風建築，大面採光讓人一秒放鬆。平日部分座位附有插座且不限時，是自由工作者與咖啡迷心中的台北必訪聖地。",
+                menuOrTickets: [
+                    { name: "冠軍配方卡布奇諾", price: "$160" },
+                    { name: "黑糖拿鐵", price: "$180" },
+                    { name: "炙燒檸檬塔", price: "$150" },
+                    { name: "煙燻鮭魚酪梨三明治", price: "$240" }
+                ],
+                userReviews: [
+                    { user: "Yuki · 遠距工作者", rating: 5, comment: "採光超級好！點一杯黑糖拿鐵配檸檬塔就可以待一整個上午。" },
+                    { user: "阿哲", rating: 4, comment: "週末人潮較多建議早點來，戶外區對毛小孩很友善。" }
+                ],
+                affiliateText: "領取冠軍咖啡豆線上購 9 折優惠"
+            },
+            {
+                id: "3",
+                name: "教父牛排 Danny's Steakhouse",
+                type: "restaurant",
+                subType: "日料無菜單",
+                region: "台北",
+                district: "中山區",
+                transit: "捷運站旁",
+                address: "台北市中山區樂群三路58號",
+                hours: "12:00 - 15:00, 18:00 - 22:00",
+                rating: 4.6,
+                reviewsCount: 4180,
+                priceLevel: "luxury",
+                priceValue: 2680,
+                priceText: "$2,200 - $3,800 / 人",
+                vibes: ["浪漫約會"],
+                features: ["可線上訂位", "有包廂"],
+                image: themePhotos.steak,
+                tagline: "連續多年蟬聯米其林一星！老饕牛排與頂級白橡木炭烤殿堂",
+                description: "台灣牛排教父鄧有癸師傅代表作，採用美國頂級肋眼與日本A5和牛，以白橡木炭火燻烤出外酥內嫩、肉汁鎖死的極致風味，是求婚與週年慶祝的夢幻餐廳。",
+                menuOrTickets: [
+                    { name: "美國頂級老饕牛排套餐 (午間)", price: "$2,580" },
+                    { name: "日本A5和牛菲力套餐 (晚間)", price: "$3,680" },
+                    { name: "經典現烤熔岩巧克力蛋糕", price: "套餐甜點" },
+                    { name: "侍酒師精選佐餐紅酒單杯", price: "$450" }
+                ],
+                userReviews: [
+                    { user: "週年紀念情侶", rating: 5, comment: "老饕牛排三分熟完全沒有血水，木頭燻香味太迷人了，還會送紀念拍立得！" },
+                    { user: "David", rating: 5, comment: "午間套餐CP值非常高，從前菜麵包到甜點都在水準之上。" }
+                ],
+                affiliateText: "透過合作平台預訂享迎賓氣泡酒"
+            },
+            {
+                id: "4",
+                name: "Draft Land 信義店",
+                type: "restaurant",
+                subType: "餐酒館酒吧",
+                region: "台北",
+                district: "信義區",
+                transit: "捷運站旁",
+                address: "台北市信義區松高路19號1樓 (新光三越A4)",
+                hours: "15:00 - 01:00",
+                rating: 4.5,
+                reviewsCount: 2940,
+                priceLevel: "mid",
+                priceValue: 380,
+                priceText: "$250 - $500 / 人",
+                vibes: ["深夜微醺", "多人聚餐", "一人獨處"],
+                features: [],
+                image: themePhotos.bar,
+                tagline: "亞洲首創汲飲式雞尾酒吧！立飲街頭微醺文化，快速出酒零壓力",
+                description: "連續入選亞洲50大酒吧！打破傳統酒吧需久候與拘謹的印象，將調酒預調後注入啤酒龍頭，30秒即可拿到一杯高品質雞尾酒，非常適合下班後與朋友站著聊天微醺。",
+                menuOrTickets: [
+                    { name: "鐵觀音茶酒 Oolong Tea Collins", price: "$250" },
+                    { name: "經典柯夢波丹 Cosmopolitan", price: "$250" },
+                    { name: "無酒精特調 Mocktail 系列", price: "$200" },
+                    { name: "松露薯條 / 炸雞拼盤", price: "$280" }
+                ],
+                userReviews: [
+                    { user: "信義區上班族", rating: 5, comment: "週五晚上氣氛超棒！鐵觀音茶酒順口好喝，不用等調酒師搖半天。" },
+                    { user: "Jessica", rating: 4, comment: "價格在信義區非常親民，還有無酒精選項對不喝酒的朋友很友善。" }
+                ],
+                affiliateText: "查看信義區微醺套票與合作優惠"
+            },
+            {
+                id: "5",
+                name: "橘色涮涮屋 館前店",
+                type: "restaurant",
+                subType: "燒肉鍋物",
+                region: "台北",
+                district: "中正區",
+                transit: "捷運站旁",
+                address: "台北市中正區館前路8號2樓",
+                hours: "11:30 - 23:30",
+                rating: 4.7,
+                reviewsCount: 3890,
+                priceLevel: "luxury",
+                priceValue: 1650,
+                priceText: "$1,400 - $2,200 / 人",
+                vibes: ["浪漫約會", "多人聚餐", "深夜微醺"],
+                features: ["可線上訂位", "有包廂"],
+                image: themePhotos.hotpot,
+                tagline: "台灣頂級火鍋代名詞！專人桌邊剝蝦與靈魂黃金蟹黃粥",
+                description: "以半開放式竹簾隔間與獨立包廂打造私密優雅的用餐空間，頂級活體帝王蟹、日本和牛與無微不至的桌邊服務，最後以精華湯底熬煮的黃金粥畫下完美句點。",
+                menuOrTickets: [
+                    { name: "美國頂級小牛排套餐", price: "$1,480" },
+                    { name: "日本頂級黑毛和牛套餐", price: "$2,380" },
+                    { name: "御海海鮮雙人套餐", price: "$3,600" },
+                    { name: "招牌杏仁豆腐 (套餐甜點必選)", price: "套餐附贈" }
+                ],
+                userReviews: [
+                    { user: "台北老饕林先生", rating: 5, comment: "服務跟食材永遠在線，最後煮的黃金粥加上松露醬簡直人間美味。" },
+                    { user: "Chloe", rating: 5, comment: "包廂隱私度很好，慶生還會送精美小蛋糕。" }
+                ],
+                affiliateText: "inline 線上預約熱門包廂時段"
+            },
+            {
+                id: "6",
+                name: "台北市立美術館 TFAM",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "台北",
+                district: "中山區",
+                transit: "捷運站旁",
+                address: "台北市中山區中山北路三段181號",
+                hours: "09:30 - 17:30 (週六延長至20:30，週一休館)",
+                rating: 4.6,
+                reviewsCount: 18400,
+                priceLevel: "low",
+                priceValue: 30,
+                priceText: "全票 $30 (週六星光時段免費)",
+                vibes: ["一人獨處", "設計美拍", "雨天備案", "浪漫約會"],
+                features: ["可線上訂位"],
+                image: themePhotos.museum,
+                tagline: "純白懸臂幾何建築與大面積玻璃採光，全台灣CP值最高的當代藝術殿堂",
+                description: "僅需銅板價30元即可暢遊多層樓國際級當代藝術展覽，挑高中庭與光影走廊極具建築美感，週六夜間更開放星光免費參觀，適合靜心沉澱與藝術約會。",
+                menuOrTickets: [
+                    { name: "一般全票", price: "$30" },
+                    { name: "優待票 (學生/軍警)", price: "$15" },
+                    { name: "週六 17:00-20:30 星光時段", price: "免費 ($0)" },
+                    { name: "館內高質感藝術選物書店", price: "免費參觀" }
+                ],
+                userReviews: [
+                    { user: "設計系學生", rating: 5, comment: "門票只要30元太佛心！中庭光影超美，逛完還能順便去花博公園散步。" },
+                    { user: "Grace", rating: 5, comment: "週六晚上人少氣氛超好，很適合情侶安靜看展。" }
+                ],
+                affiliateText: "查詢當期特展與北北基好玩卡套票"
+            },
+            {
+                id: "7",
+                name: "陽明山 草山夜未眠景觀餐廳",
+                type: "restaurant",
+                subType: "餐酒館酒吧",
+                region: "台北",
+                district: "士林區",
+                transit: "好停車",
+                address: "台北市士林區東山路25巷81弄99號",
+                hours: "16:00 - 03:00",
+                rating: 4.4,
+                reviewsCount: 6820,
+                priceLevel: "mid",
+                priceValue: 650,
+                priceText: "$500 - $850 / 人",
+                vibes: ["浪漫約會", "深夜微醺", "多人聚餐"],
+                features: ["景觀夜景", "可線上訂位"],
+                image: themePhotos.bar,
+                tagline: "360度零死角俯瞰大台北百萬璀璨夜景，浪漫心型觀景座位區",
+                description: "陽明山文化大學後山最具代表性的高空景觀餐廳，擁有絕佳視野可遠眺台北101與淡水河畔燈火，營業至凌晨三點，是夜衝看夜景、告白約會的經典首選。",
+                menuOrTickets: [
+                    { name: "雙人浪漫夜景套餐", price: "$1,380" },
+                    { name: "法式香草烤春雞", price: "$520" },
+                    { name: "微醺星空特調雞尾酒", price: "$280" },
+                    { name: "綜合炸物拼盤", price: "$380" }
+                ],
+                userReviews: [
+                    { user: "夜衝情侶檔", rating: 5, comment: "天氣晴朗時夜景真的震撼！建議提前預約第一排景觀位。" },
+                    { user: "王先生", rating: 4, comment: "附設停車場很方便，餐點水準比想像中好很多。" }
+                ],
+                affiliateText: "線上預約第一排景觀情人座"
+            },
+            {
+                id: "8",
+                name: "興波咖啡 Simple Kaffa 華山旗艦店",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "台北",
+                district: "中正區",
+                transit: "捷運站旁",
+                address: "台北市中正區忠孝東路二段27號",
+                hours: "10:00 - 17:00",
+                rating: 4.5,
+                reviewsCount: 5420,
+                priceLevel: "low",
+                priceValue: 260,
+                priceText: "$200 - $350 / 人",
+                vibes: ["一人獨處", "設計美拍", "雨天備案"],
+                features: [],
+                image: themePhotos.cafe,
+                tagline: "世界咖啡師大賽冠軍名店！老屋紅磚天井與森林系手沖吧台",
+                description: "曾獲選為「全球最棒咖啡館」第一名，將老宅改造成充滿綠意天井的精品咖啡空間，除了頂級藝伎手沖咖啡，皺皺半熟蜂蜜蛋糕更是每位饕客必點。",
+                menuOrTickets: [
+                    { name: "衣索比亞水洗單品手沖", price: "$220" },
+                    { name: "黑糖拿鐵 (冠軍創意飲品)", price: "$200" },
+                    { name: "皺皺 (半熟蜂蜜蛋糕)", price: "$150" },
+                    { name: "地瓜三兄弟 (法式甜點)", price: "$180" }
+                ],
+                userReviews: [
+                    { user: "咖啡重度成癮者", rating: 5, comment: "皺皺蜂蜜蛋糕濕潤綿密、蛋香濃郁，配上一杯淺焙手沖簡直完美！" },
+                    { user: "陳小姐", rating: 4, comment: "就在華山文創園區旁邊，建議平日下午兩點前來較不用久候。" }
+                ],
+                affiliateText: "預購 Simple Kaffa 濾掛咖啡禮盒"
+            },
+            {
+                id: "9",
+                name: "松山文創園區 & 誠品生活松菸",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "台北",
+                district: "信義區",
+                transit: "捷運站旁",
+                address: "台北市信義區光復南路133號",
+                hours: "09:00 - 22:00 (24小時書店全天候營業)",
+                rating: 4.6,
+                reviewsCount: 31200,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "園區免費入場 (部分特展另計)",
+                vibes: ["一人獨處", "設計美拍", "雨天備案", "親子同樂", "深夜微醺"],
+                features: ["寵物友善"],
+                image: themePhotos.heritage,
+                tagline: "古蹟菸廠遇見全球唯一24小時誠品書店，白天看展、深夜閱讀的都市綠洲",
+                description: "保留日治時期製菸工廠的巴洛克花園與古蹟長廊，結合24小時不打烊的誠品松菸書店、電影院與設計選物店，無論晴雨或深夜都能自在漫步。",
+                menuOrTickets: [
+                    { name: "製菸工廠古蹟與巴洛克花園", price: "免費 ($0)" },
+                    { name: "24小時誠品書店與黑膠音樂館", price: "免費 ($0)" },
+                    { name: "手作吹玻璃 / 金工體驗課程", price: "$980 起" },
+                    { name: "誠品電影院藝術院線票", price: "$310" }
+                ],
+                userReviews: [
+                    { user: "夜貓子讀者", rating: 5, comment: "半夜睡不著來24小時書店看書喝咖啡超級療癒，大片落地窗還能看到台北101。" },
+                    { user: "林媽媽", rating: 5, comment: "戶外生態池很適合帶小朋友散步，週末常有文創市集。" }
+                ],
+                affiliateText: "預訂松菸手作金工與陶藝體驗課程"
+            },
+            {
+                id: "10",
+                name: "初魚 鮨・鐵板燒 (晶華店)",
+                type: "restaurant",
+                subType: "日料無菜單",
+                region: "台北",
+                district: "中山區",
+                transit: "捷運站旁",
+                address: "台北市中山區中山北路二段39巷3號 (晶華酒店B2)",
+                hours: "12:00 - 14:00, 17:30 - 21:30",
+                rating: 4.6,
+                reviewsCount: 1980,
+                priceLevel: "luxury",
+                priceValue: 1980,
+                priceText: "$1,880 + 10% / 人 (無菜單)",
+                vibes: ["浪漫約會", "多人聚餐"],
+                features: ["可線上訂位"],
+                image: themePhotos.japanese,
+                tagline: "高CP值無菜單江戶前板前料理，當日空運日本頂級漁獲與A5和牛",
+                description: "全預約制板前座位，近距離欣賞料理長捏製握壽司與炙燒工藝。每季更換時令菜單，包含海膽、黑鮪魚大腹、活鮑魚等超過15道精緻料理，飽足感與儀式感兼具。",
+                menuOrTickets: [
+                    { name: "季節無菜單江戶前壽司套餐", price: "$1,880" },
+                    { name: "季節無菜單和牛鐵板燒套餐", price: "$1,880" },
+                    { name: "加購日本空運生蠔 / 馬糞海膽", price: "依當日時價" },
+                    { name: "主廚精選清酒 Pairing (3杯)", price: "$880" }
+                ],
+                userReviews: [
+                    { user: "日料控阿豪", rating: 5, comment: "兩千元有找能吃到這麼多道日本直送漁獲真的很划算，氣氛超適合約會。" },
+                    { user: "Sophie", rating: 5, comment: "師傅會貼心調整飯量，每道菜都像藝術品。" }
+                ],
+                affiliateText: "前往官方預約系統搶訂板前席次"
+            },
+
+            // --- 新北市 (11 - 15) ---
+            {
+                id: "11",
+                name: "淡水漁人碼頭 & 情人橋夕陽",
+                type: "attraction",
+                subType: "自然山海",
+                region: "新北",
+                district: "淡水區",
+                transit: "捷運站旁",
+                address: "新北市淡水區觀海路199號",
+                hours: "24小時全天候開放",
+                rating: 4.5,
+                reviewsCount: 28900,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費入園 (停車場另計)",
+                vibes: ["浪漫約會", "親子同樂", "設計美拍"],
+                features: ["寵物友善", "景觀夜景"],
+                image: themePhotos.ocean,
+                tagline: "北台灣最經典夕陽約會聖地，木棧道海風與夜間光雕情人橋",
+                description: "搭乘淡水捷運轉乘淡海輕軌即可直達。傍晚時分漫步在木棧道上欣賞金色夕陽沉入台灣海峽，入夜後情人橋點亮光雕，氛圍浪漫滿分。",
+                menuOrTickets: [
+                    { name: "情人橋與木棧道觀景區", price: "免費 ($0)" },
+                    { name: "淡水老街至漁人碼頭渡輪單程", price: "$60" },
+                    { name: "情人塔 360度旋轉觀景台", price: "$220" },
+                    { name: "幾米溜溜帽遊樂場 (親子免費)", price: "免費 ($0)" }
+                ],
+                userReviews: [
+                    { user: "情侶檔 Leo & Mia", rating: 5, comment: "夕陽西下的時候真的超級美，吹著海風散步很療癒。" },
+                    { user: "黃小姐", rating: 4, comment: "有淡海輕軌直達方便很多，旁邊還有幾米公園可以帶小孩玩。" }
+                ],
+                affiliateText: "Klook 預訂淡水渡輪 + 情人塔優惠套票"
+            },
+            {
+                id: "12",
+                name: "不厭亭 (雙溪寂寞公路)",
+                type: "attraction",
+                subType: "自然山海",
+                region: "新北",
+                district: "雙溪區",
+                transit: "自駕兜風",
+                address: "新北市雙溪區瑞雙公路 (102縣道21公里處)",
+                hours: "24小時全天候開放",
+                rating: 4.7,
+                reviewsCount: 9120,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費 ($0)",
+                vibes: ["設計美拍", "一人獨處", "浪漫約會"],
+                features: ["景觀夜景"],
+                image: themePhotos.nature,
+                tagline: "汽車廣告取景聖地！一面俯瞰山嵐雲海、一面遠眺瑞芳海景",
+                description: "取自李白詩句「相看兩不厭」，座落於雙溪與九份交界的稜線最高點。筆直延伸的公路畫出絕美弧線，秋季芒草搖曳、夏季翠綠如畫，是自駕兜風的夢幻秘境。",
+                menuOrTickets: [
+                    { name: "不厭亭觀景台與稜線步道", price: "免費 ($0)" },
+                    { name: "順遊九份老街芋圓美食 (車程10分)", price: "$55" },
+                    { name: "包車一日遊 (九份+不厭亭+十分)", price: "$950 / 人起" }
+                ],
+                userReviews: [
+                    { user: "重機騎士阿偉", rating: 5, comment: "天氣好的時候視野無敵！公路拍起來像在國外，建議下午三點光線最柔。" },
+                    { user: "許小姐", rating: 5, comment: "風很大記得帶外套，跟九份排在一起玩非常順路。" }
+                ],
+                affiliateText: "預訂東北角九份・不厭亭包車一日遊 88 折"
+            },
+            {
+                id: "13",
+                name: "九份 山巴咖啡 Shanba Cafe",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "新北",
+                district: "瑞芳區",
+                transit: "自駕兜風",
+                address: "新北市瑞芳區輕便路352-1號",
+                hours: "10:00 - 19:00",
+                rating: 4.6,
+                reviewsCount: 1540,
+                priceLevel: "low",
+                priceValue: 250,
+                priceText: "$200 - $320 / 人",
+                vibes: ["一人獨處", "浪漫約會", "設計美拍", "雨天備案"],
+                features: ["景觀夜景", "不限時有插座"],
+                image: themePhotos.cafe,
+                tagline: "遠離老街喧囂的畫家故居咖啡館，坐擁基隆嶼與山城海灣全景",
+                description: "位於九份輕便路末段，由在地藝術家老宅改建，擁有大片面海窗景與戶外露台。點一杯手沖咖啡與手工肉桂捲，靜靜看山嵐飄過海面，享受最純粹的九份慢時光。",
+                menuOrTickets: [
+                    { name: "山巴特調冰滴咖啡", price: "$200" },
+                    { name: "現烤黑糖核桃肉桂捲", price: "$140" },
+                    { name: "野薑花蜂蜜氣泡飲", price: "$180" },
+                    { name: "手作巴斯克乳酪蛋糕", price: "$150" }
+                ],
+                userReviews: [
+                    { user: "旅人小艾", rating: 5, comment: "避開了老街擁擠的人潮，坐在窗邊看海喝咖啡超級放鬆！" },
+                    { user: "Mark", rating: 5, comment: "肉桂捲香氣十足，老闆很親切，是九份最愛的角落。" }
+                ],
+                affiliateText: "預訂九份深度文化導覽與茶屋體驗"
+            },
+            {
+                id: "14",
+                name: "朱銘美術館 Juming Museum",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "新北",
+                district: "金山區",
+                transit: "好停車",
+                address: "新北市金山區西勢湖2號",
+                hours: "10:00 - 17:00 (週一休館)",
+                rating: 4.6,
+                reviewsCount: 8760,
+                priceLevel: "mid",
+                priceValue: 350,
+                priceText: "全票 $350 (學生/長者 $320)",
+                vibes: ["親子同樂", "設計美拍", "一人獨處"],
+                features: ["可線上訂位"],
+                image: themePhotos.museum,
+                tagline: "全台最大戶外雕塑藝術公園！依山傍海的太極廣場與人間系列",
+                description: "佔地11甲的戶外藝術殿堂，將大師朱銘的《太極系列》與《人間系列》雕塑融入金山自然山海景觀中。園區設有兒童藝術中心與水畫牆，大人小孩都能沉浸在美學之中。",
+                menuOrTickets: [
+                    { name: "一般全票", price: "$350" },
+                    { name: "優待票 (學生/65歲以上)", price: "$320" },
+                    { name: "未滿6歲兒童 / 身心障礙者", price: "免費 ($0)" },
+                    { name: "親子藝術DIY體驗套票", price: "$480" }
+                ],
+                userReviews: [
+                    { user: "林爸爸 · 週末親子遊", rating: 5, comment: "草地很大可以讓小孩盡情奔跑，地板還能用毛筆沾水畫畫，小孩玩超開心！" },
+                    { user: "藝文愛好者", rating: 5, comment: "太極拱門在藍天綠地襯托下非常有氣勢，建議預留3小時慢慢逛。" }
+                ],
+                affiliateText: "KKday 線上購票享 9 折免現場排隊"
+            },
+            {
+                id: "15",
+                name: "八里 水灣餐廳 Waterfront",
+                type: "restaurant",
+                subType: "餐酒館酒吧",
+                region: "新北",
+                district: "八里區",
+                transit: "好停車",
+                address: "新北市八里區觀海大道39號",
+                hours: "12:00 - 21:00",
+                rating: 4.4,
+                reviewsCount: 5120,
+                priceLevel: "mid",
+                priceValue: 720,
+                priceText: "$600 - $900 / 人",
+                vibes: ["浪漫約會", "多人聚餐", "親子同樂"],
+                features: ["景觀夜景", "可線上訂位"],
+                image: themePhotos.bistro,
+                tagline: "一秒置身峇里島海濱度假村！淡水河第一排南洋風情水岸餐酒館",
+                description: "擁有茅草涼亭、發呆亭與無敵河岸視野，傍晚時分還能欣賞對岸大屯山夕陽與現場駐唱表演，南洋創意料理份量十足，非常適合情侶約會與家庭慶生。",
+                menuOrTickets: [
+                    { name: "峇里島髒髒脆皮烤半雞", price: "$680" },
+                    { name: "炭烤豬肋排佐南洋醬汁", price: "$750" },
+                    { name: "熱帶水果冰沙 / 特調", price: "$220" },
+                    { name: "雙人海景午茶拼盤", price: "$780" }
+                ],
+                userReviews: [
+                    { user: "八里一日遊旅客", rating: 5, comment: "戶外發呆亭超有度假感！吹著河風聽駐唱非常愜意。" },
+                    { user: "張小姐", rating: 4, comment: "建議訂下午四點半的位子，可以從白天一路看到夕陽跟夜景。" }
+                ],
+                affiliateText: "透過 EZTABLE 預訂享專屬優惠"
+            },
+
+            // --- 桃園與新竹 (16 - 20) ---
+            {
+                id: "16",
+                name: "桃園 Xpark 都會型水生公園",
+                type: "attraction",
+                subType: "地標樂園",
+                region: "桃園",
+                district: "中壢區",
+                transit: "捷運站旁",
+                address: "桃園市中壢區春德路105號 (高鐵桃園站旁)",
+                hours: "10:00 - 18:00 (週六延長至20:00)",
+                rating: 4.3,
+                reviewsCount: 24500,
+                priceLevel: "mid",
+                priceValue: 600,
+                priceText: "成人票 $600 (學生票 $430)",
+                vibes: ["親子同樂", "浪漫約會", "設計美拍", "雨天備案"],
+                features: ["可線上訂位"],
+                image: themePhotos.museum,
+                tagline: "日本橫濱八景島團隊打造！夢幻水母萬花筒與企鵝咖啡廳",
+                description: "高鐵桃園站與機捷A18站步行5分鐘即達，結合聲光科技與沉浸式海洋生態展示。四層樓高的「福爾摩沙」大水槽與色彩變幻的水母牆是必拍亮點，完全不受天氣影響。",
+                menuOrTickets: [
+                    { name: "成人票 (18歲以上)", price: "$600" },
+                    { name: "學生票 (12歲以上持學生證)", price: "$430" },
+                    { name: "孩童票 (4-11歲)", price: "$270" },
+                    { name: "Xcafe 企鵝陪喝咖啡 (拿鐵)", price: "$160" }
+                ],
+                userReviews: [
+                    { user: "桃園親子客", rating: 5, comment: "交通太方便了！企鵝會從頭頂的透明隧道游過去，小孩看得目不轉睛。" },
+                    { user: "Mina", rating: 4, comment: "水母區超級夢幻好拍，建議線上先買好場次票免排隊。" }
+                ],
+                affiliateText: "Klook / KKday 獨家場次套票即買即用"
+            },
+            {
+                id: "17",
+                name: "大溪 隱花園景觀咖啡餐廳",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "桃園",
+                district: "大溪區",
+                transit: "好停車",
+                address: "桃園市大溪區中央路41號",
+                hours: "11:00 - 19:30 (週三休)",
+                rating: 4.5,
+                reviewsCount: 1620,
+                priceLevel: "mid",
+                priceValue: 350,
+                priceText: "$250 - $450 / 人",
+                vibes: ["一人獨處", "浪漫約會", "設計美拍"],
+                features: ["景觀夜景", "不限時有插座"],
+                image: themePhotos.cafe,
+                tagline: "大溪老街旁的懸崖秘境老宅，坐擁大漢溪谷與崁津大橋全景",
+                description: "藏身於大溪老街巷弄盡頭的秘密基地，將老屋改造成充滿植栽的溫室咖啡廳，推開玻璃門即是俯瞰大漢溪河階地形的絕美露台，靜謐又療癒。",
+                menuOrTickets: [
+                    { name: "西西里檸檬氣泡咖啡", price: "$170" },
+                    { name: "現烤草莓/季節水果鬆餅", price: "$240" },
+                    { name: "主廚慢燉紅酒牛肉飯", price: "$320" },
+                    { name: "台灣高山冷泡烏龍茶", price: "$160" }
+                ],
+                userReviews: [
+                    { user: "桃園慢活族", rating: 5, comment: "老街逛累了走進來完全是另一個世界！視野超級開闊。" },
+                    { user: "陳小姐", rating: 5, comment: "鬆餅外酥內軟，坐在戶外露台吹風看河景非常舒服。" }
+                ],
+                affiliateText: "查看桃園大溪老街深度一日遊行程"
+            },
+            {
+                id: "18",
+                name: "新竹 眷村博物館 & 將軍村開放圖書資訊園區",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "新竹",
+                district: "東區",
+                transit: "好停車",
+                address: "新竹市東區金城一路69號",
+                hours: "10:00 - 18:00",
+                rating: 4.4,
+                reviewsCount: 4320,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費入園參觀",
+                vibes: ["親子同樂", "設計美拍", "一人獨處"],
+                features: ["寵物友善"],
+                image: themePhotos.heritage,
+                tagline: "將軍官舍群蛻變為生活美學聚落，可食地景、獨立書店與質感選物",
+                description: "保留15棟昔日將軍眷舍建築與防空洞，結合修復工藝館、獨立書店、眷村料理餐廳與週末市集，綠意盎然的庭院非常適合週末午後散步放空。",
+                menuOrTickets: [
+                    { name: "園區戶外庭院與展覽館", price: "免費 ($0)" },
+                    { name: "將軍村眷村麵食與牛肉麵", price: "$180" },
+                    { name: "週末手作職人市集", price: "免費逛展" }
+                ],
+                userReviews: [
+                    { user: "新竹工程師", rating: 5, comment: "新竹難得這麼有文藝氣息的散步空間，老屋修復得很有味道。" },
+                    { user: "林小姐", rating: 4, comment: "帶狗狗跟小孩來草地走走很棒，旁邊就是清大夜市。" }
+                ],
+                affiliateText: "探索新竹舊城區文創體驗套票"
+            },
+            {
+                id: "19",
+                name: "新竹 喜木咖啡",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "新竹",
+                district: "竹北市",
+                transit: "好停車",
+                address: "新竹縣竹北市鳳岡路二段422號",
+                hours: "11:30 - 18:00 (週一、二休)",
+                rating: 4.5,
+                reviewsCount: 2150,
+                priceLevel: "mid",
+                priceValue: 320,
+                priceText: "$250 - $400 / 人",
+                vibes: ["親子同樂", "設計美拍", "浪漫約會", "雨天備案"],
+                features: ["景觀夜景"],
+                image: themePhotos.cafe,
+                tagline: "坐落於綠油油稻田中央的玻璃屋咖啡廳，享受四季田園風光",
+                description: "挑高大面落地窗將竹北田野風光完整引入室內，春天翠綠秧苗、秋天金黃稻浪，搭配手作帕尼尼、戚風蛋糕與香醇拿鐵，是新竹最受歡迎的田園系咖啡館。",
+                menuOrTickets: [
+                    { name: "煙燻雞肉起司帕尼尼", price: "$240" },
+                    { name: "宇治抹茶生乳戚風蛋糕", price: "$150" },
+                    { name: "海鹽焦糖拿鐵", price: "$165" },
+                    { name: "新鮮水果茶", price: "$180" }
+                ],
+                userReviews: [
+                    { user: "竹北媽媽團", rating: 5, comment: "大片稻田景觀看了眼睛好舒服！停車場很大，餐點跟甜點都在水準上。" },
+                    { user: "Jason", rating: 4, comment: "週末生意很好建議一開門就來，二樓窗邊位子最美。" }
+                ],
+                affiliateText: "查看竹北精選美食地圖與合作優惠"
+            },
+            {
+                id: "20",
+                name: "司馬庫斯上帝的部落 (巨木群步道)",
+                type: "attraction",
+                subType: "自然山海",
+                region: "新竹",
+                district: "尖石鄉",
+                transit: "自駕兜風",
+                address: "新竹縣尖石鄉玉峰村14鄰司馬庫斯2號",
+                hours: "需依時段管制通行 (建議兩天一夜)",
+                rating: 4.8,
+                reviewsCount: 6890,
+                priceLevel: "low",
+                priceValue: 100,
+                priceText: "清潔維護費 $100 / 車 (需預約通行證)",
+                vibes: ["設計美拍", "親子同樂", "一人獨處"],
+                features: ["景觀夜景"],
+                image: themePhotos.nature,
+                tagline: "雲端上的泰雅族黑色部落！漫步千年紅檜巨木群與春日粉紅櫻花林",
+                description: "台灣最深山的秘境部落，擁有壯觀的Yaya Qparung千年巨木群步道與純淨無光害星空。春季櫻花盛開、秋季楓紅染山，是此生必訪的深度自然朝聖地。",
+                menuOrTickets: [
+                    { name: "部落環境清潔費 (汽車)", price: "$100" },
+                    { name: "雅竹餐廳泰雅風味餐", price: "$350 / 人" },
+                    { name: "司馬庫斯二日深度包車行程", price: "$3,600 起" }
+                ],
+                userReviews: [
+                    { user: "山林健行者", rating: 5, comment: "看到千年神木的那一刻真的會感動！步道平緩好走，空氣超級清新。" },
+                    { user: "陳先生", rating: 5, comment: "山路較遠建議參加包車或兩天一夜住宿，晚上滿天星斗美到屏息。" }
+                ],
+                affiliateText: "KKday 預訂司馬庫斯免開車專車二日遊"
+            },
+
+            // --- 台中市 (21 - 27) ---
+            {
+                id: "21",
+                name: "屋馬燒肉 園邸店",
+                type: "restaurant",
+                subType: "燒肉鍋物",
+                region: "台中",
+                district: "西區",
+                transit: "好停車",
+                address: "台中市西區公益路111號",
+                hours: "11:00 - 00:00",
+                rating: 4.8,
+                reviewsCount: 16200,
+                priceLevel: "high",
+                priceValue: 1150,
+                priceText: "$900 - $1,350 / 人",
+                vibes: ["多人聚餐", "浪漫約會", "深夜微醺"],
+                features: ["可線上訂位"],
+                image: themePhotos.yakiniku,
+                tagline: "台中燒肉傳奇霸主！無限續喝濃郁雞湯與超澎湃雙人和牛套餐",
+                description: "來到台中必吃的燒肉代名詞，桌邊服務熱情周到，肉質油花分布均勻。營業至深夜十二點，無論是慶生聚餐或宵夜場都能大口吃肉。",
+                menuOrTickets: [
+                    { name: "經典雙人極盛和牛套餐", price: "$2,380" },
+                    { name: "豪華三人伊比利豬套餐", price: "$3,180" },
+                    { name: "主廚特製海鮮粥 (套餐升級)", price: "+$60" },
+                    { name: "免費無限暢飲溫潤雞湯", price: "內用附贈" }
+                ],
+                userReviews: [
+                    { user: "台中在地人小豪", rating: 5, comment: "雞湯真的喝三壺都不會膩，店員烤蝦剝殼技術一流！" },
+                    { user: "林小美", rating: 5, comment: "慶生還有畫盤驚喜，氣氛超嗨，朋友聚餐首選。" }
+                ],
+                affiliateText: "搶先預約熱門時段 & 領肉品兌換券"
+            },
+            {
+                id: "22",
+                name: "審計新村 368 新創聚落",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "台中",
+                district: "西區",
+                transit: "好停車",
+                address: "台中市西區民生路368巷",
+                hours: "11:00 - 20:00",
+                rating: 4.5,
+                reviewsCount: 24800,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費參觀 (市集消費依個人)",
+                vibes: ["設計美拍", "多人聚餐", "浪漫約會", "一人獨處"],
+                features: ["寵物友善"],
+                image: themePhotos.heritage,
+                tagline: "省府老宿舍華麗轉身！超好逛文創暮暮市集與人氣泡芙甜點",
+                description: "由半世紀歷史的省府眷舍改造而成的文創基地，保留斑駁紅磚與空中木棧道。每天都有特色手作市集進駐，周邊聚集了超人氣泡芙、司康與特色咖啡廳。",
+                menuOrTickets: [
+                    { name: "審計新村園區與暮暮市集入場", price: "免費 ($0)" },
+                    { name: "旅禾泡芙之家招牌牛奶泡芙", price: "$25 / 顆" },
+                    { name: "成真咖啡舒芙蕾厚鬆餅", price: "$290" },
+                    { name: "手作皮件/銀飾體驗課程", price: "$880 起" }
+                ],
+                userReviews: [
+                    { user: "文青少女小涵", rating: 5, comment: "每個角落都超好拍，市集攤位很有質感不會重複，泡芙必買！" },
+                    { user: "Mark", rating: 4, comment: "離勤美綠園道很近，可以排在一起散步吃下午茶。" }
+                ],
+                affiliateText: "領取台中西區文創咖啡廳 85 折券"
+            },
+            {
+                id: "23",
+                name: "宮原眼科 & 第四信用合作社",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "台中",
+                district: "中區",
+                transit: "捷運站旁",
+                address: "台中市中區中山路20號",
+                hours: "10:00 - 21:00",
+                rating: 4.5,
+                reviewsCount: 32100,
+                priceLevel: "low",
+                priceValue: 180,
+                priceText: "$100 - $280 / 人",
+                vibes: ["設計美拍", "親子同樂", "多人聚餐", "雨天備案"],
+                features: [],
+                image: themePhotos.dessert,
+                tagline: "走進霍格華茲魔法圖書館！超過60種口味冰淇淋與精緻鳳梨酥伴手禮",
+                description: "距離台中火車站步行僅3分鐘，將日治時期眼科醫院改造成挑高紅磚木櫃的華麗空間。必點雙球冰淇淋加上整塊土鳳梨酥與乳酪蛋糕，視覺與味覺雙重滿足。",
+                menuOrTickets: [
+                    { name: "雙球招牌冰淇淋 (含免費3種配料)", price: "$160" },
+                    { name: "單球冰淇淋 + 餅杯", price: "$110" },
+                    { name: "日出土鳳梨酥禮盒 (15入)", price: "$450" },
+                    { name: "半夢半醒之間 (紅茶+巧克力口味)", price: "人氣必點" }
+                ],
+                userReviews: [
+                    { user: "日本觀光客/台灣旅客", rating: 5, comment: "內部裝潢像哈利波特圖書館一樣壯觀！巧克力濃度分超多種可以選。" },
+                    { user: "小丸子", rating: 4, comment: "配料給得超級大方，建議走到旁邊的第四信用合作社內用位子更多。" }
+                ],
+                affiliateText: "線上預購日出伴手禮禮盒免排隊寄到家"
+            },
+            {
+                id: "24",
+                name: "台中國家歌劇院 National Taichung Theater",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "台中",
+                district: "西屯區",
+                transit: "捷運站旁",
+                address: "台中市西屯區惠來路二段101號",
+                hours: "11:30 - 21:00 (週五、六延長至22:00，週一休館)",
+                rating: 4.7,
+                reviewsCount: 29400,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "建築免費參觀 (演出依節目票價)",
+                vibes: ["設計美拍", "浪漫約會", "一人獨處", "雨天備案", "親子同樂"],
+                features: ["景觀夜景"],
+                image: themePhotos.museum,
+                tagline: "日本建築大師伊東豊雄代表作！無樑柱曲牆洞窟建築與空中花園",
+                description: "被譽為世界九大新地標之一，內部完全沒有一根柱子與直角，流動的純白曲牆與光影宛如未來洞窟。頂樓的空中花園在傍晚點燈後更是七期豪宅區最浪漫的散步秘境。",
+                menuOrTickets: [
+                    { name: "大廳曲牆空間與頂樓空中花園", price: "免費 ($0)" },
+                    { name: "建築導覽預約體驗", price: "$100" },
+                    { name: "好樣餐廳 VVG Food Play 午茶", price: "$450" }
+                ],
+                userReviews: [
+                    { user: "建築迷阿凱", rating: 5, comment: "每一個轉角的曲線與光影都令人屏息，頂樓空中花園晚上超美！" },
+                    { user: "劉小姐", rating: 5, comment: "吹冷氣逛設計選物店很舒服，捷運市政府站走過來也不遠。" }
+                ],
+                affiliateText: "查詢近期舞台劇演出與周邊餐飲優惠"
+            },
+            {
+                id: "25",
+                name: "輕井澤鍋物 公益旗艦店",
+                type: "restaurant",
+                subType: "燒肉鍋物",
+                region: "台中",
+                district: "西區",
+                transit: "好停車",
+                address: "台中市西區公益路276號",
+                hours: "11:00 - 02:00",
+                rating: 4.6,
+                reviewsCount: 11800,
+                priceLevel: "mid",
+                priceValue: 420,
+                priceText: "$320 - $580 / 人",
+                vibes: ["多人聚餐", "深夜微醺", "親子同樂"],
+                features: ["可線上訂位"],
+                image: themePhotos.hotpot,
+                tagline: "禪風水池造景豪宅級用餐環境，只要三百多元起就能享受高質感個人鍋",
+                description: "台中餐飲傳奇品牌，挑高氣派的東方禪意裝潢與水池造景，卻有著平易近人的親民價格。營業至凌晨兩點，附贈紅茶與冰沙，是台中人從學生吃到成家的愛店。",
+                menuOrTickets: [
+                    { name: "梅花豬肉和風燒鍋", price: "$328" },
+                    { name: "極上霜降牛肉壽喜燒", price: "$468" },
+                    { name: "四川麻辣頂級牛肉鍋", price: "$498" },
+                    { name: "滷鴨血 / 滷豆腐 (單點必點)", price: "$75" }
+                ],
+                userReviews: [
+                    { user: "台中人小琪", rating: 5, comment: "裝潢像高級餐廳但價格超親民！滷鴨血入味又滑嫩每次必點。" },
+                    { user: "陳先生", rating: 5, comment: "開到凌晨兩點對夜貓子太友善了，壽喜燒湯頭甜甜的很好吃。" }
+                ],
+                affiliateText: "前往 inline 線上預約用餐時段"
+            },
+            {
+                id: "26",
+                name: "高美濕地木棧道夕陽",
+                type: "attraction",
+                subType: "自然山海",
+                region: "台中",
+                district: "清水區",
+                transit: "好停車",
+                address: "台中市清水區美堤街",
+                hours: "全天候開放 (木棧道依潮汐時間開放)",
+                rating: 4.5,
+                reviewsCount: 26300,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費 ($0)",
+                vibes: ["浪漫約會", "設計美拍", "親子同樂"],
+                features: ["景觀夜景", "寵物友善"],
+                image: themePhotos.ocean,
+                tagline: "一生必遊一次的台灣版天空之鏡！整排白色風車與金色鏡面晚霞",
+                description: "擁有豐富的招潮蟹、彈塗魚生態與綿延數百公尺的海上木棧道。退潮後濕地如鏡面般倒映著夕陽與巨型風力發電機，被國際媒體譽為世界級絕美日落景點。",
+                menuOrTickets: [
+                    { name: "高美濕地木棧道生態保護區", price: "免費 ($0)" },
+                    { name: "高美濕地景觀橋", price: "免費 ($0)" },
+                    { name: "台中市區往返高美濕地半日遊專車", price: "$450 / 人" }
+                ],
+                userReviews: [
+                    { user: "攝影師老王", rating: 5, comment: "出發前一定要先查好木棧道開放潮汐表！夕陽倒影美到不真實。" },
+                    { user: "親子遊客", rating: 4, comment: "木棧道兩旁有很多招潮蟹，小朋友看得很興奮，海風大記得帶外套。" }
+                ],
+                affiliateText: "KKday 預訂高美濕地 + 彩虹眷村夕陽專車"
+            },
+            {
+                id: "27",
+                name: "留白計畫 blank plan",
+                type: "restaurant",
+                subType: "餐酒館酒吧",
+                region: "台中",
+                district: "西區",
+                transit: "好停車",
+                address: "台中市西區五權西四街45號",
+                hours: "10:00 - 18:00 (酒吧時段至 00:00)",
+                rating: 4.5,
+                reviewsCount: 1420,
+                priceLevel: "mid",
+                priceValue: 450,
+                priceText: "$300 - $600 / 人",
+                vibes: ["一人獨處", "設計美拍", "深夜微醺", "浪漫約會"],
+                features: [],
+                image: themePhotos.bar,
+                tagline: "四層樓老宅沉浸式藝文體驗空間！一樓品茶、二樓手沖咖啡、三樓微醺調酒",
+                description: "座落於美術館綠園道旁的四層樓獨棟老宅，將「體驗」融入每一層空間：一樓現刷抹茶與台灣茶席、二樓職人手沖咖啡與展演、三樓則化身迷幻低調的深夜茶酒館。",
+                menuOrTickets: [
+                    { name: "一樓 職人現刷宇治抹茶套餐", price: "$320" },
+                    { name: "二樓 單品手沖咖啡 + 費南雪", price: "$280" },
+                    { name: "三樓 台灣茶韻特調雞尾酒", price: "$380" },
+                    { name: "不定期藝術策展空間", price: "免費參觀" }
+                ],
+                userReviews: [
+                    { user: "台北下來玩的文青", rating: 5, comment: "整棟老宅的光影跟選樂都太有品味了，晚上在三樓喝茶酒氣氛極佳！" },
+                    { user: "Vivian", rating: 5, comment: "一樓手刷抹茶儀式感十足，隨便一個角落拍起來都像雜誌封面。" }
+                ],
+                affiliateText: "預訂留白計畫茶席與夜間微醺席位"
+            },
+
+            // --- 台南市 (28 - 33) ---
+            {
+                id: "28",
+                name: "奇美博物館 Chimei Museum",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "台南",
+                district: "仁德區",
+                transit: "好停車",
+                address: "台南市仁德區文華路二段66號",
+                hours: "09:30 - 17:30 (週三休館)",
+                rating: 4.8,
+                reviewsCount: 43100,
+                priceLevel: "low",
+                priceValue: 200,
+                priceText: "常設展 $200 (戶外園區免費)",
+                vibes: ["親子同樂", "設計美拍", "浪漫約會", "雨天備案"],
+                features: ["可線上訂位"],
+                image: themePhotos.museum,
+                tagline: "一秒飛到歐洲凡爾賽宮！阿波羅噴泉與世界級小提琴、動物標本典藏",
+                description: "擁有絕美純白西洋宮殿建築與廣闊都會公園綠地，無論是在奧林帕斯橋拍婚紗等級美照，或進入館內欣賞名琴典藏與動物標本，都能玩上大半天。",
+                menuOrTickets: [
+                    { name: "常設展全票 (一般民眾)", price: "$200" },
+                    { name: "常設展優惠票 (學生/長者)", price: "$150" },
+                    { name: "台南市民 / 7歲以下兒童", price: "免費 ($0)" },
+                    { name: "特展 + 常設展雙展套票", price: "$380" }
+                ],
+                userReviews: [
+                    { user: "張爸爸 · 親子旅遊", rating: 5, comment: "戶外草皮超適合帶小孩野餐放電，館內冷氣很涼、動物標本區小孩看超久。" },
+                    { user: "Vivian", rating: 5, comment: "黃昏時分的阿波羅噴泉美到像在歐洲，隨便拍都是大片！" }
+                ],
+                affiliateText: "Klook 線上購票免排隊享 9 折優惠"
+            },
+            {
+                id: "29",
+                name: "文章牛肉湯 安平總店",
+                type: "restaurant",
+                subType: "台菜中式",
+                region: "台南",
+                district: "安平區",
+                transit: "好停車",
+                address: "台南市安平區安平路300號",
+                hours: "10:30 - 02:00",
+                rating: 4.4,
+                reviewsCount: 14500,
+                priceLevel: "low",
+                priceValue: 180,
+                priceText: "$120 - $250 / 人",
+                vibes: ["一人獨處", "多人聚餐", "深夜微醺"],
+                features: [],
+                image: themePhotos.taiwanese,
+                tagline: "每日新鮮直送溫體牛，清甜牛骨蔬果湯頭配免費牛肉燥飯",
+                description: "台南宵夜與早午餐的靈魂代表！粉嫩的現切溫體牛肉淋上滾燙高湯，入口軟嫩鮮甜，點湯還會附贈一碗香氣四溢的牛肉燥飯或白飯，營業到凌晨兩點隨時都能解饞。",
+                menuOrTickets: [
+                    { name: "招牌牛肉湯 (小/大)", price: "$120 / $170" },
+                    { name: "特製五花肉湯 (限量)", price: "$170" },
+                    { name: "芥藍炒牛肉", price: "$150" },
+                    { name: "牛肉燥飯 (點湯附贈一碗)", price: "$30" }
+                ],
+                userReviews: [
+                    { user: "台南吃貨團", rating: 5, comment: "五花肉湯油花超香！半夜一點多來吃不用排隊最爽。" },
+                    { user: "王先生", rating: 4, comment: "湯頭清甜不油膩，沾台南甜醬油膏跟薑絲絕配。" }
+                ],
+                affiliateText: "下載台南美食地圖折價券包"
+            },
+            {
+                id: "30",
+                name: "碳佐麻里精品燒肉 台南府前店",
+                type: "restaurant",
+                subType: "燒肉鍋物",
+                region: "台南",
+                district: "安平區",
+                transit: "好停車",
+                address: "台南市安平區府前路二段630號",
+                hours: "11:30 - 00:00",
+                rating: 4.7,
+                reviewsCount: 13800,
+                priceLevel: "high",
+                priceValue: 1050,
+                priceText: "$850 - $1,250 / 人",
+                vibes: ["多人聚餐", "浪漫約會", "親子同樂"],
+                features: ["可線上訂位"],
+                image: themePhotos.yakiniku,
+                tagline: "南台灣燒肉界天花板！水上清水模玻璃屋建築與頂級燒肉饗宴",
+                description: "擁有絕美錦鯉水池與清水模建築的旗艦燒肉店，附設大型專屬停車場。不僅燒肉品質極佳，連壽司、石鍋拌飯與起司地瓜燒都讓人驚豔。",
+                menuOrTickets: [
+                    { name: "極致美味雙人燒肉套餐", price: "$2,188" },
+                    { name: "超值三人豬肉/雞肉組合", price: "$2,588" },
+                    { name: "招牌起司地瓜燒 (單點必點)", price: "$140" },
+                    { name: "藍藻檸檬蜜 (招牌飲品)", price: "$90" }
+                ],
+                userReviews: [
+                    { user: "台南在地老饕", rating: 5, comment: "建築氣派好停車，帶外地朋友來吃絕對不會漏氣，地瓜燒必點！" },
+                    { user: "吳小姐", rating: 5, comment: "桌面平板點餐出餐超快，服務人員非常有禮貌。" }
+                ],
+                affiliateText: "查看線上訂位與當月壽星專屬禮遇"
+            },
+            {
+                id: "31",
+                name: "台南市美術館 2 館",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "台南",
+                district: "中西區",
+                transit: "好停車",
+                address: "台南市中西區忠義路二段1號",
+                hours: "10:00 - 18:00 (週六延長至21:00，週一休館)",
+                rating: 4.6,
+                reviewsCount: 16400,
+                priceLevel: "low",
+                priceValue: 200,
+                priceText: "全票 $200 (一、二館聯票)",
+                vibes: ["設計美拍", "一人獨處", "雨天備案", "浪漫約會"],
+                features: ["可線上訂位"],
+                image: themePhotos.museum,
+                tagline: "純白鳳凰花五角碎形屋頂！陽光灑落如樹蔭般的最美文化地標",
+                description: "由普立茲克獎建築師坂茂設計，巨大的五角形碎形遮蔭屋頂模擬鳳凰樹冠，在室內創造出迷人的幾何光影。頂樓的南美春室咖啡廳更是結合玻璃工藝與甜點的絕美空間。",
+                menuOrTickets: [
+                    { name: "一般全票 (可當日暢遊1館與2館)", price: "$200" },
+                    { name: "台南市民 / 學生優惠票", price: "$100" },
+                    { name: "頂樓 南美春室 The POOL 下午茶", price: "$320" }
+                ],
+                userReviews: [
+                    { user: "建築攝影愛好者", rating: 5, comment: "下午兩三點陽光透過碎形屋頂灑下來的光影簡直藝術品！" },
+                    { user: "陳小姐", rating: 5, comment: "台南夏天太熱躲進來吹冷氣看展、喝咖啡最舒服。" }
+                ],
+                affiliateText: "Klook 線上購買南美館門票享 9 折優惠"
+            },
+            {
+                id: "32",
+                name: "Bar TCRC 前科累累俱樂部",
+                type: "restaurant",
+                subType: "餐酒館酒吧",
+                region: "台南",
+                district: "中西區",
+                transit: "捷運站旁",
+                address: "台南市中西區新美街117號",
+                hours: "20:00 - 02:00 (週日休)",
+                rating: 4.6,
+                reviewsCount: 2340,
+                priceLevel: "mid",
+                priceValue: 450,
+                priceText: "$350 - $600 / 人",
+                vibes: ["深夜微醺", "浪漫約會", "一人獨處"],
+                features: [],
+                image: themePhotos.bar,
+                tagline: "亞洲50大酒吧傳奇推手！藏身赤崁樓旁老屋的府城蜜餞與茶香調酒",
+                description: "帶動台南老屋酒吧風潮的靈魂指標，將台南在地的安平蜜餞、冬瓜茶、關廟鳳梨與台灣茶葉融入經典調酒中，每一杯都能喝到專屬府城的風土故事。",
+                menuOrTickets: [
+                    { name: "府城特色創意特調 (依個人酸甜客製)", price: "$380" },
+                    { name: "安平蜜餞茶酒系列", price: "$400" },
+                    { name: "經典老式 Old Fashioned", price: "$350" },
+                    { name: "主廚下酒滷味拼盤", price: "$260" }
+                ],
+                userReviews: [
+                    { user: "調酒愛好者", rating: 5, comment: "告訴調酒師你喜歡的口味跟基酒，調出來的客製酒完全命中紅心！" },
+                    { user: "台北旅人", rating: 5, comment: "來台南晚上沒來TCRC喝一杯就像沒來過，建議開店前就先來登記候位。" }
+                ],
+                affiliateText: "探索台南中西區微醺散步地圖"
+            },
+            {
+                id: "33",
+                name: "漁光島月牙灣海灘",
+                type: "attraction",
+                subType: "自然山海",
+                region: "台南",
+                district: "安平區",
+                transit: "好停車",
+                address: "台南市安平區漁光路114號",
+                hours: "24小時全天候開放",
+                rating: 4.5,
+                reviewsCount: 15900,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費 ($0)",
+                vibes: ["浪漫約會", "設計美拍", "一人獨處", "親子同樂"],
+                features: ["寵物友善", "景觀夜景"],
+                image: themePhotos.ocean,
+                tagline: "穿過木麻黃森林步道遇見絕美月牙灣，台南最浪漫的海上日落秘境",
+                description: "距離安平老街僅一橋之隔的世外桃源，穿過高聳筆直的防風林步道，眼前豁然開朗的月牙形沙灘與海浪聲讓人瞬間忘卻煩憂，夕陽西下時金光閃閃美不勝收。",
+                menuOrTickets: [
+                    { name: "木麻黃森林步道與月牙灣沙灘", price: "免費 ($0)" },
+                    { name: "漁光島 SUP 立槳夕陽體驗", price: "$1,200 / 人" },
+                    { name: "假日森山市集 (季節限定活動)", price: "免費入場" }
+                ],
+                userReviews: [
+                    { user: "情侶檔阿哲", rating: 5, comment: "森林步道超好拍，走出去看到大海的瞬間真的很療癒！" },
+                    { user: "毛孩家長", rating: 5, comment: "傍晚帶狗狗來沙灘踏浪吹海風超開心。" }
+                ],
+                affiliateText: "預訂漁光島夕陽 SUP 立槳體驗課程"
+            },
+
+            // --- 高雄市 (34 - 38) ---
+            {
+                id: "34",
+                name: "駁二藝術特區 Pier-2 & 大港橋",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "高雄",
+                district: "鹽埕區",
+                transit: "捷運站旁",
+                address: "高雄市鹽埕區大勇路1號",
+                hours: "10:00 - 20:00 (戶外24小時開放)",
+                rating: 4.6,
+                reviewsCount: 39500,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費入園 (部分特展另計)",
+                vibes: ["親子同樂", "設計美拍", "一人獨處", "浪漫約會"],
+                features: ["寵物友善", "景觀夜景"],
+                image: themePhotos.heritage,
+                tagline: "港都海風與老倉庫文創交織，輕軌直達的最Chill散步聖地",
+                description: "由高雄港舊倉庫群改造而成的藝術聚落，集結設計小店、假日文創市集、全台首座水平旋轉大港橋與海景咖啡廳。搭乘高雄輕軌即可輕鬆抵達，傍晚看夕陽超級浪漫。",
+                menuOrTickets: [
+                    { name: "園區戶外裝置藝術與倉庫群", price: "免費 ($0)" },
+                    { name: "大港橋每日下午3點旋轉秀", price: "免費 ($0)" },
+                    { name: "當代館單展門票", price: "$150" },
+                    { name: "哈瑪星台灣鐵道館小火車體驗", price: "$149" }
+                ],
+                userReviews: [
+                    { user: "高雄人阿Ken", rating: 5, comment: "週末市集超好逛，走到大港橋看夕陽配海風真的很舒服，狗狗也能一起來。" },
+                    { user: "Sophie", rating: 4, comment: "輕軌站就在旁邊超方便，文創選物店很有質感。" }
+                ],
+                affiliateText: "預訂高雄輕軌暢遊套票 & 展覽聯票"
+            },
+            {
+                id: "35",
+                name: "茶六燒肉堂 博愛店",
+                type: "restaurant",
+                subType: "燒肉鍋物",
+                region: "高雄",
+                district: "左營區",
+                transit: "捷運站旁",
+                address: "高雄市左營區博愛二路238號",
+                hours: "11:00 - 02:00",
+                rating: 4.8,
+                reviewsCount: 11600,
+                priceLevel: "high",
+                priceValue: 1080,
+                priceText: "$900 - $1,300 / 人",
+                vibes: ["多人聚餐", "浪漫約會", "深夜微醺"],
+                features: ["可線上訂位"],
+                image: themePhotos.yakiniku,
+                tagline: "輕井澤集團旗下高質感日式燒肉，巨蛋站旁極致美味饗宴",
+                description: "位於高雄捷運巨蛋站旁，禪風大氣的裝潢設計搭配貼心烤網更換服務。套餐份量十足，從前菜沙拉、去骨雞腿肉、和牛到雪花冰甜點都毫無冷場。",
+                menuOrTickets: [
+                    { name: "極黑和牛雙人套餐", price: "$2,280" },
+                    { name: "上等豬肉雙人套餐", price: "$1,680" },
+                    { name: "味噌鮭魚豆腐湯 (無限續湯)", price: "套餐附贈" },
+                    { name: "日式焦糖法式燉蛋 / 雪花冰", price: "套餐甜點" }
+                ],
+                userReviews: [
+                    { user: "高雄美食家", rating: 5, comment: "離巨蛋捷運站走路3分鐘，山藥跟松阪豬烤起來脆口多汁，CP值超高！" },
+                    { user: "Claire", rating: 5, comment: "環境比一般燒肉店更安靜有質感，非常適合情侶約會。" }
+                ],
+                affiliateText: "查看線上候位與合作信用卡回饋"
+            },
+            {
+                id: "36",
+                name: "高雄市立美術館 & 內惟藝術中心",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "高雄",
+                district: "鼓山區",
+                transit: "捷運站旁",
+                address: "高雄市鼓山區美術館路80號",
+                hours: "09:30 - 17:30 (週一休館)",
+                rating: 4.7,
+                reviewsCount: 12200,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "內惟藝術中心與園區免費 (特展 $90)",
+                vibes: ["親子同樂", "設計美拍", "一人獨處", "浪漫約會", "雨天備案"],
+                features: ["寵物友善"],
+                image: themePhotos.museum,
+                tagline: "純白山巒曲線建築與龍貓隧道輕軌，藝術、電影與咖啡的完美結合",
+                description: "緊鄰「龍貓隧道」最美輕軌路段，純白波浪造型的內惟藝術中心免費開放參觀，館內結合了電影院、親子閱讀區、精品咖啡與藝術修復室，美學氛圍極高。",
+                menuOrTickets: [
+                    { name: "內惟藝術中心與戶外生態公園", price: "免費 ($0)" },
+                    { name: "高美館一般展覽全票", price: "$90" },
+                    { name: "內惟戲院藝術電影票", price: "$260" },
+                    { name: "猻物咖啡手沖單品", price: "$160" }
+                ],
+                userReviews: [
+                    { user: "設計師阿宏", rating: 5, comment: "內惟藝術中心空間設計太美了！免費入場還能看到藝術品修復過程。" },
+                    { user: "王媽媽", rating: 5, comment: "搭輕軌直接到門口，外面草地帶小孩跟狗狗散步超棒。" }
+                ],
+                affiliateText: "預訂高美館年度特展雙人優惠套票"
+            },
+            {
+                id: "37",
+                name: "永心鳳茶 同盟店",
+                type: "restaurant",
+                subType: "台菜中式",
+                region: "高雄",
+                district: "三民區",
+                transit: "好停車",
+                address: "高雄市三民區同盟三路590號",
+                hours: "11:30 - 21:30",
+                rating: 4.5,
+                reviewsCount: 4280,
+                priceLevel: "mid",
+                priceValue: 550,
+                priceText: "$450 - $700 / 人",
+                vibes: ["多人聚餐", "浪漫約會", "設計美拍", "雨天備案"],
+                features: ["可線上訂位"],
+                image: themePhotos.taiwanese,
+                tagline: "把台灣冷泡茶裝進高腳紅酒杯！復古時髦台茶沙龍與精緻台式定食",
+                description: "從高雄發跡紅遍全台的時髦台菜品牌，將老屋空間融入復古摩登美學。獨創用高腳杯品嚐台灣高山冷泡茶，搭配剝皮辣椒雞湯、小卷米粉與紅烏龍焦糖千層，優雅又美味。",
+                menuOrTickets: [
+                    { name: "青蒜松阪豬定食套餐", price: "$420" },
+                    { name: "剝皮辣椒雞湯飯套餐", price: "$380" },
+                    { name: "梨山烏龍冷泡茶 (高腳杯裝)", price: "$180" },
+                    { name: "紅烏龍焦糖千層蛋糕", price: "$180" }
+                ],
+                userReviews: [
+                    { user: "高雄在地女孩", rating: 5, comment: "用紅酒杯喝台灣茶超有儀式感！千層蛋糕茶香濃郁完全不甜膩。" },
+                    { user: "林先生", rating: 4, comment: "帶外地朋友來聚餐很有面子，裝潢細節滿滿。" }
+                ],
+                affiliateText: "透過 inline 預約用餐席次"
+            },
+            {
+                id: "38",
+                name: "西子灣 柴山秘境海灘 & 海岸咖啡",
+                type: "attraction",
+                subType: "自然山海",
+                region: "高雄",
+                district: "鼓山區",
+                transit: "捷運站旁",
+                address: "高雄市鼓山區柴山大路41-2號",
+                hours: "11:00 - 19:00",
+                rating: 4.5,
+                reviewsCount: 5430,
+                priceLevel: "low",
+                priceValue: 180,
+                priceText: "低消一杯飲品 ($150 - $250)",
+                vibes: ["浪漫約會", "設計美拍", "一人獨處"],
+                features: ["景觀夜景"],
+                image: themePhotos.ocean,
+                tagline: "懸崖上的海景第一排秘境！看巨輪進出高雄港與橘紅海上落日",
+                description: "藏身於中山大學文學院後方的柴山海岸線，順著石階往下走即可抵達秘境海蝕洞與懸崖海景咖啡廳，近距離看著貨輪緩緩駛過橘紅色夕陽海面，浪漫指數破表。",
+                menuOrTickets: [
+                    { name: "柴山海蝕洞秘境沙灘", price: "免費 ($0)" },
+                    { name: "海景露台冰拿鐵 / 氣泡飲", price: "$160" },
+                    { name: "現烤厚片吐司 / 鬆餅", price: "$120" }
+                ],
+                userReviews: [
+                    { user: "高雄大學生", rating: 5, comment: "高雄看夕陽最私房的點！夕陽掉進海裡的時候整片海都是金色的。" },
+                    { user: "Jessica", rating: 4, comment: "偶爾還能看到野生台灣獼猴在樹上，記得食物不要外露喔。" }
+                ],
+                affiliateText: "預訂高雄愛河與西子灣夕陽遊艇體驗"
+            },
+
+            // --- 宜蘭與花蓮 (39 - 42) ---
+            {
+                id: "39",
+                name: "蘭陽博物館 Lanyang Museum",
+                type: "attraction",
+                subType: "藝文展覽",
+                region: "宜蘭",
+                district: "頭城鎮",
+                transit: "好停車",
+                address: "宜蘭縣頭城鎮青雲路三段750號",
+                hours: "09:00 - 17:00 (週三休館)",
+                rating: 4.5,
+                reviewsCount: 19800,
+                priceLevel: "low",
+                priceValue: 100,
+                priceText: "常設展全票 $100",
+                vibes: ["親子同樂", "設計美拍", "雨天備案"],
+                features: ["可線上訂位"],
+                image: themePhotos.museum,
+                tagline: "單面山幾何玻璃建築倒映濕地，雨天也能輕鬆玩的宜蘭地標",
+                description: "建築外觀模擬北關海岸常見的單面山造型，與烏石港濕地生態完美融合。室內展區生動呈現宜蘭的山海與人文歷史，完全不受天氣影響，是宜蘭旅遊的完美中繼站。",
+                menuOrTickets: [
+                    { name: "常設展全票", price: "$100" },
+                    { name: "學生票 (6-12歲/在學學生)", price: "$50" },
+                    { name: "兒童考古探索廳體驗票", price: "$50" },
+                    { name: "宜蘭縣民 / 未滿6歲兒童", price: "免費 ($0)" }
+                ],
+                userReviews: [
+                    { user: "宜蘭雨天備案王", rating: 5, comment: "門票只要100元超佛心！建築外牆倒影拍起來很有幾何美感。" },
+                    { user: "陳媽媽", rating: 4, comment: "兒童考古廳小朋友超愛挖沙尋寶，旁邊就是烏石港可以順便吃海鮮。" }
+                ],
+                affiliateText: "KKday 線上購票即買即用免排隊"
+            },
+            {
+                id: "40",
+                name: "頭城 滿山望海景觀咖啡",
+                type: "restaurant",
+                subType: "精品咖啡甜點",
+                region: "宜蘭",
+                district: "頭城鎮",
+                transit: "好停車",
+                address: "宜蘭縣頭城鎮大坑路197號",
+                hours: "10:30 - 18:00",
+                rating: 4.5,
+                reviewsCount: 4120,
+                priceLevel: "mid",
+                priceValue: 380,
+                priceText: "$300 - $500 / 人",
+                vibes: ["浪漫約會", "設計美拍", "多人聚餐"],
+                features: ["景觀夜景", "可線上訂位"],
+                image: themePhotos.cafe,
+                tagline: "整片太平洋與龜山島就在眼前！純白玻璃屋與峇里島藤編海景露台",
+                description: "坐擁頭城海濱第一排無敵海景，二樓戶外藤編沙發區正對龜山島，天氣晴朗時海天一線湛藍無比，搭配精緻早午餐與水果茶，是宜蘭最難訂位的海景餐廳。",
+                menuOrTickets: [
+                    { name: "慢燉紅酒牛肉早午餐盤", price: "$380" },
+                    { name: "新鮮熱帶百香果氣泡飲", price: "$180" },
+                    { name: "手作提拉米蘇", price: "$160" },
+                    { name: "海鹽焦糖拿鐵", price: "$170" }
+                ],
+                userReviews: [
+                    { user: "宜蘭度假情侶", rating: 5, comment: "龜山島清晰到像畫一樣！建議提前在線上訂位，二樓拍照無敵美。" },
+                    { user: "王小姐", rating: 4, comment: "餐點比一般景觀餐廳用心很多，吹海風喝下午茶很享受。" }
+                ],
+                affiliateText: "前往 inline 搶先預約二樓海景席次"
+            },
+            {
+                id: "41",
+                name: "花蓮 七星潭海岸風景特定區",
+                type: "attraction",
+                subType: "自然山海",
+                region: "花蓮",
+                district: "新城鄉",
+                transit: "好停車",
+                address: "花蓮縣新城鄉七星街79巷5號",
+                hours: "24小時全天候開放",
+                rating: 4.7,
+                reviewsCount: 34200,
+                priceLevel: "free",
+                priceValue: 0,
+                priceText: "免費 ($0)",
+                vibes: ["浪漫約會", "設計美拍", "親子同樂", "一人獨處"],
+                features: ["寵物友善", "景觀夜景"],
+                image: themePhotos.ocean,
+                tagline: "漸層Tiffany藍太平洋與圓潤鵝卵石海灘，疊石祈福聽浪聲療癒身心",
+                description: "新月形的絕美海灣擁有清澈見底的漸層藍海水，潔淨的鵝卵石灘隨著海浪拍打發出清脆療癒聲響。清晨看日出、午後騎單車沿兩潭自行車道漫遊都極為愜意。",
+                menuOrTickets: [
+                    { name: "七星潭月牙灣海灘與自行車道", price: "免費 ($0)" },
+                    { name: "周邊海景咖啡廳飲品", price: "$150 起" },
+                    { name: "花蓮賞鯨 + 七星潭一日包車", price: "$980 / 人" }
+                ],
+                userReviews: [
+                    { user: "花蓮常客", rating: 5, comment: "不管來幾次都會被那片漸層藍大海治癒，坐在石頭上聽海浪聲可以發呆一整個下午。" },
+                    { user: "林先生", rating: 5, comment: "記得石頭不能帶回家喔！疊一顆石頭許願拍照超美。" }
+                ],
+                affiliateText: "預訂花蓮太魯閣・七星潭包車一日遊"
+            },
+            {
+                id: "42",
+                name: "花蓮 崖上民宿海景餐廳 (原海崖谷)",
+                type: "restaurant",
+                subType: "餐酒館酒吧",
+                region: "花蓮",
+                district: "壽豐鄉",
+                transit: "自駕兜風",
+                address: "花蓮縣壽豐鄉鹽寮村大坑51-5號",
+                hours: "10:00 - 17:30",
+                rating: 4.4,
+                reviewsCount: 7650,
+                priceLevel: "low",
+                priceValue: 200,
+                priceText: "入園門票 $200 (可全額折抵消費)",
+                vibes: ["設計美拍", "親子同樂", "浪漫約會"],
+                features: ["景觀夜景", "寵物友善"],
+                image: themePhotos.nature,
+                tagline: "太平洋懸崖上的天空階梯與南洋懶人沙發，門票全額折抵海景午茶",
+                description: "位於花蓮台11線海岸公路山坡上，俯瞰一望無際的太平洋。園區規劃了天空之門、海景懶人沙發區與親子戲水沙坑，入園券可全額折抵餐點與飲品。",
+                menuOrTickets: [
+                    { name: "一般入園門票 (可全額折抵餐飲)", price: "$200" },
+                    { name: "6歲以下兒童", price: "免費 ($0)" },
+                    { name: "夏威夷海鮮披薩", price: "$320" },
+                    { name: "新鮮芒果冰沙", price: "$180" }
+                ],
+                userReviews: [
+                    { user: "花東自駕旅客", rating: 5, comment: "視野無敵遼闊！門票可以全額折抵飲料跟點心非常合理。" },
+                    { user: "陳小姐", rating: 4, comment: "台11線順遊必停休息站，草皮跟沙發區拍照很出片。" }
+                ],
+                affiliateText: "Klook 線上購買優惠入園套票"
+            }
+        ];
+
+        // 動態合併後的完整資料庫
+        let spotsDatabase = [...builtinSpotsDatabase];
+        let sheetSyncedCount = 0;
+
+        // ==========================================
+        // 1. 篩選狀態管理 (Filter State)
+        // ==========================================
+        let filterState = {
+            category: 'all',      // 'all' | 'restaurant' | 'attraction'
+            keyword: '',          // 即時搜尋關鍵字
+            region: 'all',        // 縣市
+            transit: 'all',       // 交通方式
+            budget: 'all',        // 預算區間
+            vibes: [],            // 複選：目的氛圍
+            subTypes: [],         // 複選：細分類
+            features: [],         // 複選：貼心設施
+            sheetOnly: false,     // 是否僅顯示試算表同步店家
+            sortBy: 'match'       // 排序依據
+        };
+
+        // 統一將收藏 ID 轉成字串，向下相容舊版數字 ID
+        let savedIds = JSON.parse(localStorage.getItem('vibespot_editorial_saved') || '[]').map(String);
+        let currentModalSpotId = null;
+
+        // ==========================================
+        // 2. Google 試算表 CSV 解析與智慧轉換引擎
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(url) {
+            const trimmed = String(url || '').trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return '';
+        }
+
+        // RFC-4180 完整 CSV 解析器（支援雙引號、內嵌逗號與換行）
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+            const clean = text.replace(/^\uFEFF/, ''); // 移除 UTF-8 BOM
+
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                const next = clean[i + 1];
+
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') {
+                        field += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        row.push(field.trim());
+                        field = '';
+                    } else if (ch === '\r' && next === '\n') {
+                        row.push(field.trim());
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                        i++;
+                    } else if (ch === '\n' || ch === '\r') {
+                        row.push(field.trim());
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += ch;
+                    }
+                }
+            }
+            if (field.length > 0 || row.length > 0) {
+                row.push(field.trim());
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        // 縣市正規化 (例如：台北市 -> 台北、宜蘭縣 -> 宜蘭)
+        function normalizeRegion(cityRaw, addressRaw) {
+            const raw = (cityRaw || addressRaw || '').trim();
+            const match = raw.match(/(台北|臺北|新北|桃園|新竹|苗栗|台中|臺中|彰化|南投|雲林|嘉義|台南|臺南|高雄|屏東|宜蘭|花蓮|台東|臺東|澎湖|金門|連江|基隆)/);
+            if (!match) return raw.replace(/[市縣]$/, '') || '台灣';
+            return match[1].replace('臺', '台');
+        }
+
+        // 菜系與景點分類智慧映射（讓試算表自訂 category 完美對應篩選器）
+        function mapCategoryToSubType(categoryRaw, type) {
+            const cat = (categoryRaw || '').trim();
+            if (/百匯|自助|buffet/i.test(cat)) return '自助百匯';
+            if (/燒肉|火鍋|鍋物|牛肉鍋|涮涮鍋/.test(cat)) return '燒肉鍋物';
+            if (/咖啡|甜點|冰|茶屋|下午茶|烘焙/.test(cat)) return '精品咖啡甜點';
+            if (/酒|餐酒|微醺|bar|bistro/i.test(cat)) return '餐酒館酒吧';
+            if (/台菜|中式|小吃|牛肉湯|麵|老字號/.test(cat)) return '台菜中式';
+            if (/日料|壽司|牛排|西餐|鐵板燒|無菜單|義式|法式/.test(cat)) return '日料無菜單';
+            if (/地標|樂園|觀景|遊樂|水生|水族/.test(cat)) return '地標樂園';
+            if (/展覽|藝術|博物|文創|歷史|建築|古蹟|書/.test(cat)) return '藝文展覽';
+            if (/自然|山|海|濕地|步道|秘境|公園|沙灘/.test(cat)) return '自然山海';
+            return type === 'restaurant' ? '台菜中式' : '藝文展覽';
+        }
+
+        // 智慧配對高質感攝影圖
+        function pickSmartPhoto(categoryRaw, subType, type, name) {
+            const text = `${categoryRaw} ${subType} ${name}`;
+            if (/百匯|自助|buffet/i.test(text)) return themePhotos.buffet;
+            if (/燒肉/.test(text)) return themePhotos.yakiniku;
+            if (/火鍋|鍋物|涮涮鍋|牛肉鍋/.test(text)) return themePhotos.hotpot;
+            if (/牛排/.test(text)) return themePhotos.steak;
+            if (/咖啡/.test(text)) return themePhotos.cafe;
+            if (/甜點|冰|眼科/.test(text)) return themePhotos.dessert;
+            if (/酒|bar/i.test(text)) return themePhotos.bar;
+            if (/101|觀景|地標/.test(text)) return themePhotos.landmark;
+            if (/樂園|賽道|遊樂/.test(text)) return themePhotos.themepark;
+            if (/日料|和食|壽司/.test(text)) return themePhotos.japanese;
+            if (/文創|歷史|古蹟|老街|駁二/.test(text)) return themePhotos.heritage;
+            if (/海|灣|潭|濕地/.test(text)) return themePhotos.ocean;
+            if (/山|林|步|自然/.test(text)) return themePhotos.nature;
+            if (/藝術|博物|美術館|展覽/.test(text)) return themePhotos.museum;
+            return type === 'restaurant' ? themePhotos.bistro : themePhotos.museum;
+        }
+
+        // 解析菜單/票價字串 (支援 "平日午餐:898|平日晚餐:1098" 或全形冒號)
+        function parseMenuString(menuStr, priceAvg, type) {
+            if (menuStr && menuStr.trim()) {
+                const items = menuStr.split(/[|｜\n]/).map(part => part.trim()).filter(Boolean).map(part => {
+                    const idx = part.search(/[:：]/);
+                    if (idx > -1) {
+                        const name = part.slice(0, idx).trim();
+                        const rawPrice = part.slice(idx + 1).trim();
+                        if (/^0$/.test(rawPrice)) return { name, price: '免費 ($0)' };
+                        const formattedPrice = /^\d+(\.\d+)?$/.test(rawPrice) ? `$${Number(rawPrice).toLocaleString()}` : rawPrice;
+                        return { name, price: formattedPrice };
+                    }
+                    return { name: part, price: '依現場公告' };
+                });
+                if (items.length > 0) return items;
+            }
+            return [
+                {
+                    name: type === 'restaurant' ? '精選推薦套餐 / 單人消費' : '一般入場門票參考',
+                    price: priceAvg > 0 ? `$${priceAvg.toLocaleString()}` : '免費 ($0)'
+                }
+            ];
+        }
+
+        // 自動推斷預算區間
+        function normalizeBudget(budgetRaw, priceAvg) {
+            const b = (budgetRaw || '').toLowerCase().trim();
+            if (b === 'free' || priceAvg === 0) return 'free';
+            if (b === 'budget' || b === 'low') return 'low';
+            if (b === 'mid') return 'mid';
+            if (b === 'mid-high' || b === 'high') return 'high';
+            if (b === 'luxury') return 'luxury';
+            if (priceAvg <= 300) return 'low';
+            if (priceAvg <= 800) return 'mid';
+            if (priceAvg <= 1500) return 'high';
+            return 'luxury';
+        }
+
+        // 自動推斷情境氛圍標籤（若試算表未填 vibes 欄位）
+        function inferVibes(categoryRaw, subType, type, budget, priceAvg) {
+            const vibes = new Set();
+            const text = `${categoryRaw} ${subType}`;
+            if (/百匯|自助|燒肉|鍋|火鍋/.test(text)) {
+                vibes.add('多人聚餐');
+                vibes.add('親子同樂');
+            }
+            if (budget === 'luxury' || priceAvg >= 1200 || /景觀|地標|觀景/.test(text)) {
+                vibes.add('浪漫約會');
+            }
+            if (/藝術|展覽|博物|百匯|自助|地標|咖啡|歷史/.test(text)) {
+                vibes.add('雨天備案');
+            }
+            if (/樂園|博物|文創|景點|建築/.test(text)) {
+                vibes.add('親子同樂');
+                vibes.add('設計美拍');
+            }
+            if (/咖啡|藝文|文創|自然/.test(text)) {
+                vibes.add('一人獨處');
+            }
+            if (/酒|燒肉|牛肉/.test(text)) {
+                vibes.add('深夜微醺');
+            }
+            if (vibes.size === 0) {
+                vibes.add(type === 'restaurant' ? '多人聚餐' : '設計美拍');
+                vibes.add('浪漫約會');
+            }
+            return Array.from(vibes);
+        }
+
+        // 自動推斷交通與設施（若試算表未填）
+        function inferTransit(region, district, address) {
+            const txt = `${region} ${district} ${address}`;
+            if (/信義區|中山區|中正區|大安區|左營區|鹽埕區|前鎮區|中區|松壽|松仁|巨蛋|博愛/.test(txt)) {
+                return '捷運站旁';
+            }
+            if (/礁溪|尖石|壽豐|雙溪|瑞芳/.test(txt)) {
+                return '自駕兜風';
+            }
+            return '好停車';
+        }
+
+        function inferFeatures(categoryRaw, type, affiliateUrl) {
+            const features = [];
+            if (affiliateUrl || /百匯|自助|燒肉|觀景|博物|樂園/.test(categoryRaw)) {
+                features.push('可線上訂位');
+            }
+            if (/景觀|觀景|101|高空|海景/.test(categoryRaw)) {
+                features.push('景觀夜景');
+            }
+            if (/文創|戶外|自然|公園/.test(categoryRaw)) {
+                features.push('寵物友善');
+            }
+            return features;
+        }
+
+        // 將單列試算表資料轉為標準 Spot 物件
+        function convertSheetRowToSpot(rowObj, index) {
+            const name = (rowObj.name || rowObj['店名'] || rowObj['名稱'] || '').trim();
+            if (!name) return null;
+
+            const rawType = (rowObj.type || rowObj['類型'] || '').toLowerCase().trim();
+            const type = (rawType === 'spot' || rawType === 'attraction' || rawType === '景點') ? 'attraction' : 'restaurant';
+            const region = normalizeRegion(rowObj.city || rowObj['縣市'], rowObj.address || rowObj['地址']);
+            const district = (rowObj.district || rowObj['行政區'] || '').trim();
+            const displayCategory = (rowObj.category || rowObj['分類'] || (type === 'restaurant' ? '特色餐廳' : '人氣景點')).trim();
+            const subType = mapCategoryToSubType(displayCategory, type);
+            const priceAvg = Math.max(0, parseInt(String(rowObj.priceavg || rowObj.priceAvg || rowObj['均消'] || '0').replace(/[^\d]/g, ''), 10) || 0);
+            const priceLevel = normalizeBudget(rowObj.budget || rowObj['預算'], priceAvg);
+            const ratingNum = parseFloat(rowObj.rating || rowObj['評分']);
+            const rating = Number.isFinite(ratingNum) && ratingNum > 0 ? Math.min(5, Math.max(1, ratingNum)) : 4.6;
+            const address = (rowObj.address || rowObj['地址'] || `${region}${district}`).trim();
+            const menuOrTickets = parseMenuString(rowObj.menu || rowObj['菜單'] || rowObj['票價'], priceAvg, type);
+            const affiliateUrl = sanitizeUrl(rowObj.affiliateurl || rowObj.affiliateUrl || rowObj['連結']);
+            const affiliateText = (rowObj.affiliatetext || rowObj.affiliateText || rowObj['按鈕文字'] || (type === 'restaurant' ? '線上查詢訂位與優惠餐券' : '線上購買優惠門票與套票')).trim();
+
+            // 支援未來選填進階欄位
+            const customImage = sanitizeUrl(rowObj.image || rowObj.photo || rowObj['圖片']);
+            const hours = (rowObj.hours || rowObj['營業時間'] || (type === 'restaurant' ? '11:30 - 21:30 (依店家公告為準)' : '09:30 - 18:00 (依園區公告為準)')).trim();
+            const transit = (rowObj.transit || rowObj['交通'] || inferTransit(region, district, address)).trim();
+            const rawVibes = (rowObj.vibes || rowObj['氛圍'] || '').trim();
+            const vibes = rawVibes ? rawVibes.split(/[|｜,，]/).map(s => s.trim()).filter(Boolean) : inferVibes(displayCategory, subType, type, priceLevel, priceAvg);
+            const rawFeatures = (rowObj.features || rowObj['設施'] || '').trim();
+            const features = rawFeatures ? rawFeatures.split(/[|｜,，]/).map(s => s.trim()).filter(Boolean) : inferFeatures(displayCategory, type, affiliateUrl);
+            const reviewsCount = parseInt(rowObj.reviewscount || rowObj.reviewsCount || '0', 10) || (1200 + ((index * 733) % 6800));
+
+            const priceText = priceAvg === 0
+                ? '免費入園 ($0)'
+                : (type === 'restaurant' ? `約 $${priceAvg.toLocaleString()} / 人` : `門票約 $${priceAvg.toLocaleString()} 起`);
+
+            const tagline = (rowObj.tagline || rowObj['副標'] || `${region}${district ? district : ''}人氣${displayCategory}精選，Google ${rating} ★ 好評推薦`).trim();
+            const description = (rowObj.description || rowObj['介紹'] || `位於${address}的「${name}」，主打${displayCategory}體驗。收錄於隨心覓境雲端策展名錄，平均消費${priceText}，無論聚餐、約會或假日漫遊皆極具口碑。`).trim();
+
+            return {
+                id: `sheet-${index + 1}`,
+                name,
+                type,
+                subType,
+                displayCategory,
+                region,
+                district,
+                transit,
+                address,
+                hours,
+                rating,
+                reviewsCount,
+                priceLevel,
+                priceValue: priceAvg,
+                priceText,
+                vibes,
+                features,
+                image: customImage || pickSmartPhoto(displayCategory, subType, type, name),
+                tagline,
+                description,
+                menuOrTickets,
+                userReviews: [
+                    {
+                        user: `${region}口碑旅人 · 實訪推薦`,
+                        rating: Math.round(rating),
+                        comment: `${displayCategory}表現令人驚豔，${menuOrTickets[0] ? `特別推薦「${menuOrTickets[0].name}」，` : ''}整體氛圍與服務都很值得再訪！`
+                    },
+                    {
+                        user: "VibeSpot 策展編輯部",
+                        rating: 5,
+                        comment: `已透過雲端資料庫收錄最新價位與優惠資訊，建議出發前可點擊下方連結確認即時席次或套票方案。`
+                    }
+                ],
+                affiliateText,
+                affiliateUrl,
+                hasCustomImage: Boolean(customImage),
+                isFromSheet: true
+            };
+        }
+
+        // 智慧合併：試算表資料優先，若店名與內建重複則合併保留最完整資訊
+        function mergeSheetWithBuiltin(sheetSpots) {
+            const normName = s => s.toLowerCase().replace(/[\s&・\-()（）]/g, '');
+            const mergedBuiltin = builtinSpotsDatabase.map(item => ({
+                ...item,
+                displayCategory: item.displayCategory || item.subType,
+                isFromSheet: false
+            }));
+
+            const newSheetItems = [];
+
+            sheetSpots.forEach(sSpot => {
+                const sKey = normName(sSpot.name);
+                const matchIdx = mergedBuiltin.findIndex(b => {
+                    const bKey = normName(b.name);
+                    return bKey === sKey || (b.region === sSpot.region && (bKey.includes(sKey) || sKey.includes(bKey)) && Math.min(bKey.length, sKey.length) >= 4);
+                });
+
+                if (matchIdx > -1) {
+                    const existing = mergedBuiltin[matchIdx];
+                    // 用試算表最新的價位、菜單、評分、聯盟連結覆蓋，保留內建詳細食記與圖文
+                    mergedBuiltin[matchIdx] = {
+                        ...existing,
+                        rating: sSpot.rating || existing.rating,
+                        priceLevel: sSpot.priceLevel || existing.priceLevel,
+                        priceValue: sSpot.priceValue ?? existing.priceValue,
+                        priceText: sSpot.priceText || existing.priceText,
+                        district: sSpot.district || existing.district,
+                        displayCategory: sSpot.displayCategory || existing.displayCategory,
+                        address: sSpot.address || existing.address,
+                        image: sSpot.hasCustomImage ? sSpot.image : existing.image,
+                        menuOrTickets: sSpot.menuOrTickets.length > 0 ? sSpot.menuOrTickets : existing.menuOrTickets,
+                        affiliateText: sSpot.affiliateText || existing.affiliateText,
+                        affiliateUrl: sSpot.affiliateUrl || existing.affiliateUrl,
+                        isFromSheet: true
+                    };
+                } else {
+                    newSheetItems.push(sSpot);
+                }
+            });
+
+            // 試算表全新新增的店家置頂，讓使用者一新增就能馬上看到！
+            return [...newSheetItems, ...mergedBuiltin];
+        }
+
+        // 動態更新「目的地縣市」下拉選單（試算表新增任何台灣縣市都會自動加入）
+        function updateRegionDropdown() {
+            const select = document.getElementById('regionSelect');
+            const currentVal = select.value;
+            const regionLabels = {
+                '台北': '台北市 Taipei',
+                '新北': '新北市 New Taipei',
+                '基隆': '基隆市 Keelung',
+                '桃園': '桃園市 Taoyuan',
+                '新竹': '新竹縣市 Hsinchu',
+                '苗栗': '苗栗縣 Miaoli',
+                '台中': '台中市 Taichung',
+                '彰化': '彰化縣 Changhua',
+                '南投': '南投縣 Nantou',
+                '雲林': '雲林縣 Yunlin',
+                '嘉義': '嘉義縣市 Chiayi',
+                '台南': '台南市 Tainan',
+                '高雄': '高雄市 Kaohsiung',
+                '屏東': '屏東縣 Pingtung',
+                '宜蘭': '宜蘭縣 Yilan',
+                '花蓮': '花蓮縣 Hualien',
+                '台東': '台東縣 Taitung',
+                '澎湖': '澎湖縣 Penghu',
+                '金門': '金門縣 Kinmen'
+            };
+
+            const presentRegions = Array.from(new Set(spotsDatabase.map(s => s.region).filter(Boolean)));
+            const orderedOrder = Object.keys(regionLabels);
+            presentRegions.sort((a, b) => {
+                const ia = orderedOrder.indexOf(a);
+                const ib = orderedOrder.indexOf(b);
+                if (ia === -1 && ib === -1) return a.localeCompare(b, 'zh-Hant');
+                if (ia === -1) return 1;
+                if (ib === -1) return -1;
+                return ia - ib;
+            });
+
+            select.innerHTML = `<option value="all">全台灣地區 (共 ${presentRegions.length} 縣市)</option>` +
+                presentRegions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(regionLabels[r] || r)}</option>`).join('');
+
+            if (presentRegions.includes(currentVal)) {
+                select.value = currentVal;
+            }
+            document.getElementById('statRegions').textContent = presentRegions.length;
+        }
+
+        // 更新全站所有統計數字
+        function updateGlobalStats() {
+            const total = spotsDatabase.length;
+            const foodCount = spotsDatabase.filter(s => s.type === 'restaurant').length;
+            const spotCount = spotsDatabase.filter(s => s.type === 'attraction').length;
+
+            document.getElementById('heroTotalCount').textContent = `${total} 處`;
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statSheet').textContent = sheetSyncedCount;
+            document.getElementById('tabCountAll').textContent = total;
+            document.getElementById('tabCountFood').textContent = foodCount;
+            document.getElementById('tabCountSpot').textContent = spotCount;
+            document.getElementById('footerTotalCount').textContent = total;
+        }
+
+        // 渲染載入骨架屏
+        function renderSkeletonCards() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = Array.from({ length: 6 }).map(() => `
+                <div class="bg-white border border-ivory-300 overflow-hidden">
+                    <div class="aspect-[16/10] skeleton-shimmer"></div>
+                    <div class="p-6 space-y-3">
+                        <div class="h-3 w-1/3 skeleton-shimmer"></div>
+                        <div class="h-6 w-3/4 skeleton-shimmer"></div>
+                        <div class="h-3 w-full skeleton-shimmer"></div>
+                        <div class="h-16 w-full skeleton-shimmer mt-4"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 從 Google 試算表抓取最新資料
+        async function syncGoogleSheet(manualTrigger = false) {
+            const dot = document.getElementById('syncStatusDot');
+            const statusText = document.getElementById('syncStatusText');
+            const spinner = document.getElementById('syncSpinner');
+
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500 live-dot';
+            if (statusText) statusText.textContent = '試算表同步中...';
+            if (spinner) spinner.classList.add('fa-spin');
+
+            try {
+                const fetchUrl = `${GOOGLE_SHEET_CSV_URL}&_t=${Date.now()}`;
+                const response = await fetch(fetchUrl, { cache: 'no-store' });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const csvText = await response.text();
+
+                const rows = parseCSV(csvText);
+                // 自動尋找標題列（跳過試算表頂部空白列）
+                const headerIdx = rows.findIndex(r =>
+                    r.some(cell => /^(name|店名|名稱)$/i.test(cell.trim()))
+                );
+
+                if (headerIdx === -1) {
+                    throw new Error('找不到 name 標題列');
+                }
+
+                const headers = rows[headerIdx].map(h => h.trim());
+                const dataRows = rows.slice(headerIdx + 1);
+                const parsedSpots = [];
+
+                dataRows.forEach((cols, idx) => {
+                    if (!cols || cols.every(c => !c)) return;
+                    const rowObj = {};
+                    headers.forEach((h, colIdx) => {
+                        if (h) {
+                            const val = cols[colIdx] || '';
+                            rowObj[h] = val;
+                            rowObj[h.toLowerCase()] = val;
+                        }
+                    });
+                    const spot = convertSheetRowToSpot(rowObj, idx);
+                    if (spot) parsedSpots.push(spot);
+                });
+
+                sheetSyncedCount = parsedSpots.length;
+                spotsDatabase = mergeSheetWithBuiltin(parsedSpots);
+
+                const nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 live-dot';
+                if (statusText) statusText.textContent = `試算表已同步 (${sheetSyncedCount} 筆)`;
+                const heroSync = document.getElementById('heroSyncBadge');
+                if (heroSync) {
+                    heroSync.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i><span>已同步試算表 ${sheetSyncedCount} 筆 · ${nowStr}</span>`;
+                }
+                const footerSync = document.getElementById('footerSyncTime');
+                if (footerSync) {
+                    footerSync.textContent = `試算表已同步 ${sheetSyncedCount} 筆（最後更新 ${nowStr}）`;
+                }
+
+                updateRegionDropdown();
+                updateGlobalStats();
+                applyFilters();
+
+                if (manualTrigger) {
+                    showToast(`試算表同步完成！共載入 ${sheetSyncedCount} 筆雲端店家（若剛修改表單，Google 約需 1~5 分鐘生效）`);
+                }
+            } catch (err) {
+                console.warn('Google Sheet 同步失敗，改用內建資料庫：', err);
+                spotsDatabase = builtinSpotsDatabase.map(item => ({
+                    ...item,
+                    displayCategory: item.displayCategory || item.subType,
+                    isFromSheet: false
+                }));
+                sheetSyncedCount = 0;
+
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-terracotta-500';
+                if (statusText) statusText.textContent = '離線模式・點此重試';
+                updateRegionDropdown();
+                updateGlobalStats();
+                applyFilters();
+
+                if (manualTrigger) {
+                    showToast('目前無法連線至 Google 試算表，已顯示內建精選資料');
+                }
+            } finally {
+                if (spinner) spinner.classList.remove('fa-spin');
+            }
+        }
+
+        // ==========================================
+        // 3. 初始化與篩選引擎
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSavedBadge();
+            renderSkeletonCards();
+            syncGoogleSheet(false);
+
+            // 回到頂部按鈕顯示監聽
+            const topBtn = document.getElementById('backToTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 480) {
+                    topBtn.classList.remove('hidden');
+                    topBtn.classList.add('flex');
+                } else {
+                    topBtn.classList.add('hidden');
+                    topBtn.classList.remove('flex');
+                }
+            }, { passive: true });
+
+            // 鍵盤 ESC 關閉所有彈窗/側邊欄
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDetailModal();
+                    closeRandomModal();
+                    document.getElementById('savedDrawer').classList.add('hidden');
+                }
+            });
+        });
+
+        // 手機版進階篩選收合
+        function toggleAdvancedFilters() {
+            const body = document.getElementById('advancedFilterBody');
+            const icon = document.getElementById('mobileAdvIcon');
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 切換僅看雲端試算表店家
+        function toggleSheetOnly() {
+            filterState.sheetOnly = !filterState.sheetOnly;
+            const btn = document.getElementById('sheetOnlyToggle');
+            const dot = document.getElementById('sheetOnlyDot');
+            if (filterState.sheetOnly) {
+                btn.classList.add('bg-forest-900', 'text-ivory-100', 'border-forest-900');
+                btn.classList.remove('bg-white', 'text-forest-900');
+                dot.classList.remove('bg-stone-300');
+                dot.classList.add('bg-emerald-400');
+            } else {
+                btn.classList.remove('bg-forest-900', 'text-ivory-100', 'border-forest-900');
+                btn.classList.add('bg-white', 'text-forest-900');
+                dot.classList.add('bg-stone-300');
+                dot.classList.remove('bg-emerald-400');
+            }
+            applyFilters();
+        }
+
+        // 設定大類別頁籤
+        function setCategory(cat) {
+            filterState.category = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.classList.remove('border-forest-900', 'text-forest-900', 'bg-white', 'font-bold');
+                btn.classList.add('border-transparent', 'text-stone-500', 'font-medium');
+            });
+            const activeTab = document.getElementById(`cat-${cat}`);
+            if (activeTab) {
+                activeTab.classList.add('border-forest-900', 'text-forest-900', 'bg-white', 'font-bold');
+                activeTab.classList.remove('border-transparent', 'text-stone-500', 'font-medium');
+            }
+            applyFilters();
+        }
+
+        // 切換複選膠囊 (vibes / subTypes / features)
+        function toggleMultiFilter(btn, stateKey) {
+            const val = btn.getAttribute('data-val');
+            const idx = filterState[stateKey].indexOf(val);
+            if (idx > -1) {
+                filterState[stateKey].splice(idx, 1);
+                btn.classList.remove('filter-pill-active');
+            } else {
+                filterState[stateKey].push(val);
+                btn.classList.add('filter-pill-active');
+            }
+            applyFilters();
+        }
+
+        // 清除關鍵字
+        function clearKeyword() {
+            document.getElementById('keywordInput').value = '';
+            applyFilters();
+        }
+
+        // 快速主題捷徑 (Footer 點擊用)
+        function quickPreset(region, vibeOrSub) {
+            resetAllFilters(true);
+            if (region !== 'all') {
+                document.getElementById('regionSelect').value = region;
+            }
+            const targetBtn = document.querySelector(`button[data-val="${vibeOrSub}"]`);
+            if (targetBtn) {
+                const parentId = targetBtn.parentElement.id;
+                const key = parentId === 'vibeChips' ? 'vibes' : (parentId === 'subTypeChips' ? 'subTypes' : 'features');
+                toggleMultiFilter(targetBtn, key);
+            } else {
+                applyFilters();
+            }
+            scrollToResults();
+        }
+
+        // 重設所有條件
+        function resetAllFilters(silent = false) {
+            filterState = {
+                category: 'all',
+                keyword: '',
+                region: 'all',
+                transit: 'all',
+                budget: 'all',
+                vibes: [],
+                subTypes: [],
+                features: [],
+                sheetOnly: false,
+                sortBy: 'match'
+            };
+
+            document.getElementById('keywordInput').value = '';
+            document.getElementById('regionSelect').value = 'all';
+            document.getElementById('transitSelect').value = 'all';
+            document.getElementById('budgetSelect').value = 'all';
+            document.getElementById('sortSelect').value = 'match';
+
+            const btn = document.getElementById('sheetOnlyToggle');
+            const dot = document.getElementById('sheetOnlyDot');
+            btn.classList.remove('bg-forest-900', 'text-ivory-100', 'border-forest-900');
+            btn.classList.add('bg-white', 'text-forest-900');
+            dot.classList.add('bg-stone-300');
+            dot.classList.remove('bg-emerald-400');
+
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('filter-pill-active'));
+            setCategory('all');
+
+            if (!silent) {
+                showToast('已重設全部篩選條件');
+            }
+        }
+
+        // 渲染已啟用篩選條件標籤列（支援逐一點擊移除）
+        function renderActiveFilterChips() {
+            const bar = document.getElementById('activeFilterChipsBar');
+            const chips = [];
+
+            if (filterState.sheetOnly) {
+                chips.push({ label: '僅看試算表同步', onRemove: "toggleSheetOnly()" });
+            }
+            if (filterState.region !== 'all') {
+                chips.push({ label: `地區：${filterState.region}`, onRemove: "document.getElementById('regionSelect').value='all';applyFilters();" });
+            }
+            if (filterState.transit !== 'all') {
+                chips.push({ label: `交通：${filterState.transit}`, onRemove: "document.getElementById('transitSelect').value='all';applyFilters();" });
+            }
+            if (filterState.budget !== 'all') {
+                const budgetMap = { free: '免費', low: '$300以下', mid: '$300-$800', high: '$800-$1,500', luxury: '$1,500以上' };
+                chips.push({ label: `預算：${budgetMap[filterState.budget] || filterState.budget}`, onRemove: "document.getElementById('budgetSelect').value='all';applyFilters();" });
+            }
+            if (filterState.keyword) {
+                chips.push({ label: `關鍵字：「${filterState.keyword}」`, onRemove: "clearKeyword()" });
+            }
+            ['vibes', 'subTypes', 'features'].forEach(key => {
+                filterState[key].forEach(val => {
+                    chips.push({
+                        label: val,
+                        onRemove: `removeMultiChip('${key}', '${val.replace(/'/g, "\\'")}')`
+                    });
+                });
+            });
+
+            if (chips.length === 0) {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+                bar.innerHTML = '';
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            bar.classList.add('flex');
+            bar.innerHTML = `<span class="text-[11px] text-stone-400 mr-1">已套用條件：</span>` +
+                chips.map(c => `
+                    <button onclick="${c.onRemove}" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-ivory-300 hover:border-terracotta-500 text-xs text-forest-900 transition">
+                        <span>${escapeHtml(c.label)}</span>
+                        <i class="fa-solid fa-xmark text-[10px] text-stone-400"></i>
+                    </button>
+                `).join('') +
+                `<button onclick="resetAllFilters()" class="text-[11px] text-terracotta-600 hover:underline ml-1">全部清除</button>`;
+        }
+
+        function removeMultiChip(key, val) {
+            const btn = document.querySelector(`.filter-pill[data-val="${val}"]`);
+            if (btn) {
+                toggleMultiFilter(btn, key);
+            } else {
+                filterState[key] = filterState[key].filter(v => v !== val);
+                applyFilters();
+            }
+        }
+
+        // 核心過濾與匹配演算法
+        function getFilteredSpots() {
+            const kwInput = document.getElementById('keywordInput');
+            filterState.keyword = kwInput.value.trim().toLowerCase();
+            filterState.region = document.getElementById('regionSelect').value;
+            filterState.transit = document.getElementById('transitSelect').value;
+            filterState.budget = document.getElementById('budgetSelect').value;
+            filterState.sortBy = document.getElementById('sortSelect').value;
+
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (filterState.keyword.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let results = spotsDatabase.filter(spot => {
+                if (filterState.sheetOnly && !spot.isFromSheet) return false;
+                if (filterState.category !== 'all' && spot.type !== filterState.category) return false;
+                if (filterState.region !== 'all' && spot.region !== filterState.region) return false;
+                if (filterState.transit !== 'all' && spot.transit !== filterState.transit) return false;
+                if (filterState.budget !== 'all' && spot.priceLevel !== filterState.budget) return false;
+                if (filterState.subTypes.length > 0 && !filterState.subTypes.includes(spot.subType)) return false;
+                if (filterState.features.length > 0) {
+                    const hasAll = filterState.features.every(f => spot.features.includes(f));
+                    if (!hasAll) return false;
+                }
+                if (filterState.vibes.length > 0) {
+                    const matchedVibe = filterState.vibes.some(v => spot.vibes.includes(v));
+                    if (!matchedVibe) return false;
+                }
+                if (filterState.keyword.length > 0) {
+                    const menuStr = spot.menuOrTickets.map(m => m.name).join(' ');
+                    const searchableText = `${spot.name} ${spot.region} ${spot.district || ''} ${spot.address} ${spot.tagline} ${spot.subType} ${spot.displayCategory || ''} ${spot.vibes.join(' ')} ${menuStr}`.toLowerCase();
+                    if (!searchableText.includes(filterState.keyword)) return false;
+                }
+                return true;
+            });
+
+            // 計算情境契合度分數
+            results = results.map(spot => {
+                let score = 90;
+                if (filterState.vibes.length > 0) {
+                    const matchedCount = filterState.vibes.filter(v => spot.vibes.includes(v)).length;
+                    score = Math.round(75 + (matchedCount / filterState.vibes.length) * 25);
+                } else {
+                    score = Math.min(99, Math.round(spot.rating * 20));
+                }
+                return { ...spot, matchScore: score };
+            });
+
+            // 排序
+            results.sort((a, b) => {
+                if (filterState.sortBy === 'match') {
+                    // 未選氛圍時，雲端試算表同步的新店家優先曝光
+                    if (filterState.vibes.length === 0 && a.isFromSheet !== b.isFromSheet) {
+                        return a.isFromSheet ? -1 : 1;
+                    }
+                    if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
+                    return b.rating - a.rating;
+                } else if (filterState.sortBy === 'rating') {
+                    return b.rating - a.rating;
+                } else if (filterState.sortBy === 'reviews') {
+                    return b.reviewsCount - a.reviewsCount;
+                } else if (filterState.sortBy === 'priceAsc') {
+                    return a.priceValue - b.priceValue;
+                } else if (filterState.sortBy === 'priceDesc') {
+                    return b.priceValue - a.priceValue;
+                }
+                return 0;
+            });
+
+            return results;
+        }
+
+        // 執行篩選並渲染卡片
+        function applyFilters() {
+            const filtered = getFilteredSpots();
+            const grid = document.getElementById('cardsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            document.getElementById('matchCountBtn').textContent = filtered.length;
+            document.getElementById('resultCounterBadge').textContent = `共 ${filtered.length} 處`;
+
+            let activeCount = 0;
+            if (filterState.region !== 'all') activeCount++;
+            if (filterState.transit !== 'all') activeCount++;
+            if (filterState.budget !== 'all') activeCount++;
+            if (filterState.keyword.length > 0) activeCount++;
+            if (filterState.sheetOnly) activeCount++;
+            activeCount += filterState.vibes.length + filterState.subTypes.length + filterState.features.length;
+
+            const condEl = document.getElementById('activeConditionCount');
+            if (condEl) {
+                condEl.textContent = activeCount > 0
+                    ? `已套用 ${activeCount} 項精準篩選條件`
+                    : `目前顯示全台灣 ${spotsDatabase.length} 處完整精選名錄`;
+            }
+
+            renderActiveFilterChips();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((spot, idx) => renderEditorialCard(spot, idx)).join('');
+        }
+
+        // 渲染單張雜誌策展級卡片
+        function renderEditorialCard(spot, idx = 0) {
+            const safeId = escapeHtml(spot.id);
+            const isSaved = savedIds.includes(String(spot.id));
+            const fallbackBg = spot.type === 'restaurant'
+                ? 'https://placehold.co/800x500/24332E/FAF8F5?text=VibeSpot+Dining'
+                : 'https://placehold.co/800x500/1A2421/FAF8F5?text=VibeSpot+Escape';
+
+            const menuPreviewHTML = spot.menuOrTickets.slice(0, 2).map(item => `
+                <div class="flex items-center justify-between text-xs py-1.5 border-b border-ivory-200 last:border-0">
+                    <span class="text-stone-600 truncate pr-3">${escapeHtml(item.name)}</span>
+                    <span class="font-medium text-forest-900 shrink-0">${escapeHtml(item.price)}</span>
+                </div>
+            `).join('');
+
+            const regionLabel = spot.district ? `${spot.region} · ${spot.district}` : spot.region;
+            const categoryLabel = spot.displayCategory || spot.subType;
+            const delayStyle = `animation-delay: ${Math.min(idx * 35, 280)}ms;`;
+
+            return `
+            <article style="${delayStyle}" class="editorial-card bg-white border border-ivory-300 flex flex-col justify-between cursor-pointer group" onclick="openDetailModal('${safeId}')">
+                <div>
+                    <!-- 頂部攝影圖框 (16:10 比例) -->
+                    <div class="relative aspect-[16/10] bg-forest-900 overflow-hidden">
+                        <img src="${escapeHtml(spot.image)}" alt="${escapeHtml(spot.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackBg}';" class="card-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-forest-950/25"></div>
+
+                        <!-- 左上地區與細分類 -->
+                        <div class="absolute top-3.5 left-3.5 right-14 flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-1 bg-ivory-50/95 text-forest-900 text-[11px] font-semibold tracking-wider">
+                                ${escapeHtml(regionLabel)}
+                            </span>
+                            <span class="px-2.5 py-1 bg-forest-900/85 text-ivory-100 text-[11px] tracking-wide">
+                                ${escapeHtml(categoryLabel)}
+                            </span>
+                            ${spot.isFromSheet ? `<span class="px-2 py-1 bg-emerald-800/90 text-emerald-100 text-[10px] tracking-wider font-medium"><i class="fa-solid fa-bolt mr-0.5 text-emerald-300"></i>同步</span>` : ''}
+                        </div>
+
+                        <!-- 右上私藏書籤按鈕 -->
+                        <button onclick="event.stopPropagation(); toggleSaveSpot('${safeId}')" class="absolute top-3.5 right-3.5 w-8 h-8 bg-ivory-50/90 hover:bg-white text-forest-900 flex items-center justify-center transition" title="收入私藏清單">
+                            <i class="${isSaved ? 'fa-solid text-terracotta-500' : 'fa-regular text-forest-900'} fa-bookmark text-xs"></i>
+                        </button>
+
+                        <!-- 左下契合度 & 右下評分 -->
+                        <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white">
+                            <span class="text-[11px] tracking-wider font-medium bg-terracotta-500/95 px-2.5 py-0.5">
+                                契合度 ${spot.matchScore}%
+                            </span>
+                            <div class="flex items-center gap-1 text-xs font-medium bg-forest-950/75 px-2.5 py-0.5">
+                                <span class="text-ochre-500">★</span>
+                                <span>${spot.rating}</span>
+                                <span class="text-stone-300 text-[10px]">(${spot.reviewsCount.toLocaleString()})</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片內容區 -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-[11px] text-stone-400 mb-1.5">
+                            <span>${escapeHtml(spot.transit)}</span>
+                            <span class="font-semibold text-terracotta-600">${escapeHtml(spot.priceText)}</span>
+                        </div>
+
+                        <h3 class="font-serif text-xl font-bold text-forest-900 group-hover:text-terracotta-600 transition-colors line-clamp-1 mb-2">
+                            ${escapeHtml(spot.name)}
+                        </h3>
+                        <p class="text-xs text-stone-500 leading-relaxed line-clamp-2 mb-4 font-light">
+                            ${escapeHtml(spot.tagline)}
+                        </p>
+
+                        <!-- 極簡細線標籤 -->
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${spot.vibes.slice(0, 3).map(v => `<span class="px-2 py-0.5 bg-ivory-100 border border-ivory-300 text-stone-600 text-[11px]">${escapeHtml(v)}</span>`).join('')}
+                        </div>
+
+                        <!-- 菜單與票價精選預覽 -->
+                        <div class="bg-ivory-50 border border-ivory-200 p-3.5">
+                            <div class="text-[10px] tracking-[0.15em] uppercase text-stone-400 font-semibold mb-1.5">
+                                ${spot.type === 'restaurant' ? 'SIGNATURE MENU / 招牌菜色' : 'ADMISSION & HIGHLIGHTS / 票價亮點'}
+                            </div>
+                            ${menuPreviewHTML}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片底部地址與詳情引導 -->
+                <div class="px-6 py-3.5 bg-ivory-50/60 hairline-t flex items-center justify-between text-xs">
+                    <span class="text-stone-400 truncate max-w-[68%]">${escapeHtml(spot.address)}</span>
+                    <span class="font-serif font-bold text-forest-900 group-hover:text-terracotta-600 transition inline-flex items-center gap-1.5">
+                        檢視詳情 <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+            </article>
+            `;
+        }
+
+        function scrollToResults() {
+            applyFilters();
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 4. 詳情彈窗控制 (Detail Modal)
+        // ==========================================
+        function openDetailModal(id) {
+            const spot = spotsDatabase.find(s => String(s.id) === String(id));
+            if (!spot) return;
+            currentModalSpotId = String(spot.id);
+
+            const fallbackBg = spot.type === 'restaurant'
+                ? 'https://placehold.co/1000x500/24332E/FAF8F5?text=VibeSpot+Dining'
+                : 'https://placehold.co/1000x500/1A2421/FAF8F5?text=VibeSpot+Escape';
+
+            const coverImg = document.getElementById('modalCoverImg');
+            coverImg.onerror = function() { this.onerror = null; this.src = fallbackBg; };
+            coverImg.src = spot.image;
+            coverImg.alt = spot.name;
+
+            document.getElementById('modalTypeBadge').textContent = spot.type === 'restaurant' ? 'DINING / 饕客美饌' : 'ESCAPE / 風土漫遊';
+            document.getElementById('modalRegionBadge').textContent = spot.district ? `${spot.region} · ${spot.district}` : spot.region;
+            const liveBadge = document.getElementById('modalLiveBadge');
+            if (spot.isFromSheet) {
+                liveBadge.classList.remove('hidden');
+            } else {
+                liveBadge.classList.add('hidden');
+            }
+
+            document.getElementById('modalSubType').textContent = spot.displayCategory || spot.subType;
+            document.getElementById('modalTitle').textContent = spot.name;
+            document.getElementById('modalSubtitle').textContent = spot.tagline;
+            document.getElementById('modalRating').textContent = spot.rating;
+            document.getElementById('modalReviewsCount').textContent = `(${spot.reviewsCount.toLocaleString()} 則真實評價)`;
+
+            document.getElementById('modalAddress').textContent = spot.address;
+            document.getElementById('modalHours').textContent = spot.hours;
+            document.getElementById('modalTransit').textContent = `交通特色：${spot.transit}`;
+            document.getElementById('modalPriceText').textContent = spot.priceText;
+            document.getElementById('modalDescription').textContent = spot.description;
+
+            const mapQuery = encodeURIComponent(`${spot.name} ${spot.address}`);
+            document.getElementById('modalMapLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+            document.getElementById('modalAffiliateText').textContent = spot.affiliateText || '立即查詢訂位 / 優惠購票';
+
+            // 渲染標籤
+            const tagsHTML = [
+                ...spot.vibes.map(v => `<span class="px-3 py-1 bg-forest-900 text-ivory-100 text-xs">${escapeHtml(v)}</span>`),
+                ...spot.features.map(f => `<span class="px-3 py-1 bg-white border border-ivory-300 text-stone-700 text-xs">✓ ${escapeHtml(f)}</span>`)
+            ].join('');
+            document.getElementById('modalTagsContainer').innerHTML = tagsHTML;
+
+            // 渲染菜單或票價
+            document.getElementById('modalMenuTitle').textContent = spot.type === 'restaurant'
+                ? '必點招牌菜單與參考價格'
+                : '門票票價與必玩攻略亮點';
+
+            document.getElementById('modalMenuList').innerHTML = spot.menuOrTickets.map(item => `
+                <div class="flex items-center justify-between p-3.5 bg-white border border-ivory-300">
+                    <span class="text-xs sm:text-sm font-medium text-forest-900">${escapeHtml(item.name)}</span>
+                    <span class="text-xs sm:text-sm font-serif font-bold text-terracotta-600 ml-3 shrink-0">${escapeHtml(item.price)}</span>
+                </div>
+            `).join('');
+
+            // 渲染網友實評
+            document.getElementById('modalUserReviews').innerHTML = spot.userReviews.map(rev => `
+                <div class="p-4 bg-white border border-ivory-300">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-forest-900">${escapeHtml(rev.user)}</span>
+                        <span class="text-xs text-ochre-600">${'★'.repeat(Math.max(1, Math.min(5, rev.rating)))}</span>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed font-light">「${escapeHtml(rev.comment)}」</p>
+                </div>
+            `).join('');
+
+            updateModalSaveButton();
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateModalSaveButton() {
+            if (!currentModalSpotId) return;
+            const isSaved = savedIds.includes(currentModalSpotId);
+            const btn = document.getElementById('modalSaveBtn');
+            if (isSaved) {
+                btn.innerHTML = `<i class="fa-solid fa-bookmark text-terracotta-500"></i><span>已收入私藏</span>`;
+                btn.classList.add('bg-ivory-200');
+            } else {
+                btn.innerHTML = `<i class="fa-regular fa-bookmark text-terracotta-500"></i><span>收入私藏</span>`;
+                btn.classList.remove('bg-ivory-200');
+            }
+        }
+
+        function toggleSaveFromModal() {
+            if (!currentModalSpotId) return;
+            toggleSaveSpot(currentModalSpotId);
+            updateModalSaveButton();
+        }
+
+        function copyModalAddress() {
+            const addr = document.getElementById('modalAddress').textContent;
+            copyTextToClipboard(addr, '已複製完整地址到剪貼簿');
+        }
+
+        function shareCurrentSpot() {
+            const spot = spotsDatabase.find(s => String(s.id) === currentModalSpotId);
+            if (!spot) return;
+            const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name + ' ' + spot.address)}`;
+            const text = `【隨心覓境 VibeSpot 推薦】\n📍 ${spot.name}（${spot.region} · ★${spot.rating}）\n💰 消費參考：${spot.priceText}\n🏠 地址：${spot.address}\n🗺️ 地圖：${mapUrl}`;
+            copyTextToClipboard(text, '已複製地點推薦文字，可直接貼給旅伴！');
+        }
+
+        function triggerAffiliateAction() {
+            const spot = spotsDatabase.find(s => String(s.id) === currentModalSpotId);
+            if (!spot) return;
+            if (spot.affiliateUrl) {
+                window.open(spot.affiliateUrl, '_blank', 'noopener,noreferrer');
+                showToast(`已開啟【${spot.name}】專屬優惠預訂頁面`);
+            } else {
+                const fallbackSearch = `https://www.google.com/search?q=${encodeURIComponent(spot.name + ' 訂位 優惠')}`;
+                window.open(fallbackSearch, '_blank', 'noopener,noreferrer');
+                showToast(`正在為您搜尋【${spot.name}】線上訂位與優惠方案`);
+            }
+        }
+
+        // ==========================================
+        // 5. 靈感盲盒隨機推薦 (Random Picker)
+        // ==========================================
+        let randomSpinInterval = null;
+
+        function openRandomPicker() {
+            document.getElementById('randomModal').classList.remove('hidden');
+            spinRandomSpot();
+        }
+
+        function closeRandomModal() {
+            clearInterval(randomSpinInterval);
+            document.getElementById('randomModal').classList.add('hidden');
+        }
+
+        function spinRandomSpot() {
+            clearInterval(randomSpinInterval);
+            let pool = getFilteredSpots();
+            if (pool.length === 0) pool = spotsDatabase;
+            if (pool.length === 0) return;
+
+            const nameEl = document.getElementById('randomName');
+            const subEl = document.getElementById('randomSub');
+            const tagEl = document.getElementById('randomTag');
+            const ratingEl = document.getElementById('randomRating');
+            const priceEl = document.getElementById('randomPrice');
+
+            let count = 0;
+            randomSpinInterval = setInterval(() => {
+                const tempSpot = pool[Math.floor(Math.random() * pool.length)];
+                nameEl.textContent = tempSpot.name;
+                tagEl.textContent = `${tempSpot.region} · ${tempSpot.displayCategory || tempSpot.subType}`;
+                count++;
+                if (count >= 12) {
+                    clearInterval(randomSpinInterval);
+                    const finalSpot = pool[Math.floor(Math.random() * pool.length)];
+                    tagEl.textContent = `${finalSpot.region} · ${finalSpot.displayCategory || finalSpot.subType}`;
+                    nameEl.textContent = finalSpot.name;
+                    subEl.textContent = finalSpot.tagline;
+                    ratingEl.textContent = `★ ${finalSpot.rating} (${finalSpot.reviewsCount.toLocaleString()})`;
+                    priceEl.textContent = finalSpot.priceText;
+
+                    document.getElementById('randomViewDetailBtn').onclick = () => {
+                        closeRandomModal();
+                        openDetailModal(finalSpot.id);
+                    };
+                }
+            }, 55);
+        }
+
+        // ==========================================
+        // 6. 私藏口袋名單與分享匯出
+        // ==========================================
+        function toggleSaveSpot(id) {
+            const sid = String(id);
+            const idx = savedIds.indexOf(sid);
+            if (idx > -1) {
+                savedIds.splice(idx, 1);
+                showToast('已從私藏清單移除');
+            } else {
+                savedIds.push(sid);
+                showToast('已收入你的私藏清單');
+            }
+            localStorage.setItem('vibespot_editorial_saved', JSON.stringify(savedIds));
+            updateSavedBadge();
+            applyFilters();
+            renderSavedDrawerList();
+        }
+
+        function updateSavedBadge() {
+            document.getElementById('savedCountBadge').textContent = savedIds.length;
+        }
+
+        function toggleSavedDrawer() {
+            const drawer = document.getElementById('savedDrawer');
+            if (drawer.classList.contains('hidden')) {
+                renderSavedDrawerList();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function renderSavedDrawerList() {
+            const container = document.getElementById('savedListContainer');
+            const savedSpots = spotsDatabase.filter(s => savedIds.includes(String(s.id)));
+
+            if (savedSpots.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-stone-400">
+                        <p class="font-display italic text-2xl text-stone-300 mb-2">Empty Collection</p>
+                        <p class="text-xs font-semibold text-forest-900">尚未收藏任何地點</p>
+                        <p class="text-xs mt-1">點擊卡片右上角的書籤圖示，建立你的專屬出遊清單</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = savedSpots.map(spot => `
+                <div class="p-4 bg-white border border-ivory-300 flex items-center justify-between gap-3 hover:border-terracotta-400 transition">
+                    <div class="cursor-pointer flex-1 min-w-0" onclick="toggleSavedDrawer(); openDetailModal('${escapeHtml(spot.id)}')">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] font-semibold px-2 py-0.5 bg-ivory-200 text-forest-900">${escapeHtml(spot.region)}</span>
+                            <span class="text-[11px] text-ochre-600 font-medium">★ ${spot.rating}</span>
+                        </div>
+                        <h4 class="font-serif text-sm font-bold text-forest-900 truncate">${escapeHtml(spot.name)}</h4>
+                        <p class="text-xs text-stone-500 truncate mt-0.5">${escapeHtml(spot.priceText)}</p>
+                    </div>
+                    <button onclick="toggleSaveSpot('${escapeHtml(spot.id)}')" class="w-8 h-8 border border-ivory-300 text-stone-400 hover:text-terracotta-600 flex items-center justify-center shrink-0" title="移除">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function exportSavedList() {
+            const savedSpots = spotsDatabase.filter(s => savedIds.includes(String(s.id)));
+            if (savedSpots.length === 0) {
+                showToast('私藏清單目前是空的，先收藏幾個地點吧！');
+                return;
+            }
+            let shareText = `【隨心覓境 VibeSpot】我的精選行程提案：\n\n`;
+            savedSpots.forEach((s, index) => {
+                shareText += `${index + 1}. ${s.name}（${s.region} · ★${s.rating}）\n   價位參考：${s.priceText}\n   地址位置：${s.address}\n\n`;
+            });
+            shareText += `一起挑選今天想去哪裡吧！`;
+
+            copyTextToClipboard(shareText, '已複製完整行程文字！可直接貼至 LINE 群組分享');
+        }
+
+        // ==========================================
+        // 7. 工具函式
+        // ==========================================
+        function copyTextToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
