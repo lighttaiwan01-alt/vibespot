@@ -746,7 +746,7 @@
 
                 <!-- 頂部封面視覺區 -->
                 <div class="relative h-56 sm:h-72 bg-forest-900 overflow-hidden">
-                    <img id="modalCoverImg" src="" alt="" class="w-full h-full object-cover opacity-85">
+                    <img id="modalCoverImg" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-85">
                     <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/45 to-transparent"></div>
 
                     <!-- 頂部關閉與標籤 -->
@@ -1319,22 +1319,141 @@
 
         // 高質感無版權主題攝影圖庫 (支援多元菜系與景點類型自動配圖)
         const themePhotos = {
-            steak: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
-            yakiniku: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80",
-            hotpot: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80",
-            buffet: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80",
-            cafe: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
-            dessert: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80",
-            bar: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80",
-            bistro: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
-            taiwanese: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80",
-            japanese: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80",
-            museum: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
-            nature: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
-            ocean: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-            heritage: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
-            landmark: "https://images.unsplash.com/photo-1470004914212-05527e49370b?auto=format&fit=crop&w=900&q=80",
-            themepark: "https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=900&q=80"
+            "steak": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+            "yakiniku": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80",
+            "hotpot": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80",
+            "spicyhotpot": "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=80",
+            "buffet": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80",
+            "seafood": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80",
+            "cafe": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+            "dessert": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80",
+            "icecream": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=900&q=80",
+            "chocolate": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=80",
+            "tea": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80",
+            "bar": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80",
+            "bistro": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
+            "taiwanese": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80",
+            "dumpling": "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80",
+            "noodle": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=900&q=80",
+            "japanese": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80",
+            "roastduck": "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=900&q=80",
+            "nightmarket": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+            "museum": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
+            "nature": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+            "forest": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80",
+            "ocean": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+            "heritage": "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
+            "landmark": "https://images.unsplash.com/photo-1470004914212-05527e49370b?auto=format&fit=crop&w=900&q=80",
+            "themepark": "https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=900&q=80",
+            "zoo": "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=900&q=80",
+            "farm": "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80",
+            "aquarium": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+            "castle": "https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?auto=format&fit=crop&w=900&q=80",
+            "flower": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
+            "waterfall": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80",
+            "train": "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80",
+            "outlet": "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=900&q=80"
+        };
+
+        // 台灣真實地標與在地美食實景圖庫（Wikimedia Commons 免版權 CC 授權）
+        const realTaiwanPhotos = {
+            "故宮南院": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/NPMSB_Moyun_Hall_and_Feibai_Hall.jpg/960px-NPMSB_Moyun_Hall_and_Feibai_Hall.jpg",
+            "台北市立美術館": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Taipei_Fine_Arts_Museum_and_China_Eastern_aircraft_20120628.jpg/960px-Taipei_Fine_Arts_Museum_and_China_Eastern_aircraft_20120628.jpg",
+            "松山文創園區": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/%E6%9D%BE%E5%B1%B1%E8%8F%B8%E5%BB%A0%E8%A3%BD%E8%8F%B8%E5%B7%A5%E5%BB%A0%E5%8C%97%E9%9D%A2.jpg/960px-%E6%9D%BE%E5%B1%B1%E8%8F%B8%E5%BB%A0%E8%A3%BD%E8%8F%B8%E5%B7%A5%E5%BB%A0%E5%8C%97%E9%9D%A2.jpg",
+            "華山1914": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Huashan_1914%2C_Syntrend_and_Jinshan_e01_20150701.jpg/960px-Huashan_1914%2C_Syntrend_and_Jinshan_e01_20150701.jpg",
+            "中正紀念堂": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg/960px-2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg",
+            "象山": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2010_07_22210_6931_Xinyi_District%2C_Taipei%2C_Buildings_in_Taipei%2C_Taipei_101%2C_Streets_in_Taipei%2C_Taiwan.JPG/960px-2010_07_22210_6931_Xinyi_District%2C_Taipei%2C_Buildings_in_Taipei%2C_Taipei_101%2C_Streets_in_Taipei%2C_Taiwan.JPG",
+            "貓空纜車": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/View_of_the_Maokong_Gondola_from_Maokong_Station_2007-07-11.jpg/960px-View_of_the_Maokong_Gondola_from_Maokong_Station_2007-07-11.jpg",
+            "臺北市立動物園": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Taipei_Zoo_Entrance_20220822.jpg/960px-Taipei_Zoo_Entrance_20220822.jpg",
+            "北投溫泉博物館": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/%E5%8C%97%E6%8A%95%E6%BA%AB%E6%B3%89%E5%8D%9A%E7%89%A9%E9%A4%A8-1_%28cropped%29.jpg/960px-%E5%8C%97%E6%8A%95%E6%BA%AB%E6%B3%89%E5%8D%9A%E7%89%A9%E9%A4%A8-1_%28cropped%29.jpg",
+            "大稻埕": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/%E5%A4%A7%E7%A8%BB%E5%9F%95%E6%B0%B8%E6%A8%82%E7%AC%AC.jpg/960px-%E5%A4%A7%E7%A8%BB%E5%9F%95%E6%B0%B8%E6%A8%82%E7%AC%AC.jpg",
+            "饒河街": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/East_Entrance_of_Raohe_Street_Night_Market_20170530_night.jpg/960px-East_Entrance_of_Raohe_Street_Night_Market_20170530_night.jpg",
+            "淡水漁人碼頭": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tamsui_Fisherman%27s_Wharf_2012.jpg/960px-Tamsui_Fisherman%27s_Wharf_2012.jpg",
+            "野柳地質公園": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/1_yehliu_2015_panorama.jpg/960px-1_yehliu_2015_panorama.jpg",
+            "十分": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Shifen_Waterfall_with_beautiful_emerald_water.jpg/960px-Shifen_Waterfall_with_beautiful_emerald_water.jpg",
+            "朱銘美術館": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Juming_Museum_-_Gallery_II.jpg/960px-Juming_Museum_-_Gallery_II.jpg",
+            "猴硐貓村": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Houtong%2C_Taiwan_01.jpg/960px-Houtong%2C_Taiwan_01.jpg",
+            "林本源園邸": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/%E6%9E%97%E5%AE%B6%E8%8A%B1%E5%9C%92%E4%B8%80%E6%99%AF.jpg/960px-%E6%9E%97%E5%AE%B6%E8%8A%B1%E5%9C%92%E4%B8%80%E6%99%AF.jpg",
+            "碧潭": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Bitan_Xindian_Taiwan.jpg/960px-Bitan_Xindian_Taiwan.jpg",
+            "三峽老街": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/%E4%B8%89%E5%B3%BD%E8%80%81%E8%A1%97%E6%88%90%E5%92%8C%E6%9F%93%E5%9D%8A%E3%80%81%E6%9E%97%E6%A6%AE%E7%A5%A5%E6%9F%93%E5%9D%8A%E8%88%87%E8%80%81%E5%85%83%E5%90%89%E9%99%84%E8%BF%91_20190730.jpg/960px-%E4%B8%89%E5%B3%BD%E8%80%81%E8%A1%97%E6%88%90%E5%92%8C%E6%9F%93%E5%9D%8A%E3%80%81%E6%9E%97%E6%A6%AE%E7%A5%A5%E6%9F%93%E5%9D%8A%E8%88%87%E8%80%81%E5%85%83%E5%90%89%E9%99%84%E8%BF%91_20190730.jpg",
+            "鶯歌陶瓷博物館": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Yingge_Ceramics_Museum_%2820250129131743%29.jpg/960px-Yingge_Ceramics_Museum_%2820250129131743%29.jpg",
+            "十三行博物館": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/%E6%96%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E5%8D%81%E4%B8%89%E8%A1%8C%E5%8D%9A%E7%89%A9%E9%A4%A8FUJI7904.JPG/960px-%E6%96%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E5%8D%81%E4%B8%89%E8%A1%8C%E5%8D%9A%E7%89%A9%E9%A4%A8FUJI7904.JPG",
+            "正濱漁港": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/2020_Zhengbin_Fishing_Port.jpg/960px-2020_Zhengbin_Fishing_Port.jpg",
+            "基隆廟口": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/2026.03.27_Keelung_Miaokou_Night_Market.jpg/960px-2026.03.27_Keelung_Miaokou_Night_Market.jpg",
+            "海洋科技博物館": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/%E5%9F%BA%E9%9A%86%E6%B5%B7%E7%A7%91%E9%A4%A8_Keelung_Marine_Science_and_Technology_Museum_-_panoramio.jpg/960px-%E5%9F%BA%E9%9A%86%E6%B5%B7%E7%A7%91%E9%A4%A8_Keelung_Marine_Science_and_Technology_Museum_-_panoramio.jpg",
+            "大溪老街": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/%E5%A4%A7%E6%BA%AA_%E5%92%8C%E5%B9%B3%E8%B7%AF%E8%80%81%E8%A1%97_Daxi_Old_Street_-_panoramio.jpg/960px-%E5%A4%A7%E6%BA%AA_%E5%92%8C%E5%B9%B3%E8%B7%AF%E8%80%81%E8%A1%97_Daxi_Old_Street_-_panoramio.jpg",
+            "石門水庫": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Shimen_Dam_Overlook.jpg/960px-Shimen_Dam_Overlook.jpg",
+            "Xpark": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Interior_of_Xpark-_05.2024-06-11.jpg/960px-Interior_of_Xpark-_05.2024-06-11.jpg",
+            "六福村": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/LeofooVillage_MainEntrance_Back.jpg/960px-LeofooVillage_MainEntrance_Back.jpg",
+            "司馬庫斯": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Smangus.jpg/960px-Smangus.jpg",
+            "內灣老街": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Neiwan_Old_Theatre.jpg/960px-Neiwan_Old_Theatre.jpg",
+            "勝興": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/TRA_Shengsing_Station_Frontal.jpg/960px-TRA_Shengsing_Station_Frontal.jpg",
+            "飛牛牧場": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Cow_Statues_in_Flying_Cow_Ranch.JPG/960px-Cow_Statues_in_Flying_Cow_Ranch.JPG",
+            "南庄老街": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Sweet_Osmanthus_Lane%2C_Nanzhuang_20071118.jpg/960px-Sweet_Osmanthus_Lane%2C_Nanzhuang_20071118.jpg",
+            "台中國家歌劇院": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/National_Taichung_Theater_aerial_view_2019.jpg/960px-National_Taichung_Theater_aerial_view_2019.jpg",
+            "高美濕地": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/%E5%8F%B0%E4%B8%AD%E9%AB%98%E7%BE%8E%E6%BF%95%E5%9C%B0.jpg/960px-%E5%8F%B0%E4%B8%AD%E9%AB%98%E7%BE%8E%E6%BF%95%E5%9C%B0.jpg",
+            "審計新村": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Shenji_New_Village_view2_201905.jpg/960px-Shenji_New_Village_view2_201905.jpg",
+            "彩虹眷村": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Rainbow_lanterns_lit_up_the_Rainbow_Village_%28cropped%29.jpg/960px-Rainbow_lanterns_lit_up_the_Rainbow_Village_%28cropped%29.jpg",
+            "自然科學博物館": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Entrance_building_of_National_Museum_of_Natural_Science.jpg/960px-Entrance_building_of_National_Museum_of_Natural_Science.jpg",
+            "逢甲": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/%E9%80%A2%E7%94%B2%E5%95%86%E5%9C%88%E6%96%87%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82%E4%B8%80%E6%99%AF.jpg/960px-%E9%80%A2%E7%94%B2%E5%95%86%E5%9C%88%E6%96%87%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82%E4%B8%80%E6%99%AF.jpg",
+            "鹿港老街": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/%E9%B9%BF%E6%B8%AF%E8%80%81%E8%A1%97%E5%B0%8F%E5%B7%B707.jpg/960px-%E9%B9%BF%E6%B8%AF%E8%80%81%E8%A1%97%E5%B0%8F%E5%B7%B707.jpg",
+            "彰化扇形車庫": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/%E6%89%87%E5%BD%A2%E8%BB%8A%E5%BA%AB--%E5%BC%B5%E5%88%A9%E8%81%B0.jpg/960px-%E6%89%87%E5%BD%A2%E8%BB%8A%E5%BA%AB--%E5%BC%B5%E5%88%A9%E8%81%B0.jpg",
+            "八卦山大佛": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/%E5%BD%B0%E5%8C%96%E5%9C%B0%E6%A8%99_%E5%85%AB%E5%8D%A6%E5%B1%B1%E5%A4%A7%E4%BD%9B_%E9%81%A0%E6%8B%8D.jpg/960px-%E5%BD%B0%E5%8C%96%E5%9C%B0%E6%A8%99_%E5%85%AB%E5%8D%A6%E5%B1%B1%E5%A4%A7%E4%BD%9B_%E9%81%A0%E6%8B%8D.jpg",
+            "清境農場": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Evergreen_grassland.jpg/960px-Evergreen_grassland.jpg",
+            "九族文化村": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/%E6%AB%BB%E8%8A%B1%E7%9B%9B%E9%96%8B%E5%9C%A8%E8%87%BA%E7%81%A3%E5%8D%97%E6%8A%95%E4%B9%9D%E6%97%8F%E6%96%87%E5%8C%96%E6%9D%91_Cherry_blossom_-_Sakura_in_Formosa_Aboriginal_Culture_Village%2C_Nantou%2C_TAIWAN.jpg/960px-%E6%AB%BB%E8%8A%B1%E7%9B%9B%E9%96%8B%E5%9C%A8%E8%87%BA%E7%81%A3%E5%8D%97%E6%8A%95%E4%B9%9D%E6%97%8F%E6%96%87%E5%8C%96%E6%9D%91_Cherry_blossom_-_Sakura_in_Formosa_Aboriginal_Culture_Village%2C_Nantou%2C_TAIWAN.jpg",
+            "合歡山": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Wuling_in_Taiwan.JPG/960px-Wuling_in_Taiwan.JPG",
+            "溪頭": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/%E6%BA%AA%E9%A0%AD%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E5%9C%92%E5%8D%80_Xitou_Natural_Education_Park_-_panoramio_%281%29.jpg/960px-%E6%BA%AA%E9%A0%AD%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E5%9C%92%E5%8D%80_Xitou_Natural_Education_Park_-_panoramio_%281%29.jpg",
+            "杉林溪": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sun_link_Sea_6.jpg/960px-Sun_link_Sea_6.jpg",
+            "劍湖山": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Diving_Machine_G5_2.jpg/960px-Diving_Machine_G5_2.jpg",
+            "北港朝天宮": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/%E5%8C%97%E6%B8%AF%E6%9C%9D%E5%A4%A9%E5%AE%AE_%E4%B8%89%E5%B7%9D%E6%AE%BF.jpg/960px-%E5%8C%97%E6%B8%AF%E6%9C%9D%E5%A4%A9%E5%AE%AE_%E4%B8%89%E5%B7%9D%E6%AE%BF.jpg",
+            "阿里山": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Alishan_National_Forest_Recreation_Area_main_entrance_20170317.jpg/960px-Alishan_National_Forest_Recreation_Area_main_entrance_20170317.jpg",
+            "檜意森活村": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/%E6%AA%9C%E6%84%8F%E6%A3%AE%E6%B4%BB%E6%9D%91--%E5%BC%B5%E5%88%A9%E8%81%B0jpg.jpg/960px-%E6%AA%9C%E6%84%8F%E6%A3%AE%E6%B4%BB%E6%9D%91--%E5%BC%B5%E5%88%A9%E8%81%B0jpg.jpg",
+            "太平雲梯": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/%E5%A4%AA%E5%B9%B3%E9%9B%B2%E6%A2%AF_-_26529573198.jpg/960px-%E5%A4%AA%E5%B9%B3%E9%9B%B2%E6%A2%AF_-_26529573198.jpg",
+            "奇美博物館": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/20250718%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8.jpg/960px-20250718%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8.jpg",
+            "台南市美術館": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Tainan_Art_Museum_Building_1.jpg/960px-Tainan_Art_Museum_Building_1.jpg",
+            "四草綠色隧道": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sihcao_Green_Tunnel.JPG/960px-Sihcao_Green_Tunnel.JPG",
+            "安平古堡": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/%E8%87%BA%E5%8D%97%E5%B8%82%E5%AE%89%E5%B9%B3%E5%8D%80%E5%AE%89%E5%B9%B3%E5%8F%A4%E5%A0%A1%E8%88%87%E8%87%BA%E7%81%A3%E5%9F%8E%E6%AE%98%E8%B9%9F.jpg/960px-%E8%87%BA%E5%8D%97%E5%B8%82%E5%AE%89%E5%B9%B3%E5%8D%80%E5%AE%89%E5%B9%B3%E5%8F%A4%E5%A0%A1%E8%88%87%E8%87%BA%E7%81%A3%E5%9F%8E%E6%AE%98%E8%B9%9F.jpg",
+            "赤崁樓": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/%E5%8F%B0%E5%8D%97_%E8%B5%A4%E5%B4%81%E6%A8%93.jpg/960px-%E5%8F%B0%E5%8D%97_%E8%B5%A4%E5%B4%81%E6%A8%93.jpg",
+            "十鼓": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/2023%E5%B9%B4%E7%9A%84%E5%8D%81%E9%BC%93%E4%BB%81%E7%B3%96%E6%96%87%E5%89%B5%E5%9C%92%E5%8D%80_07.jpg/960px-2023%E5%B9%B4%E7%9A%84%E5%8D%81%E9%BC%93%E4%BB%81%E7%B3%96%E6%96%87%E5%89%B5%E5%9C%92%E5%8D%80_07.jpg",
+            "駁二": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/LiveWarehouse_Kaohsiung.jpg/960px-LiveWarehouse_Kaohsiung.jpg",
+            "蓮池潭": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Lotus_Pond%2C_Kaohsiung.jpg/960px-Lotus_Pond%2C_Kaohsiung.jpg",
+            "佛陀紀念館": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Fo_Guang_Shan_Buddha_Museum_%E4%BD%9B%E5%85%89%E5%B1%B1%E4%BD%9B%E9%99%80%E7%B4%80%E5%BF%B5%E9%A4%A8_.jpg/960px-Fo_Guang_Shan_Buddha_Museum_%E4%BD%9B%E5%85%89%E5%B1%B1%E4%BD%9B%E9%99%80%E7%B4%80%E5%BF%B5%E9%A4%A8_.jpg",
+            "衛武營": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Wei-Wu-Ying_Center_for_the_Arts_01.jpg/960px-Wei-Wu-Ying_Center_for_the_Arts_01.jpg",
+            "愛河": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/2018-01-01_Love_River_01.jpg/960px-2018-01-01_Love_River_01.jpg",
+            "旗津": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Shoushan_National_Nature_Park%EF%BC%88WEI%2C_WAN-CHEN%EF%BC%89%EF%BC%8D%E6%B5%B7%E4%B8%8A%E6%98%8E%E7%8F%A0%E6%97%97%E5%BE%8C%E5%B1%B1.jpg/960px-Shoushan_National_Nature_Park%EF%BC%88WEI%2C_WAN-CHEN%EF%BC%89%EF%BC%8D%E6%B5%B7%E4%B8%8A%E6%98%8E%E7%8F%A0%E6%97%97%E5%BE%8C%E5%B1%B1.jpg",
+            "西子灣": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Port_of_Kaohsiung_20141010-1.jpg/960px-Port_of_Kaohsiung_20141010-1.jpg",
+            "鵝鑾鼻": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Eluanbi_Lighthouse_20240918-3.jpg/960px-Eluanbi_Lighthouse_20240918-3.jpg",
+            "太平山": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80FUJI8469.JPG/960px-%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80FUJI8469.JPG",
+            "羅東": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Luodong_Night_Market.JPG/960px-Luodong_Night_Market.JPG",
+            "七星潭": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Taiwan_2009_HuaLien_City_CiSingTan_Bay_FRD_8343.jpg/960px-Taiwan_2009_HuaLien_City_CiSingTan_Bay_FRD_8343.jpg",
+            "東大門": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/41-%E8%8A%B1%E8%93%AE%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%EF%BC%8C%E6%9E%97%E8%A8%98%E7%87%92%E7%95%AA%E9%BA%A5_%2829518961025%29.jpg/960px-41-%E8%8A%B1%E8%93%AE%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%EF%BC%8C%E6%9E%97%E8%A8%98%E7%87%92%E7%95%AA%E9%BA%A5_%2829518961025%29.jpg",
+            "瑞穗牧場": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Mizuhomakiba05.jpg/960px-Mizuhomakiba05.jpg",
+            "伯朗大道": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Mr._Brown_Avenue.jpg/960px-Mr._Brown_Avenue.jpg",
+            "三仙台": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Sansiantai_Bridge_02.jpg/960px-Sansiantai_Bridge_02.jpg",
+            "初鹿牧場": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Chu_Lu_Ranch_2009.04.11.JPG/960px-Chu_Lu_Ranch_2009.04.11.JPG",
+            "澎湖跨海大橋": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Penghu_Great_Bridge.jpg/960px-Penghu_Great_Bridge.jpg",
+            "翟山坑道": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Zhaishan_Tunnel_DSC_3378.jpg/960px-Zhaishan_Tunnel_DSC_3378.jpg",
+            "鼎泰豐": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Xiaolongbao_Shanghai.jpg/960px-Xiaolongbao_Shanghai.jpg",
+            "牛肉麵": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Xiangyang_beef_noodles_02.jpg/960px-Xiangyang_beef_noodles_02.jpg",
+            "肉圓": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Dry-fried_meatballs.jpg/960px-Dry-fried_meatballs.jpg",
+            "珍珠奶茶": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Classic_bubble_tea.jpg/960px-Classic_bubble_tea.jpg",
+            "雞肉飯": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Chiayi_turkey_pilaf.jpg/960px-Chiayi_turkey_pilaf.jpg",
+            "臭豆腐": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/%E8%A5%BF%E9%95%87%E8%87%AD%E8%B1%86%E8%85%90.jpg/960px-%E8%A5%BF%E9%95%87%E8%87%AD%E8%B1%86%E8%85%90.jpg",
+            "胡椒餅": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Pepper_bun_at_Raohe_Street_Night_Market_20070622.jpg/960px-Pepper_bun_at_Raohe_Street_Night_Market_20070622.jpg",
+            "鴨肉飯": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/2010-02-19_Duck_Rice_in_Tainan_City%2C_Taiwan.jpg/960px-2010-02-19_Duck_Rice_in_Tainan_City%2C_Taiwan.jpg",
+            "萬巒豬腳": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_%284434285909%29.jpg/960px-%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_%284434285909%29.jpg",
+            "蔥油餅": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Spring_onion_pancake_2013.JPG/960px-Spring_onion_pancake_2013.JPG",
+            "蚵仔煎": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Billyfoodoysteromelette.jpg/960px-Billyfoodoysteromelette.jpg",
+            "割包": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Steamed_Sandwich%2Ctaken_by_LeoAlmighty.jpg/960px-Steamed_Sandwich%2Ctaken_by_LeoAlmighty.jpg",
+            "碗粿": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Savory_rice_pudding_in_Tainan.jpg/960px-Savory_rice_pudding_in_Tainan.jpg",
+            "台北101": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2010_07_22210_6931_Xinyi_District%2C_Taipei%2C_Buildings_in_Taipei%2C_Taipei_101%2C_Streets_in_Taipei%2C_Taiwan.JPG/960px-2010_07_22210_6931_Xinyi_District%2C_Taipei%2C_Buildings_in_Taipei%2C_Taipei_101%2C_Streets_in_Taipei%2C_Taiwan.JPG",
+            "春水堂": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Classic_bubble_tea.jpg/960px-Classic_bubble_tea.jpg",
+            "鴨香飯": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/2010-02-19_Duck_Rice_in_Tainan_City%2C_Taiwan.jpg/960px-2010-02-19_Duck_Rice_in_Tainan_City%2C_Taiwan.jpg",
+            "鴨肉珍": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/2010-02-19_Duck_Rice_in_Tainan_City%2C_Taiwan.jpg/960px-2010-02-19_Duck_Rice_in_Tainan_City%2C_Taiwan.jpg",
+            "豬腳": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_%284434285909%29.jpg/960px-%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_%284434285909%29.jpg",
+            "牛肉湯": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Xiangyang_beef_noodles_02.jpg/960px-Xiangyang_beef_noodles_02.jpg",
+            "小籠包": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Xiaolongbao_Shanghai.jpg/960px-Xiaolongbao_Shanghai.jpg",
+            "公正包子": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Xiaolongbao_Shanghai.jpg/960px-Xiaolongbao_Shanghai.jpg"
         };
 
         // 42 筆內建精選餐廳與景點資料庫（可與 Google 試算表智慧合併）
@@ -2804,24 +2923,57 @@
             return type === 'restaurant' ? '台菜中式' : '藝文展覽';
         }
 
-        // 智慧配對高質感攝影圖
-        function pickSmartPhoto(categoryRaw, subType, type, name) {
-            const text = `${categoryRaw} ${subType} ${name}`;
+        // 依店名／景點名優先配對台灣真實實景照
+        function findRealTaiwanPhoto(name) {
+            if (!name) return "";
+            const keys = Object.keys(realTaiwanPhotos).sort((a, b) => b.length - a.length);
+            for (const key of keys) {
+                if (name.includes(key)) return realTaiwanPhotos[key];
+            }
+            return "";
+        }
+
+        // 依料理與景點類型配對 34 種細分高質感攝影圖（並作為破圖安全備援）
+        function pickCategoryPhoto(categoryRaw, subType, type, name) {
+            const text = `${name || ""} ${categoryRaw || ""} ${subType || ""}`;
             if (/百匯|自助|buffet/i.test(text)) return themePhotos.buffet;
+            if (/麻辣/.test(text)) return themePhotos.spicyhotpot;
             if (/燒肉/.test(text)) return themePhotos.yakiniku;
-            if (/火鍋|鍋物|涮涮鍋|牛肉鍋/.test(text)) return themePhotos.hotpot;
+            if (/火鍋|鍋物|涮涮鍋|牛肉鍋|酸菜魚|沙鍋/.test(text)) return themePhotos.hotpot;
             if (/牛排/.test(text)) return themePhotos.steak;
-            if (/咖啡/.test(text)) return themePhotos.cafe;
-            if (/甜點|冰|眼科/.test(text)) return themePhotos.dessert;
-            if (/酒|bar/i.test(text)) return themePhotos.bar;
-            if (/101|觀景|地標/.test(text)) return themePhotos.landmark;
-            if (/樂園|賽道|遊樂/.test(text)) return themePhotos.themepark;
-            if (/日料|和食|壽司/.test(text)) return themePhotos.japanese;
-            if (/文創|歷史|古蹟|老街|駁二/.test(text)) return themePhotos.heritage;
-            if (/海|灣|潭|濕地/.test(text)) return themePhotos.ocean;
-            if (/山|林|步|自然/.test(text)) return themePhotos.nature;
-            if (/藝術|博物|美術館|展覽/.test(text)) return themePhotos.museum;
-            return type === 'restaurant' ? themePhotos.bistro : themePhotos.museum;
+            if (/烤鴨|櫻桃鴨|片皮鴨/.test(text)) return themePhotos.roastduck;
+            if (/生魚片|海鮮|水產|活魚/.test(text)) return themePhotos.seafood;
+            if (/小籠包|包子|水餃|割包/.test(text)) return themePhotos.dumpling;
+            if (/麵|牛肉湯|米粉|粄條/.test(text)) return themePhotos.noodle;
+            if (/巧克力|可可/.test(text)) return themePhotos.chocolate;
+            if (/冰|霜淇淋|眼科|冰果室/.test(text)) return themePhotos.icecream;
+            if (/茶|茶廠|茶樓|茶坊|擂茶|紅茶/.test(text)) return themePhotos.tea;
+            if (/咖啡|星巴克/.test(text)) return themePhotos.cafe;
+            if (/甜點|蛋糕|鬆餅|豆花/.test(text)) return themePhotos.dessert;
+            if (/酒|bar|微醺/i.test(text)) return themePhotos.bar;
+            if (/夜市|小吃|老街美食|市場/.test(text)) return themePhotos.nightmarket;
+            if (/日料|和食|壽司|鐵板燒/.test(text)) return themePhotos.japanese;
+            if (/水族|海生|海洋公園|水生|Xpark/i.test(text)) return themePhotos.aquarium;
+            if (/動物園/.test(text)) return themePhotos.zoo;
+            if (/牧場|農場|梅花鹿|羊駝|水豚/.test(text)) return themePhotos.farm;
+            if (/城堡|佐登妮絲|夢想城堡/.test(text)) return themePhotos.castle;
+            if (/花海|薰衣草|花園|櫻花|植物園/.test(text)) return themePhotos.flower;
+            if (/瀑布/.test(text)) return themePhotos.waterfall;
+            if (/鐵道|車站|火車|車庫|纜車/.test(text)) return themePhotos.train;
+            if (/名品城|OUTLET|購物/i.test(text)) return themePhotos.outlet;
+            if (/樂園|遊樂|賽道|摩天輪|六福村|小人國|麗寶|義大|劍湖山|九族/.test(text)) return themePhotos.themepark;
+            if (/101|觀景|地標|跨海大橋|燈塔/.test(text)) return themePhotos.landmark;
+            if (/神木|巨木|森林|林業|溪頭|阿里山|太平山|杉林溪/.test(text)) return themePhotos.forest;
+            if (/海|灣|潭|濕地|島|湖|河|水庫|漁港/.test(text)) return themePhotos.ocean;
+            if (/文創|歷史|古蹟|老街|眷村|朝天宮|佛陀|紀念堂|古堡|赤崁|駁二|松菸|華山/.test(text)) return themePhotos.heritage;
+            if (/山|步道|地質|坑道|自然|秘境|公園|溫泉|地熱/.test(text)) return themePhotos.nature;
+            if (/藝術|博物|美術館|展覽|歌劇院|衛武營|故宮/.test(text)) return themePhotos.museum;
+            return type === "restaurant" ? themePhotos.taiwanese : themePhotos.museum;
+        }
+
+        // 智慧配對主圖（優先順序：自訂圖 > 台灣真實地標照 > 34類精準主題圖）
+        function pickSmartPhoto(categoryRaw, subType, type, name) {
+            return findRealTaiwanPhoto(name) || pickCategoryPhoto(categoryRaw, subType, type, name);
         }
 
         // 解析菜單/票價字串 (支援 "平日午餐:898|平日晚餐:1098" 或全形冒號)
@@ -2975,6 +3127,7 @@
                 vibes,
                 features,
                 image: customImage || pickSmartPhoto(displayCategory, subType, type, name),
+                fallbackImage: pickCategoryPhoto(displayCategory, subType, type, name),
                 tagline,
                 description,
                 menuOrTickets,
@@ -3000,11 +3153,16 @@
         // 智慧合併：新收錄資料優先，若店名與內建重複則合併保留最完整資訊
         function mergeSheetWithBuiltin(sheetSpots) {
             const normName = s => s.toLowerCase().replace(/[\s&・\-()（）]/g, '');
-            const mergedBuiltin = builtinSpotsDatabase.map(item => ({
-                ...item,
-                displayCategory: item.displayCategory || item.subType,
-                isFromSheet: false
-            }));
+            const mergedBuiltin = builtinSpotsDatabase.map(item => {
+                const realPhoto = findRealTaiwanPhoto(item.name);
+                return {
+                    ...item,
+                    image: realPhoto || item.image,
+                    fallbackImage: item.image || pickCategoryPhoto(item.subType, item.subType, item.type, item.name),
+                    displayCategory: item.displayCategory || item.subType,
+                    isFromSheet: false
+                };
+            });
 
             const newSheetItems = [];
 
@@ -3177,6 +3335,8 @@
                 console.warn('載入最新收錄資料失敗，顯示內建精選：', err);
                 spotsDatabase = builtinSpotsDatabase.map(item => ({
                     ...item,
+                    image: findRealTaiwanPhoto(item.name) || item.image,
+                    fallbackImage: item.image,
                     displayCategory: item.displayCategory || item.subType,
                     isFromSheet: false
                 }));
@@ -3525,9 +3685,7 @@
             const safeId = escapeHtml(spot.id);
             const isSaved = savedIds.includes(String(spot.id));
             const inTrip = isSpotInTrip(spot.id);
-            const fallbackBg = spot.type === 'restaurant'
-                ? 'https://placehold.co/800x500/24332E/FAF8F5?text=VibeSpot+Dining'
-                : 'https://placehold.co/800x500/1A2421/FAF8F5?text=VibeSpot+Escape';
+            const fallbackBg = spot.fallbackImage || pickCategoryPhoto(spot.displayCategory, spot.subType, spot.type, spot.name);
 
             const menuPreviewHTML = spot.menuOrTickets.slice(0, 2).map(item => `
                 <div class="flex items-center justify-between text-xs py-1.5 border-b border-ivory-200 last:border-0">
@@ -3545,7 +3703,7 @@
                 <div>
                     <!-- 頂部攝影圖框 (16:10 比例) -->
                     <div class="relative aspect-[16/10] bg-forest-900 overflow-hidden">
-                        <img src="${escapeHtml(spot.image)}" alt="${escapeHtml(spot.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackBg}';" class="card-img w-full h-full object-cover">
+                        <img src="${escapeHtml(spot.image)}" alt="${escapeHtml(spot.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(fallbackBg)}';" class="card-img w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-forest-950/25"></div>
 
                         <!-- 左上地區與細分類 -->
@@ -3636,9 +3794,7 @@
             if (!spot) return;
             currentModalSpotId = String(spot.id);
 
-            const fallbackBg = spot.type === 'restaurant'
-                ? 'https://placehold.co/1000x500/24332E/FAF8F5?text=VibeSpot+Dining'
-                : 'https://placehold.co/1000x500/1A2421/FAF8F5?text=VibeSpot+Escape';
+            const fallbackBg = spot.fallbackImage || pickCategoryPhoto(spot.displayCategory, spot.subType, spot.type, spot.name);
 
             const coverImg = document.getElementById('modalCoverImg');
             coverImg.onerror = function() { this.onerror = null; this.src = fallbackBg; };
