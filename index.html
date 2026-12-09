@@ -250,15 +250,8 @@
 
             <!-- 右側策展功能列 -->
             <div class="flex items-center gap-2 sm:gap-3.5">
-                <!-- 雲端試算表即時同步狀態按鈕 -->
-                <button onclick="syncGoogleSheet(true)" id="syncStatusBtn" title="點擊立即從 Google 試算表重新同步最新店家資料" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-wider font-medium text-forest-900 border border-ivory-300 hover:border-forest-900 bg-white transition">
-                    <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500 live-dot"></span>
-                    <span id="syncStatusText">試算表同步中...</span>
-                    <i id="syncSpinner" class="fa-solid fa-rotate text-[10px] text-stone-400"></i>
-                </button>
-
                 <!-- 商家合作 / 廣告洽談入口 -->
-                <button onclick="openPartnerModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs tracking-wider font-medium text-terracotta-600 border border-terracotta-400/50 hover:border-terracotta-600 hover:bg-terracotta-500/5 bg-ivory-50 transition" title="商家申請收錄與廣告曝光洽談">
+                <button onclick="openPartnerModal()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs tracking-wider font-medium text-terracotta-600 border border-terracotta-400/50 hover:border-terracotta-600 hover:bg-terracotta-500/5 bg-ivory-50 transition" title="商家申請收錄與廣告曝光洽談">
                     <i class="fa-regular fa-handshake text-[11px]"></i>
                     <span>商家合作</span>
                 </button>
@@ -290,8 +283,8 @@
                         <span>ISSUE NO. 2026 — THE ART OF GOING OUT</span>
                         <span class="hidden sm:inline text-stone-300">|</span>
                         <span id="heroSyncBadge" class="inline-flex items-center gap-1.5 tracking-normal normal-case font-medium text-forest-800 bg-white/80 border border-ivory-300 px-2.5 py-0.5 text-[11px]">
-                            <i class="fa-solid fa-cloud-arrow-down text-terracotta-500 text-[10px]"></i>
-                            <span>即時串接雲端資料庫</span>
+                            <i class="fa-solid fa-sparkles text-terracotta-500 text-[10px]"></i>
+                            <span>全台精選持續上新</span>
                         </span>
                     </div>
                     <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-forest-900 leading-[1.22] tracking-tight">
@@ -301,7 +294,7 @@
                 </div>
                 <div class="lg:col-span-4 lg:pb-1">
                     <p class="text-sm text-stone-600 leading-relaxed font-light border-l-2 border-terracotta-500 pl-4">
-                        即時收錄全台灣 <strong id="heroTotalCount" class="font-semibold text-forest-900">42+ 處</strong> 嚴選餐廳、老宅咖啡、自助百匯與私房秘境。透過多維度情境篩選，即時查閱完整菜單、門票價位與真實評價。
+                        嚴選收錄全台灣 <strong id="heroTotalCount" class="font-semibold text-forest-900">42+ 處</strong> 質感餐廳、老宅咖啡、自助百匯與私房秘境。透過多維度情境篩選，即時查閱完整菜單、門票價位與真實評價。
                     </p>
                     <!-- 統計數字小卡片 -->
                     <div class="grid grid-cols-3 gap-2 mt-4 pl-4 text-center">
@@ -311,7 +304,7 @@
                         </div>
                         <div class="bg-white/80 border border-ivory-300 py-2 px-1">
                             <span id="statSheet" class="block font-serif text-base font-bold text-terracotta-600">--</span>
-                            <span class="text-[10px] text-stone-500">雲端同步</span>
+                            <span class="text-[10px] text-stone-500">最新收錄</span>
                         </div>
                         <div class="bg-white/80 border border-ivory-300 py-2 px-1">
                             <span id="statRegions" class="block font-serif text-base font-bold text-forest-900">9</span>
@@ -525,7 +518,7 @@
                         </button>
                         <button type="button" id="sheetOnlyToggle" onclick="toggleSheetOnly()" class="px-3 py-1.5 border border-ivory-400 bg-white hover:border-terracotta-500 text-forest-900 text-[11px] font-medium transition flex items-center gap-1.5">
                             <span id="sheetOnlyDot" class="w-1.5 h-1.5 rounded-full bg-stone-300"></span>
-                            <span>僅看試算表同步店家</span>
+                            <span>僅看最新收錄</span>
                         </button>
                         <span id="activeConditionCount" class="text-xs text-stone-500 hidden lg:inline">目前顯示完整精選名錄</span>
                     </div>
@@ -554,9 +547,6 @@
             <div>
                 <div class="flex items-center gap-2.5 mb-1">
                     <span class="text-[11px] tracking-[0.2em] uppercase text-terracotta-600 font-semibold">CURATED DIRECTORY</span>
-                    <button onclick="syncGoogleSheet(true)" class="sm:hidden text-[11px] text-forest-800 underline underline-offset-2 inline-flex items-center gap-1">
-                        <i class="fa-solid fa-rotate text-[10px]"></i> 重新同步試算表
-                    </button>
                 </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 flex flex-wrap items-center gap-3">
                     <span>嚴選推薦名錄</span>
@@ -568,7 +558,7 @@
             <div class="flex items-center gap-3 self-start sm:self-end">
                 <label for="sortSelect" class="text-xs text-stone-500">排序依據：</label>
                 <select id="sortSelect" onchange="applyFilters()" class="bg-white border border-ivory-300 px-3.5 py-2 text-xs font-medium text-forest-900 focus:outline-none focus:border-forest-900 cursor-pointer">
-                    <option value="match">最新同步 & 契合度優先</option>
+                    <option value="match">最新收錄 & 契合度優先</option>
                     <option value="rating">Google 評分最高</option>
                     <option value="reviews">人氣評論數最多</option>
                     <option value="priceAsc">平均消費：由低至高</option>
@@ -665,12 +655,12 @@
                         <span class="font-serif text-xl font-bold tracking-wide text-white">隨心覓境 VibeSpot</span>
                     </div>
                     <p class="text-xs text-stone-400 leading-relaxed mb-5 max-w-sm">
-                        我們相信每一次的出走與用餐，都值得被用心對待。透過細膩的情境標籤與雲端即時同步的菜單票價資料庫，縮短你做決定的時間，把美好留給體驗本身。
+                        我們相信每一次的出走與用餐，都值得被用心對待。透過細膩的情境標籤與詳盡的菜單票價整理，縮短你做決定的時間，把美好留給體驗本身。
                     </p>
                     <div class="flex flex-wrap items-center gap-3 text-xs text-stone-400">
                         <span>全台收錄：<strong id="footerTotalCount" class="text-ivory-100">42</strong> 處精選據點</span>
                         <span>•</span>
-                        <span id="footerSyncTime">Google 試算表即時同步</span>
+                        <span id="footerSyncTime">持續更新中</span>
                     </div>
                 </div>
 
@@ -700,11 +690,8 @@
                         </button>
                     </div>
                     <div class="flex flex-wrap gap-2.5">
-                        <button onclick="openPartnerModal()" class="px-4 py-2.5 bg-terracotta-500 hover:bg-terracotta-600 text-xs text-white font-semibold tracking-wider transition inline-flex items-center gap-1.5">
+                        <button onclick="openPartnerModal()" class="w-full sm:w-auto px-5 py-2.5 bg-terracotta-500 hover:bg-terracotta-600 text-xs text-white font-semibold tracking-wider transition inline-flex items-center justify-center gap-1.5">
                             <i class="fa-regular fa-paper-plane"></i> 填寫商家合作 / 廣告洽談表單
-                        </button>
-                        <button onclick="syncGoogleSheet(true)" class="px-3.5 py-2.5 border border-stone-600 hover:border-ivory-200 text-xs text-ivory-100 transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-rotate"></i> 同步資料
                         </button>
                     </div>
                 </div>
@@ -741,8 +728,8 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <span id="modalTypeBadge" class="px-3 py-1 bg-forest-900/90 text-ivory-100 text-[11px] tracking-widest uppercase font-medium border border-white/15">饕客美饌</span>
                             <span id="modalRegionBadge" class="px-3 py-1 bg-terracotta-500 text-white text-[11px] tracking-wider font-semibold">台北市</span>
-                            <span id="modalLiveBadge" class="hidden px-2.5 py-1 bg-emerald-900/90 text-emerald-100 text-[10px] tracking-wider font-medium border border-emerald-400/30">
-                                <i class="fa-solid fa-bolt mr-1"></i>雲端最新同步
+                            <span id="modalLiveBadge" class="hidden px-2.5 py-1 bg-ochre-600/95 text-white text-[10px] tracking-widest uppercase font-semibold">
+                                NEW · 最新收錄
                             </span>
                         </div>
                         <button onclick="closeDetailModal()" class="w-9 h-9 bg-forest-950/70 hover:bg-forest-900 text-white border border-white/20 flex items-center justify-center transition" aria-label="關閉視窗">
@@ -987,7 +974,7 @@
                             <span class="text-[11px] tracking-[0.15em] uppercase text-stone-500 font-semibold">
                                 02 / 店家或景點收錄資訊
                             </span>
-                            <span class="text-[11px] text-stone-400">送出後自動轉換為試算表同步格式</span>
+                            <span class="text-[11px] text-stone-400">將由編輯部審核後上架</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
@@ -1128,7 +1115,7 @@
                     </div>
                 </form>
 
-                <!-- 送出成功畫面（含一鍵複製試算表格式列，站長或窗口皆可留存） -->
+                <!-- 送出成功畫面 -->
                 <div id="partnerSuccessBox" class="hidden p-6 sm:p-10 text-center space-y-5">
                     <div class="w-14 h-14 mx-auto bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xl">
                         <i class="fa-solid fa-check"></i>
@@ -1141,22 +1128,9 @@
                         </p>
                     </div>
 
-                    <!-- 自動生成的試算表標準列（方便站長審核後直接貼進 Google 試算表） -->
-                    <div class="bg-white border border-ivory-300 p-4 text-left max-w-xl mx-auto">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="text-[11px] font-semibold text-forest-900">
-                                <i class="fa-solid fa-table text-terracotta-500 mr-1"></i>已自動整理成試算表標準格式（12 欄）
-                            </span>
-                            <button type="button" onclick="copyGeneratedSheetRow()" class="px-2.5 py-1 bg-ivory-200 hover:bg-forest-900 hover:text-white text-[11px] font-medium text-forest-900 transition">
-                                <i class="fa-regular fa-copy mr-1"></i>複製貼入試算表
-                            </button>
-                        </div>
-                        <code id="generatedSheetRowPreview" class="block text-[11px] text-stone-600 bg-ivory-50 p-2.5 border border-ivory-200 break-all font-mono"></code>
-                    </div>
-
                     <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <button type="button" onclick="sendPartnerViaEmail()" class="px-5 py-2.5 border border-forest-900 bg-white hover:bg-ivory-100 text-forest-900 text-xs font-semibold transition">
-                            <i class="fa-regular fa-envelope mr-1.5 text-terracotta-500"></i>同時寄送附件／照片至官方信箱
+                            <i class="fa-regular fa-envelope mr-1.5 text-terracotta-500"></i>補充照片或簡報至官方信箱
                         </button>
                         <button type="button" onclick="resetAndClosePartnerModal()" class="px-6 py-2.5 bg-forest-900 hover:bg-terracotta-600 text-ivory-100 text-xs tracking-wider font-semibold transition">
                             返回瀏覽網站
@@ -2820,7 +2794,7 @@
                 : (type === 'restaurant' ? `約 $${priceAvg.toLocaleString()} / 人` : `門票約 $${priceAvg.toLocaleString()} 起`);
 
             const tagline = (rowObj.tagline || rowObj['副標'] || `${region}${district ? district : ''}人氣${displayCategory}精選，Google ${rating} ★ 好評推薦`).trim();
-            const description = (rowObj.description || rowObj['介紹'] || `位於${address}的「${name}」，主打${displayCategory}體驗。收錄於隨心覓境雲端策展名錄，平均消費${priceText}，無論聚餐、約會或假日漫遊皆極具口碑。`).trim();
+            const description = (rowObj.description || rowObj['介紹'] || `位於${address}的「${name}」，主打${displayCategory}體驗。收錄於隨心覓境精選策展名錄，平均消費${priceText}，無論聚餐、約會或假日漫遊皆極具口碑。`).trim();
 
             return {
                 id: `sheet-${index + 1}`,
@@ -2853,7 +2827,7 @@
                     {
                         user: "VibeSpot 策展編輯部",
                         rating: 5,
-                        comment: `已透過雲端資料庫收錄最新價位與優惠資訊，建議出發前可點擊下方連結確認即時席次或套票方案。`
+                        comment: `已為您整理最新參考價位與預約資訊，建議出發前可點擊下方連結確認即時席次或套票方案。`
                     }
                 ],
                 affiliateText,
@@ -2863,7 +2837,7 @@
             };
         }
 
-        // 智慧合併：試算表資料優先，若店名與內建重複則合併保留最完整資訊
+        // 智慧合併：新收錄資料優先，若店名與內建重複則合併保留最完整資訊
         function mergeSheetWithBuiltin(sheetSpots) {
             const normName = s => s.toLowerCase().replace(/[\s&・\-()（）]/g, '');
             const mergedBuiltin = builtinSpotsDatabase.map(item => ({
@@ -2883,7 +2857,7 @@
 
                 if (matchIdx > -1) {
                     const existing = mergedBuiltin[matchIdx];
-                    // 用試算表最新的價位、菜單、評分、聯盟連結覆蓋，保留內建詳細食記與圖文
+                    // 用最新價位、菜單、評分、聯盟連結更新，保留內建詳細食記與圖文
                     mergedBuiltin[matchIdx] = {
                         ...existing,
                         rating: sSpot.rating || existing.rating,
@@ -2904,8 +2878,8 @@
                 }
             });
 
-            // 試算表全新新增的店家置頂，讓使用者一新增就能馬上看到！
-            return [...newSheetItems, ...mergedBuiltin];
+            // 最後新增的店家排在最前面優先曝光！
+            return [...newSheetItems.reverse(), ...mergedBuiltin];
         }
 
         // 動態更新「目的地縣市」下拉選單（試算表新增任何台灣縣市都會自動加入）
@@ -2985,16 +2959,8 @@
             `).join('');
         }
 
-        // 從 Google 試算表抓取最新資料
+        // 背景靜默載入最新收錄店家
         async function syncGoogleSheet(manualTrigger = false) {
-            const dot = document.getElementById('syncStatusDot');
-            const statusText = document.getElementById('syncStatusText');
-            const spinner = document.getElementById('syncSpinner');
-
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500 live-dot';
-            if (statusText) statusText.textContent = '試算表同步中...';
-            if (spinner) spinner.classList.add('fa-spin');
-
             try {
                 const fetchUrl = `${GOOGLE_SHEET_CSV_URL}&_t=${Date.now()}`;
                 const response = await fetch(fetchUrl, { cache: 'no-store' });
@@ -3002,7 +2968,6 @@
                 const csvText = await response.text();
 
                 const rows = parseCSV(csvText);
-                // 自動尋找標題列（跳過試算表頂部空白列）
                 const headerIdx = rows.findIndex(r =>
                     r.some(cell => /^(name|店名|名稱)$/i.test(cell.trim()))
                 );
@@ -3032,16 +2997,13 @@
                 sheetSyncedCount = parsedSpots.length;
                 spotsDatabase = mergeSheetWithBuiltin(parsedSpots);
 
-                const nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 live-dot';
-                if (statusText) statusText.textContent = `試算表已同步 (${sheetSyncedCount} 筆)`;
                 const heroSync = document.getElementById('heroSyncBadge');
                 if (heroSync) {
-                    heroSync.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i><span>已同步試算表 ${sheetSyncedCount} 筆 · ${nowStr}</span>`;
+                    heroSync.innerHTML = `<i class="fa-solid fa-sparkles text-terracotta-500 text-[10px]"></i><span>已收錄 ${sheetSyncedCount} 處最新精選</span>`;
                 }
                 const footerSync = document.getElementById('footerSyncTime');
                 if (footerSync) {
-                    footerSync.textContent = `試算表已同步 ${sheetSyncedCount} 筆（最後更新 ${nowStr}）`;
+                    footerSync.textContent = `最新收錄 ${sheetSyncedCount} 處・持續更新中`;
                 }
 
                 updateRegionDropdown();
@@ -3049,10 +3011,10 @@
                 applyFilters();
 
                 if (manualTrigger) {
-                    showToast(`試算表同步完成！共載入 ${sheetSyncedCount} 筆雲端店家（若剛修改表單，Google 約需 1~5 分鐘生效）`);
+                    showToast(`已更新最新精選名錄，共 ${spotsDatabase.length} 處`);
                 }
             } catch (err) {
-                console.warn('Google Sheet 同步失敗，改用內建資料庫：', err);
+                console.warn('載入最新收錄資料失敗，顯示內建精選：', err);
                 spotsDatabase = builtinSpotsDatabase.map(item => ({
                     ...item,
                     displayCategory: item.displayCategory || item.subType,
@@ -3060,17 +3022,9 @@
                 }));
                 sheetSyncedCount = 0;
 
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-terracotta-500';
-                if (statusText) statusText.textContent = '離線模式・點此重試';
                 updateRegionDropdown();
                 updateGlobalStats();
                 applyFilters();
-
-                if (manualTrigger) {
-                    showToast('目前無法連線至 Google 試算表，已顯示內建精選資料');
-                }
-            } finally {
-                if (spinner) spinner.classList.remove('fa-spin');
             }
         }
 
@@ -3240,7 +3194,7 @@
             const chips = [];
 
             if (filterState.sheetOnly) {
-                chips.push({ label: '僅看試算表同步', onRemove: "toggleSheetOnly()" });
+                chips.push({ label: '僅看最新收錄', onRemove: "toggleSheetOnly()" });
             }
             if (filterState.region !== 'all') {
                 chips.push({ label: `地區：${filterState.region}`, onRemove: "document.getElementById('regionSelect').value='all';applyFilters();" });
@@ -3439,7 +3393,7 @@
                             <span class="px-2.5 py-1 bg-forest-900/85 text-ivory-100 text-[11px] tracking-wide">
                                 ${escapeHtml(categoryLabel)}
                             </span>
-                            ${spot.isFromSheet ? `<span class="px-2 py-1 bg-emerald-800/90 text-emerald-100 text-[10px] tracking-wider font-medium"><i class="fa-solid fa-bolt mr-0.5 text-emerald-300"></i>同步</span>` : ''}
+                            ${spot.isFromSheet ? `<span class="px-2 py-1 bg-ochre-600/95 text-white text-[10px] tracking-widest uppercase font-semibold">NEW</span>` : ''}
                         </div>
 
                         <!-- 右上私藏書籤按鈕 -->
@@ -3921,15 +3875,9 @@
             }
         }
 
-        function showPartnerSuccessState(sheetRow) {
-            document.getElementById('generatedSheetRowPreview').textContent = sheetRow;
+        function showPartnerSuccessState() {
             document.getElementById('partnerForm').classList.add('hidden');
             document.getElementById('partnerSuccessBox').classList.remove('hidden');
-        }
-
-        function copyGeneratedSheetRow() {
-            if (!lastGeneratedSheetRow) return;
-            copyTextToClipboard(lastGeneratedSheetRow, '已複製 12 欄試算表格式！可直接貼到 Google 試算表並點「分割文字成不同欄」');
         }
 
         function sendPartnerViaEmail() {
@@ -3953,7 +3901,7 @@
                 `• Email：${p.contactEmail || '（待填）'}`,
                 `• 合作說明：${p.contactNote || '無'}`,
                 ``,
-                `--- 以下為 Google 試算表可直接貼上格式 (12欄) ---`,
+                `--- 店家快速建檔摘要 ---`,
                 p.sheetReadyRow
             ];
             const mailtoUrl = `mailto:${OFFICIAL_PARTNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
