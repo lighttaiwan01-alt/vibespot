@@ -3253,7 +3253,8 @@
                 '花蓮': '花蓮縣 Hualien',
                 '台東': '台東縣 Taitung',
                 '澎湖': '澎湖縣 Penghu',
-                '金門': '金門縣 Kinmen'
+                '金門': '金門縣 Kinmen',
+                '連江': '連江縣 (馬祖) Matsu'
             };
 
             const presentRegions = Array.from(new Set(spotsDatabase.map(s => s.region).filter(Boolean)));
@@ -3940,7 +3941,7 @@
         const KLOOK_AFFILIATE_URL = "https://klook.tp.st/Ze4WuFQG";
         const KKDAY_AFFILIATE_URL = "https://kkday.tp.st/i8bDezbh";
 
-        // 16 大高轉換台灣熱門景點與自助餐 Klook 單品直達頁（搭配 head 內的 Travelpayouts Emerald 自動掛載分潤追蹤）
+        // 34 大高轉換台灣熱門遊樂園、景點與自助餐 Klook 單品直達頁（搭配 head 內的 Travelpayouts Emerald 自動掛載分潤追蹤）
         const klookDirectProductMap = {
             "台北101觀景台": "https://www.klook.com/zh-TW/activity/132-taipei-101-observatory-taipei/",
             "饗食天堂": "https://www.klook.com/zh-TW/activity/41199-eatogether-taiwan/",
@@ -3951,13 +3952,31 @@
             "海洋生物博物館": "https://www.klook.com/zh-TW/activity/1517-national-museum-of-marine-biology-and-aquarium-kenting/",
             "九族文化村": "https://www.klook.com/zh-TW/activity/1739-formosan-aboriginal-culture-village-nantou/",
             "麗寶樂園": "https://www.klook.com/zh-TW/activity/3982-lishan-resort-land-taichung/",
+            "麗寶國際賽車場": "https://www.klook.com/zh-TW/activity/3982-lishan-resort-land-taichung/",
             "六福村": "https://www.klook.com/zh-TW/activity/1247-leofoo-village-theme-park-hsinchu/",
+            "六福水樂園": "https://www.klook.com/zh-TW/activity/1247-leofoo-village-theme-park-hsinchu/",
             "遠雄海洋公園": "https://www.klook.com/zh-TW/destination/p50185361-farglory-ocean-park/",
             "鈴鹿賽道樂園": "https://www.klook.com/zh-TW/activity/8302-suzuka-circuit-park-ticket-kaohsiung/",
             "義大遊樂世界": "https://www.klook.com/zh-TW/activity/3911-e-da-theme-park-ticket-kaohsiung/",
             "小人國": "https://www.klook.com/zh-TW/destination/p60610529-kingdom-of-the-little-people/",
             "劍湖山": "https://www.klook.com/zh-TW/activity/50068570-janfusun-fancyworld-ticket-yunlin/",
-            "十鼓": "https://www.klook.com/zh-TW/activity/4113-ten-drum-culture-village-tainan/"
+            "十鼓": "https://www.klook.com/zh-TW/activity/4113-ten-drum-culture-village-tainan/",
+            "兒童新樂園": "https://www.klook.com/zh-TW/activity/32301-taipei-childrens-amusement-park-one-day-pass/",
+            "美麗華百樂園摩天輪": "https://www.klook.com/zh-TW/activity/17764-miramar-entertainment-park-ferris-wheel-taipei/",
+            "i-Ride TAIPEI": "https://www.klook.com/zh-TW/activity/2104-i-ride-flying-cinema-experience-center-taipei/",
+            "i-Ride KAOHSIUNG": "https://www.klook.com/zh-TW/activity/10316-kaohsiung-i-ride-experience-center-kaohsiung/",
+            "野柳海洋世界": "https://www.klook.com/zh-TW/activity/6774-wanli-ocean-world-new-taipei/",
+            "雲仙樂園": "https://www.klook.com/zh-TW/activity/151149-wulai-yunxian-paradise-wulai-waterfall-old-street-from-taipei/",
+            "巧虎夢想樂園": "https://www.klook.com/zh-TW/activity/53164-chiao-hu-wonderland-taoyuan/",
+            "小叮噹科學主題樂園": "https://www.klook.com/zh-TW/activity/45688-little-ding-dong-science-theme-park-ticket-hsinchu/",
+            "尚順育樂世界": "https://www.klook.com/zh-TW/activity/4462-shang-shun-world-miaoli/",
+            "SNOWTOWN": "https://www.klook.com/zh-TW/activity/76412-mitsui-outlet-part-snowtown-ticket-taichung/",
+            "九九峰動物樂園": "https://www.klook.com/zh-TW/activity/77518-jojozoo-park-nantou/",
+            "蓋婭莊園": "https://www.klook.com/zh-TW/activity/89228-gaia-manor-chiayi/",
+            "頑皮世界": "https://www.klook.com/zh-TW/activity/1325-wanpi-world-zoo-tainan/",
+            "鹿ㄦ島": "https://www.klook.com/zh-TW/activity/83891-paradise-of-capybara-admission-ticket-kenting/",
+            "綠舞日式主題園區": "https://www.klook.com/zh-TW/activity/42907-dancewoods-japanese-garden-themed-park-yilan/",
+            "澎湖水族館": "https://www.klook.com/zh-TW/activity/45292-penghu-aquarium-ticket/"
         };
 
         function resolveSpotAffiliatePair(spot) {
