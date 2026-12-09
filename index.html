@@ -827,11 +827,13 @@
 
                     <!-- 精選菜單 / 票價清單 -->
                     <div>
-                        <div class="flex items-center justify-between pb-2 mb-4 hairline-b">
+                        <div class="flex items-center justify-between gap-2 pb-2 mb-4 hairline-b">
                             <h4 id="modalMenuTitle" class="font-serif text-lg font-bold text-forest-900">
                                 招牌菜單與參考價格
                             </h4>
-                            <span class="text-[11px] text-stone-400">價格僅供參考，依現場菜單為準</span>
+                            <a id="modalMenuCheckLink" href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" class="text-[11px] text-stone-500 hover:text-terracotta-600 underline underline-offset-4 transition shrink-0">
+                                查詢最新價位與時段 ↗
+                            </a>
                         </div>
                         <div id="modalMenuList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     </div>
@@ -845,7 +847,7 @@
                     </div>
                 </div>
 
-                <!-- 底部商業變現導流 & 私藏行動列 -->
+                <!-- 底部實用預約與私藏行動列 -->
                 <div class="bg-ivory-200/80 px-5 sm:px-8 py-4 hairline-t flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                         <button id="modalAddTripBtn" onclick="addCurrentModalSpotToTrip()" class="flex-1 sm:flex-initial px-4 py-3 bg-forest-900 hover:bg-forest-800 text-ivory-100 text-xs tracking-wider font-semibold transition flex items-center justify-center gap-1.5">
@@ -866,15 +868,13 @@
                         <a id="modalMapLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs font-semibold text-center transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-location-arrow text-stone-500"></i> 地圖
                         </a>
-                        <!-- KKday 雙平台比價分潤連結 -->
-                        <a id="modalKkdayBtn" href="https://kkday.tp.st/i8bDezbh" target="_blank" rel="noopener sponsored" onclick="notifyAffiliateClick('KKday')" class="px-4 py-3 border border-forest-900 bg-white hover:bg-forest-900 hover:text-ivory-100 text-forest-900 text-xs tracking-wider font-semibold transition flex items-center justify-center gap-1.5 text-center">
-                            <i class="fa-solid fa-ticket text-terracotta-500"></i>
-                            <span id="modalSecondaryAffiliateText">KKday 比價</span>
+                        <a id="modalKkdayBtn" href="https://kkday.tp.st/i8bDezbh" target="_blank" rel="noopener sponsored" class="px-4 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs tracking-wider font-semibold transition flex items-center justify-center gap-1.5 text-center">
+                            <span id="modalSecondaryAffiliateText">查看套票</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-stone-400"></i>
                         </a>
-                        <!-- Klook / 主推薦聯盟導流連結（原生 <a> 確保 Travelpayouts Emerald 自動轉換分潤） -->
-                        <a id="modalAffiliateBtn" href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" onclick="notifyAffiliateClick('優惠平台')" class="flex-1 sm:flex-initial px-5 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs tracking-wider font-semibold transition flex items-center justify-center gap-2 text-center">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span id="modalAffiliateText">立即線上訂位 / 優惠購票</span>
+                        <a id="modalAffiliateBtn" href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" class="flex-1 sm:flex-initial px-5 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs tracking-wider font-semibold transition flex items-center justify-center gap-2 text-center">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span id="modalAffiliateText">查詢空位／訂位</span>
                         </a>
                     </div>
                 </div>
@@ -1295,16 +1295,16 @@
                     </div>
                 </div>
 
-                <!-- Klook & KKday 行程預訂專屬優惠導流條 -->
-                <div class="bg-forest-900/95 text-ivory-100 px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
-                    <span class="text-ivory-200"><i class="fa-solid fa-ticket text-terracotta-400 mr-1.5"></i>行程排好了？雙平台比價預訂台灣門票、高鐵聯票與人氣餐券：</span>
+                <!-- 行前預約小工具列（極簡低調不打擾） -->
+                <div class="bg-ivory-100 text-stone-500 px-5 sm:px-8 py-2 hairline-t flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+                    <span><i class="fa-regular fa-compass text-terracotta-500 mr-1.5"></i>行前準備捷徑</span>
                     <div class="flex items-center gap-3.5 shrink-0">
-                        <a href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" class="text-terracotta-400 hover:text-white font-semibold underline underline-offset-4 transition">
-                            Klook 優惠 ↗
+                        <a href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" class="text-forest-900 hover:text-terracotta-600 underline underline-offset-4 transition">
+                            線上查門票／訂位 ↗
                         </a>
-                        <span class="text-forest-700">|</span>
-                        <a href="https://kkday.tp.st/i8bDezbh" target="_blank" rel="noopener sponsored" class="text-terracotta-400 hover:text-white font-semibold underline underline-offset-4 transition">
-                            KKday 優惠 ↗
+                        <span class="text-ivory-400">·</span>
+                        <a href="https://kkday.tp.st/i8bDezbh" target="_blank" rel="noopener sponsored" class="text-forest-900 hover:text-terracotta-600 underline underline-offset-4 transition">
+                            交通與聯票查詢 ↗
                         </a>
                     </div>
                 </div>
@@ -3854,11 +3854,16 @@
 
             const mapQuery = encodeURIComponent(`${spot.name} ${spot.address}`);
             document.getElementById('modalMapLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-            document.getElementById('modalAffiliateText').textContent = spot.affiliateText || '立即查詢訂位 / 優惠購票';
             const affPair = resolveSpotAffiliatePair(spot);
+            document.getElementById('modalAffiliateText').textContent = affPair.primaryLabel;
             document.getElementById('modalAffiliateBtn').href = affPair.primaryUrl;
             document.getElementById('modalKkdayBtn').href = affPair.secondaryUrl;
             document.getElementById('modalSecondaryAffiliateText').textContent = affPair.secondaryLabel;
+            const menuCheckLink = document.getElementById('modalMenuCheckLink');
+            if (menuCheckLink) {
+                menuCheckLink.href = affPair.primaryUrl;
+                menuCheckLink.textContent = spot.type === 'restaurant' ? '查詢即時餐期與空位 ↗' : '查詢最新票價與場次 ↗';
+            }
 
             // 渲染標籤
             const tagsHTML = [
@@ -3956,17 +3961,22 @@
         };
 
         function resolveSpotAffiliatePair(spot) {
+            const isFood = spot && spot.type === 'restaurant';
+            const primaryLabel = isFood ? '查詢空位／訂位' : '免排隊預約／門票';
+            const secondaryLabel = isFood ? '更多方案' : '查詢套票';
+
             if (!spot) {
-                return { primaryUrl: KLOOK_AFFILIATE_URL, secondaryUrl: KKDAY_AFFILIATE_URL, secondaryLabel: 'KKday 比價' };
+                return { primaryUrl: KLOOK_AFFILIATE_URL, secondaryUrl: KKDAY_AFFILIATE_URL, primaryLabel, secondaryLabel };
             }
-            // 1. 若試算表已填入非 Google 搜尋的專屬合作網址（含你自己產出的 tp.st 短網址），優先使用
+            // 1. 若試算表已填入非 Google 搜尋的專屬合作網址，優先使用
             const hasDedicatedUrl = spot.affiliateUrl && !/^https?:\/\/(www\.)?google\.com\/search/i.test(spot.affiliateUrl);
             if (hasDedicatedUrl) {
                 const isKkdayDedicated = /kkday/i.test(spot.affiliateUrl);
                 return {
                     primaryUrl: spot.affiliateUrl,
                     secondaryUrl: isKkdayDedicated ? KLOOK_AFFILIATE_URL : KKDAY_AFFILIATE_URL,
-                    secondaryLabel: isKkdayDedicated ? 'Klook 比價' : 'KKday 比價'
+                    primaryLabel,
+                    secondaryLabel
                 };
             }
 
@@ -3984,16 +3994,9 @@
             }
 
             if (prefersKkday && klookTarget === KLOOK_AFFILIATE_URL) {
-                return { primaryUrl: KKDAY_AFFILIATE_URL, secondaryUrl: KLOOK_AFFILIATE_URL, secondaryLabel: 'Klook 比價' };
+                return { primaryUrl: KKDAY_AFFILIATE_URL, secondaryUrl: KLOOK_AFFILIATE_URL, primaryLabel, secondaryLabel };
             }
-            return { primaryUrl: klookTarget, secondaryUrl: KKDAY_AFFILIATE_URL, secondaryLabel: 'KKday 比價' };
-        }
-
-        function notifyAffiliateClick(platform) {
-            const spot = spotsDatabase.find(s => String(s.id) === currentModalSpotId);
-            if (spot) {
-                showToast(`已為您開啟【${spot.name}】${platform || '專屬優惠'}預訂頁面`);
-            }
+            return { primaryUrl: klookTarget, secondaryUrl: KKDAY_AFFILIATE_URL, primaryLabel, secondaryLabel };
         }
 
         // ==========================================
@@ -5011,10 +5014,10 @@
     <main class="content">${daysHtml}</main>
     <footer class="pdf-footer">
       <div><strong>隨心覓境 VibeSpot</strong> · 台灣質感美食與景點策展（https://vibespot-tw.netlify.app/）</div>
-      <div style="display:flex;gap:12px;align-items:center;">
-        <a href="${KLOOK_AFFILIATE_URL}" target="_blank" style="color:#B86B43;font-weight:700;text-decoration:none;">🎫 Klook 優惠 ↗</a>
-        <span style="color:#D1CBC1;">|</span>
-        <a href="${KKDAY_AFFILIATE_URL}" target="_blank" style="color:#1A2421;font-weight:700;text-decoration:none;">🎟️ KKday 優惠 ↗</a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="${KLOOK_AFFILIATE_URL}" target="_blank" style="color:#57534E;font-weight:600;text-decoration:none;">線上訂票／訂位 ↗</a>
+        <span style="color:#D1CBC1;">·</span>
+        <a href="${KKDAY_AFFILIATE_URL}" target="_blank" style="color:#57534E;font-weight:600;text-decoration:none;">交通套票查詢 ↗</a>
       </div>
     </footer>
   </div>
