@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#1A2421"/>
+  <rect x="28" y="28" width="456" height="456" rx="74" fill="none" stroke="#B86B43" stroke-width="10" stroke-opacity="0.85"/>
+  <text x="250" y="352" text-anchor="middle" fill="#FAF8F5" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="310">V</text>
+  <path d="M388 104 L396 128 L420 136 L396 144 L388 168 L380 144 L356 136 L380 128 Z" fill="#D0845B"/>
+</svg>
