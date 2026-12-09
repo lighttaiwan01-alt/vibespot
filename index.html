@@ -862,15 +862,20 @@
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-3 w-full sm:w-auto">
-                        <a id="modalMapLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs font-semibold text-center transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-location-arrow text-stone-500"></i> Google 地圖
+                    <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                        <a id="modalMapLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 border border-ivory-400 bg-white hover:border-forest-900 text-forest-900 text-xs font-semibold text-center transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-arrow text-stone-500"></i> 地圖
                         </a>
-                        <!-- 聯盟行銷真實導流按鈕 -->
-                        <button id="modalAffiliateBtn" onclick="triggerAffiliateAction()" class="flex-1 sm:flex-initial px-6 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs tracking-wider font-semibold transition flex items-center justify-center gap-2">
+                        <!-- KKday 雙平台比價分潤連結 -->
+                        <a id="modalKkdayBtn" href="https://kkday.tp.st/i8bDezbh" target="_blank" rel="noopener sponsored" onclick="notifyAffiliateClick('KKday')" class="px-4 py-3 border border-forest-900 bg-white hover:bg-forest-900 hover:text-ivory-100 text-forest-900 text-xs tracking-wider font-semibold transition flex items-center justify-center gap-1.5 text-center">
+                            <i class="fa-solid fa-ticket text-terracotta-500"></i>
+                            <span id="modalSecondaryAffiliateText">KKday 比價</span>
+                        </a>
+                        <!-- Klook / 主推薦聯盟導流連結（原生 <a> 確保 Travelpayouts Emerald 自動轉換分潤） -->
+                        <a id="modalAffiliateBtn" href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" onclick="notifyAffiliateClick('優惠平台')" class="flex-1 sm:flex-initial px-5 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs tracking-wider font-semibold transition flex items-center justify-center gap-2 text-center">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             <span id="modalAffiliateText">立即線上訂位 / 優惠購票</span>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1287,6 +1292,20 @@
 
                     <div id="tripTimelineContainer" class="space-y-3.5">
                         <!-- 動態渲染可拖曳時間軸卡片 -->
+                    </div>
+                </div>
+
+                <!-- Klook & KKday 行程預訂專屬優惠導流條 -->
+                <div class="bg-forest-900/95 text-ivory-100 px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+                    <span class="text-ivory-200"><i class="fa-solid fa-ticket text-terracotta-400 mr-1.5"></i>行程排好了？雙平台比價預訂台灣門票、高鐵聯票與人氣餐券：</span>
+                    <div class="flex items-center gap-3.5 shrink-0">
+                        <a href="https://klook.tp.st/Ze4WuFQG" target="_blank" rel="noopener sponsored" class="text-terracotta-400 hover:text-white font-semibold underline underline-offset-4 transition">
+                            Klook 優惠 ↗
+                        </a>
+                        <span class="text-forest-700">|</span>
+                        <a href="https://kkday.tp.st/i8bDezbh" target="_blank" rel="noopener sponsored" class="text-terracotta-400 hover:text-white font-semibold underline underline-offset-4 transition">
+                            KKday 優惠 ↗
+                        </a>
                     </div>
                 </div>
 
@@ -3836,6 +3855,10 @@
             const mapQuery = encodeURIComponent(`${spot.name} ${spot.address}`);
             document.getElementById('modalMapLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
             document.getElementById('modalAffiliateText').textContent = spot.affiliateText || '立即查詢訂位 / 優惠購票';
+            const affPair = resolveSpotAffiliatePair(spot);
+            document.getElementById('modalAffiliateBtn').href = affPair.primaryUrl;
+            document.getElementById('modalKkdayBtn').href = affPair.secondaryUrl;
+            document.getElementById('modalSecondaryAffiliateText').textContent = affPair.secondaryLabel;
 
             // 渲染標籤
             const tagsHTML = [
@@ -3909,16 +3932,67 @@
             copyTextToClipboard(text, '已複製地點推薦文字，可直接貼給旅伴！');
         }
 
-        function triggerAffiliateAction() {
+        const KLOOK_AFFILIATE_URL = "https://klook.tp.st/Ze4WuFQG";
+        const KKDAY_AFFILIATE_URL = "https://kkday.tp.st/i8bDezbh";
+
+        // 16 大高轉換台灣熱門景點與自助餐 Klook 單品直達頁（搭配 head 內的 Travelpayouts Emerald 自動掛載分潤追蹤）
+        const klookDirectProductMap = {
+            "台北101觀景台": "https://www.klook.com/zh-TW/activity/132-taipei-101-observatory-taipei/",
+            "饗食天堂": "https://www.klook.com/zh-TW/activity/41199-eatogether-taiwan/",
+            "漢來海港": "https://www.klook.com/zh-TW/activity/18029-han-lei-harbour-taiwan/",
+            "Xpark": "https://www.klook.com/zh-TW/activity/47741-xpark-aquarium-taoyuan/",
+            "奇美博物館": "https://www.klook.com/zh-TW/activity/13926-chimei-museum-tainan/",
+            "國立故宮博物院": "https://www.klook.com/zh-TW/activity/1393-national-palace-museum-taipei/",
+            "海洋生物博物館": "https://www.klook.com/zh-TW/activity/1517-national-museum-of-marine-biology-and-aquarium-kenting/",
+            "九族文化村": "https://www.klook.com/zh-TW/activity/1739-formosan-aboriginal-culture-village-nantou/",
+            "麗寶樂園": "https://www.klook.com/zh-TW/activity/3982-lishan-resort-land-taichung/",
+            "六福村": "https://www.klook.com/zh-TW/activity/1247-leofoo-village-theme-park-hsinchu/",
+            "遠雄海洋公園": "https://www.klook.com/zh-TW/destination/p50185361-farglory-ocean-park/",
+            "鈴鹿賽道樂園": "https://www.klook.com/zh-TW/activity/8302-suzuka-circuit-park-ticket-kaohsiung/",
+            "義大遊樂世界": "https://www.klook.com/zh-TW/activity/3911-e-da-theme-park-ticket-kaohsiung/",
+            "小人國": "https://www.klook.com/zh-TW/destination/p60610529-kingdom-of-the-little-people/",
+            "劍湖山": "https://www.klook.com/zh-TW/activity/50068570-janfusun-fancyworld-ticket-yunlin/",
+            "十鼓": "https://www.klook.com/zh-TW/activity/4113-ten-drum-culture-village-tainan/"
+        };
+
+        function resolveSpotAffiliatePair(spot) {
+            if (!spot) {
+                return { primaryUrl: KLOOK_AFFILIATE_URL, secondaryUrl: KKDAY_AFFILIATE_URL, secondaryLabel: 'KKday 比價' };
+            }
+            // 1. 若試算表已填入非 Google 搜尋的專屬合作網址（含你自己產出的 tp.st 短網址），優先使用
+            const hasDedicatedUrl = spot.affiliateUrl && !/^https?:\/\/(www\.)?google\.com\/search/i.test(spot.affiliateUrl);
+            if (hasDedicatedUrl) {
+                const isKkdayDedicated = /kkday/i.test(spot.affiliateUrl);
+                return {
+                    primaryUrl: spot.affiliateUrl,
+                    secondaryUrl: isKkdayDedicated ? KLOOK_AFFILIATE_URL : KKDAY_AFFILIATE_URL,
+                    secondaryLabel: isKkdayDedicated ? 'Klook 比價' : 'KKday 比價'
+                };
+            }
+
+            // 2. 若該地點主打文案本身指定 KKday（且無 Klook 單品頁），主按鈕走 KKday、副按鈕走 Klook
+            const prefersKkday = /kkday/i.test(spot.affiliateText || '') && !/klook/i.test(spot.affiliateText || '');
+
+            // 3. 比對 16 大熱門景點與自助餐的 Klook 單品直達頁（由 Travelpayouts Emerald 自動掛載分潤）
+            let klookTarget = KLOOK_AFFILIATE_URL;
+            const keys = Object.keys(klookDirectProductMap).sort((a, b) => b.length - a.length);
+            for (const key of keys) {
+                if (spot.name && spot.name.includes(key)) {
+                    klookTarget = klookDirectProductMap[key];
+                    break;
+                }
+            }
+
+            if (prefersKkday && klookTarget === KLOOK_AFFILIATE_URL) {
+                return { primaryUrl: KKDAY_AFFILIATE_URL, secondaryUrl: KLOOK_AFFILIATE_URL, secondaryLabel: 'Klook 比價' };
+            }
+            return { primaryUrl: klookTarget, secondaryUrl: KKDAY_AFFILIATE_URL, secondaryLabel: 'KKday 比價' };
+        }
+
+        function notifyAffiliateClick(platform) {
             const spot = spotsDatabase.find(s => String(s.id) === currentModalSpotId);
-            if (!spot) return;
-            if (spot.affiliateUrl) {
-                window.open(spot.affiliateUrl, '_blank', 'noopener,noreferrer');
-                showToast(`已開啟【${spot.name}】專屬優惠預訂頁面`);
-            } else {
-                const fallbackSearch = `https://www.google.com/search?q=${encodeURIComponent(spot.name + ' 訂位 優惠')}`;
-                window.open(fallbackSearch, '_blank', 'noopener,noreferrer');
-                showToast(`正在為您搜尋【${spot.name}】線上訂位與優惠方案`);
+            if (spot) {
+                showToast(`已為您開啟【${spot.name}】${platform || '專屬優惠'}預訂頁面`);
             }
         }
 
@@ -4936,8 +5010,12 @@
     </header>
     <main class="content">${daysHtml}</main>
     <footer class="pdf-footer">
-      <div><strong>隨心覓境 VibeSpot</strong> · 台灣質感美食與景點策展</div>
-      <div>https://vibespot-tw.netlify.app/</div>
+      <div><strong>隨心覓境 VibeSpot</strong> · 台灣質感美食與景點策展（https://vibespot-tw.netlify.app/）</div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="${KLOOK_AFFILIATE_URL}" target="_blank" style="color:#B86B43;font-weight:700;text-decoration:none;">🎫 Klook 優惠 ↗</a>
+        <span style="color:#D1CBC1;">|</span>
+        <a href="${KKDAY_AFFILIATE_URL}" target="_blank" style="color:#1A2421;font-weight:700;text-decoration:none;">🎟️ KKday 優惠 ↗</a>
+      </div>
     </footer>
   </div>
 </body>
